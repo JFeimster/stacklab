@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.0 — Commercial Foundation
+
+- Added registry-driven offer previews, proposed prices, commercial discovery, contextual links and usage boundaries. Existing tools remain free. No checkout or entitlement enforcement.
+
 ## v0.5.5 — Optimization & Release Consolidation
 
 - Ranked token search, deferred index retrieval, progressive results and same-origin campaign continuity.

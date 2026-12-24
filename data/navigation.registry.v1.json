@@ -243,6 +243,24 @@
           "path": "/partners/"
         }
       ]
+    },
+    {
+      "label": "Offers",
+      "path": "/offers/",
+      "links": [
+        {
+          "label": "Systems kits",
+          "path": "/offers/#funding-kit"
+        },
+        {
+          "label": "Professional services",
+          "path": "/offers/#assessment"
+        },
+        {
+          "label": "Developer services",
+          "path": "/offers/#api-mcp"
+        }
+      ]
     }
   ]
 }

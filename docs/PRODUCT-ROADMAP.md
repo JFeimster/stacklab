@@ -10,4 +10,5 @@
 - v0.5.3: Ecosystem Integration: contextual companion resources and implementation pathways.
 - v0.5.4: Developer Interoperability: reusable local engine interfaces and MCP implementation kit.
 - v0.5.5: Optimization and release consolidation: ranked search, lazy index loading, developer package smoke checks, stable distribution download, structured metadata deduplication and contextual CTA events.
+- v0.6.0: Commercial Foundation: offer discovery and free-to-commercial pathways.
 - v1.0.0 (planned): evaluate actual demand, authenticated collaboration, persistent storage, commercial distribution and security controls. No new infrastructure until justified.

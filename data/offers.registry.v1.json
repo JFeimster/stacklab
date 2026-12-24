@@ -1,0 +1,171 @@
+{
+  "version": "1.0.0",
+  "currency": "USD",
+  "offers": [
+    {
+      "id": "free",
+      "name": "StackLab Free",
+      "category": "Tools",
+      "price": 0,
+      "status": "available",
+      "description": "14 interactive tools, public templates, local workspace and standard exports.",
+      "url": "/tools/",
+      "cta": "Explore free tools",
+      "tools": []
+    },
+    {
+      "id": "funding-kit",
+      "name": "Funding Agency AI Systems Kit",
+      "category": "Systems Kits",
+      "price": 99,
+      "status": "preview",
+      "description": "Prospecting, intake, document readiness, CRM and human-review implementation package.",
+      "url": "/templates/?template=broker-intake",
+      "cta": "Explore related free workflow",
+      "tools": [
+        "workflow-forge",
+        "permission-guard",
+        "template-library"
+      ]
+    },
+    {
+      "id": "consultant-kit",
+      "name": "AI Consultant Client Delivery Kit",
+      "category": "Systems Kits",
+      "price": 149,
+      "status": "preview",
+      "description": "Architecture discovery, readiness, ROI and client implementation deliverables.",
+      "url": "/readiness/",
+      "cta": "Try readiness assessment",
+      "tools": [
+        "stack-playground",
+        "stack-readiness",
+        "advisor"
+      ]
+    },
+    {
+      "id": "operator-kit",
+      "name": "AI Workflow Operator Kit",
+      "category": "Systems Kits",
+      "price": 49,
+      "status": "preview",
+      "description": "Repeatable procedures, reporting, workflow design and portable skills.",
+      "url": "/templates/?template=sop",
+      "cta": "Explore related free workflow",
+      "tools": [
+        "skillsmith",
+        "workflow-forge"
+      ]
+    },
+    {
+      "id": "developer-kit",
+      "name": "AI Developer Starter Kit",
+      "category": "Systems Kits",
+      "price": 79,
+      "status": "preview",
+      "description": "Local engine interfaces, integration examples, schemas and implementation scaffolds.",
+      "url": "/developers/interfaces/",
+      "cta": "Explore existing developer kit",
+      "tools": [
+        "plugin-blueprint",
+        "mcp-workshop"
+      ]
+    },
+    {
+      "id": "content-kit",
+      "name": "Content Automation Systems Kit",
+      "category": "Systems Kits",
+      "price": 49,
+      "status": "preview",
+      "description": "Editorial workflows, research handoffs and campaign derivative procedures.",
+      "url": "/templates/?template=content-ops",
+      "cta": "Explore related free workflow",
+      "tools": [
+        "skillsmith",
+        "template-library"
+      ]
+    },
+    {
+      "id": "assessment",
+      "name": "AI Systems Assessment",
+      "category": "Professional services",
+      "price": 149,
+      "status": "preview",
+      "description": "A scoped review of automation opportunities, economics and implementation readiness.",
+      "url": "/readiness/",
+      "cta": "Start with free assessment",
+      "tools": [
+        "stack-readiness",
+        "roi"
+      ]
+    },
+    {
+      "id": "blueprint",
+      "name": "AI Architecture Blueprint",
+      "category": "Professional services",
+      "price": 499,
+      "status": "preview",
+      "description": "A proposed client-specific architecture and implementation plan.",
+      "url": "/advisor/",
+      "cta": "Explore architecture",
+      "tools": [
+        "advisor",
+        "stack-playground"
+      ]
+    },
+    {
+      "id": "implementation",
+      "name": "Workflow implementation",
+      "category": "Professional services",
+      "price": 1500,
+      "status": "preview",
+      "description": "Proposed scoped implementation engagement, starting price subject to requirements.",
+      "url": "/workflows/",
+      "cta": "Design your workflow",
+      "tools": [
+        "workflow-forge",
+        "build-or-buy"
+      ]
+    },
+    {
+      "id": "pro",
+      "name": "StackLab Pro",
+      "category": "Professional workspace",
+      "price": 19,
+      "interval": "month",
+      "status": "preview",
+      "description": "Proposed professional reports, reusable client projects and workspace portability.",
+      "url": "/workspace/",
+      "cta": "Explore existing workspace",
+      "tools": [
+        "project-workspace"
+      ]
+    },
+    {
+      "id": "agency",
+      "name": "StackLab Agency",
+      "category": "Licensing",
+      "price": 79,
+      "interval": "month",
+      "status": "preview",
+      "description": "Proposed commercial client-delivery packages and branded outputs, subject to license terms.",
+      "url": "/partners/",
+      "cta": "Explore partner resources",
+      "tools": []
+    },
+    {
+      "id": "api-mcp",
+      "name": "API & MCP Services",
+      "category": "Developer services",
+      "price": null,
+      "status": "preview",
+      "description": "Hosted access to existing deterministic interfaces; local implementation kit available now.",
+      "url": "/developers/interfaces/",
+      "cta": "Get local implementation kit",
+      "tools": [
+        "mcp-workshop",
+        "plugin-blueprint"
+      ]
+    }
+  ]
+}
