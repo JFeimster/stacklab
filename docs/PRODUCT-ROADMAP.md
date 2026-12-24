@@ -6,5 +6,6 @@
 - v0.4.0: publisher catalog, validated embed profiles, promotional graphics, partner and editorial kits, and local attribution events. Destination-specific editorial integration remains a separate stage.
 - v0.5.0: Technical Resource Architecture: documentation, registry explorer, glossary and embed references.
 - v0.5.1: Open Resource & AI Discovery: expanded technical inventory, generated capability registry and discovery resources.
-- v0.5.2–v0.5.5 (planned): evidence-driven industry templates, ecosystem integration, reusable interfaces/API or MCP evaluation and optimization.
+- v0.5.2: Applied Intelligence: detailed industry workflows, architecture patterns and fictional walkthroughs.
+- v0.5.3–v0.5.5 (planned): evidence-driven industry templates, ecosystem integration, reusable interfaces/API or MCP evaluation and optimization.
 - v1.0.0 (planned): evaluate actual demand, authenticated collaboration, persistent storage, commercial distribution and security controls. No new infrastructure until justified.

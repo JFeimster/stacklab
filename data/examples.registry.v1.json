@@ -1,12 +1,109 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "examples": [
     {
       "id": "funding-prep",
       "title": "Funding Preparation Walkthrough",
       "description": "Use a fictional business case to map a funding document handoff, set sharing controls, and estimate recovered work time in StackLab.",
       "path": "/examples/funding-prep/",
-      "tool": "workflow-forge"
+      "tool": "workflow-forge",
+      "template": "broker-intake",
+      "recommendedTools": [
+        "workflow-forge",
+        "permission-guard",
+        "roi"
+      ]
+    },
+    {
+      "id": "finance-review",
+      "title": "Monthly finance review walkthrough",
+      "description": "A fictional services business closes its month with three unreconciled entries. Prepare an exception schedule before drafting a management review.",
+      "path": "/examples/finance-review/",
+      "tool": "skillsmith",
+      "template": "finance-review",
+      "recommendedTools": [
+        "roi",
+        "skillsmith",
+        "permission-guard"
+      ]
+    },
+    {
+      "id": "prospecting",
+      "title": "Business-signal prospecting walkthrough",
+      "description": "A fictional commercial vehicle offers a public business-identification clue. Research the company and prepare outreach without assuming funding need.",
+      "path": "/examples/prospecting/",
+      "tool": "workflow-forge",
+      "template": "prospecting",
+      "recommendedTools": [
+        "workflow-forge",
+        "skillsmith",
+        "roi"
+      ]
+    },
+    {
+      "id": "crm-enrichment",
+      "title": "CRM enrichment walkthrough",
+      "description": "A fictional CRM account has an outdated industry field and duplicate company names. Prepare a field-level comparison.",
+      "path": "/examples/crm-enrichment/",
+      "tool": "permission-guard",
+      "template": "crm",
+      "recommendedTools": [
+        "permission-guard",
+        "workflow-forge",
+        "stack-playground"
+      ]
+    },
+    {
+      "id": "marketing-campaign",
+      "title": "Affiliate campaign walkthrough",
+      "description": "A fictional partner promotes an existing resource through email and community channels. Reuse offer details and tracking links.",
+      "path": "/examples/marketing-campaign/",
+      "tool": "roi",
+      "template": "affiliate-promotion",
+      "recommendedTools": [
+        "template-library",
+        "workflow-forge",
+        "roi"
+      ]
+    },
+    {
+      "id": "article-to-video",
+      "title": "Article-to-video walkthrough",
+      "description": "An educational article is the starting point for a video. Extract supported claims and map narration to artwork.",
+      "path": "/examples/article-to-video/",
+      "tool": "skillsmith",
+      "template": "video-derivative",
+      "recommendedTools": [
+        "skillsmith",
+        "workflow-forge",
+        "project-workspace"
+      ]
+    },
+    {
+      "id": "operations-report",
+      "title": "Weekly operations walkthrough",
+      "description": "A fictional small team has a weekly metrics snapshot with missing values. Prepare a variance summary and owner action list.",
+      "path": "/examples/operations-report/",
+      "tool": "project-workspace",
+      "template": "operations-report",
+      "recommendedTools": [
+        "roi",
+        "skillsmith",
+        "project-workspace"
+      ]
+    },
+    {
+      "id": "funding-routing",
+      "title": "Funding product routing walkthrough",
+      "description": "A fictional business seeks equipment financing. Compare its objective with documented provider requirements without predicting approval.",
+      "path": "/examples/funding-routing/",
+      "tool": "advisor",
+      "template": "funding-routing",
+      "recommendedTools": [
+        "advisor",
+        "permission-guard",
+        "workflow-forge"
+      ]
     }
   ]
 }

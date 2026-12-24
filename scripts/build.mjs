@@ -38,5 +38,5 @@ const discovery=await buildDiscovery(root,dist,liveTools,learning,examples);
 const knowledge=await buildKnowledge(root,dist,liveTools);
 const search=[...new Map([...searchIndex(inventory,navigation,learning,examples,references),...knowledge,...discovery].map(x=>[x.path,x])).values()];
 await writeFile(resolve(dist,'data/search.generated.json'),JSON.stringify(search));
-async function headers(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);if(entry.isDirectory())await headers(file);else if(entry.name.endsWith('.html')){let html=await readFile(file,'utf8');const path='/'+file.slice(dist.length+1).replaceAll('\\','/').replace(/index\.html$/,'');await writeFile(file,header(html.replace(/v0\.(?:4\.[234]|5\.0)\./g,'v'+RELEASE+'.'),navigation,path));}}}
+async function headers(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);if(entry.isDirectory())await headers(file);else if(entry.name.endsWith('.html')){let html=await readFile(file,'utf8');const path='/'+file.slice(dist.length+1).replaceAll('\\','/').replace(/index\.html$/,'');await writeFile(file,header(html.replace(/v0\.(?:4\.[234]|5\.[01])\./g,'v'+RELEASE+'.'),navigation,path));}}}
 await headers(dist);

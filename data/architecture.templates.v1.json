@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
   "templates": [
     {
@@ -592,6 +592,210 @@
           6,
           5,
           "dependency"
+        ]
+      ]
+    },
+    {
+      "id": "campaign",
+      "name": "Marketing campaign architecture",
+      "objective": "Prepare source-backed campaign assets.",
+      "nodes": [
+        [
+          "data",
+          "Campaign brief"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "skill",
+          "Campaign preparation",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Verify sources and output"
+        ],
+        [
+          "output",
+          "Campaign package"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ]
+      ]
+    },
+    {
+      "id": "video-derivative",
+      "name": "Article-to-video architecture",
+      "objective": "Prepare narration and storyboard.",
+      "nodes": [
+        [
+          "data",
+          "Reviewed article"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "workflow",
+          "Video derivative procedure",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Verify sources and output"
+        ],
+        [
+          "output",
+          "Production brief"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ]
+      ]
+    },
+    {
+      "id": "funding-routing",
+      "name": "Funding product routing",
+      "objective": "Compare provider criteria without deciding approval.",
+      "nodes": [
+        [
+          "data",
+          "Applicant facts"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "skill",
+          "Product comparison",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Verify sources and output"
+        ],
+        [
+          "output",
+          "Routing draft"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ]
+      ]
+    },
+    {
+      "id": "pipeline-review",
+      "name": "CRM pipeline review",
+      "objective": "Prepare an evidence-backed next-action queue.",
+      "nodes": [
+        [
+          "data",
+          "Pipeline snapshot"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "app",
+          "CRM read connector",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Verify sources and output"
+        ],
+        [
+          "output",
+          "Action queue"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
         ]
       ]
     }

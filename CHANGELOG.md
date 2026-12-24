@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.2 — Applied Intelligence
+
+- Expanded 12 existing workflows and added six targeted industry workflows, preserving stable IDs and JSON/Markdown exports.
+- Added four architecture patterns and seven fictional implementation walkthroughs.
+- Connected template search, contextual recommendations and discovery metadata.
+
 ## v0.5.1 — Open Resource & AI Discovery
 
 - Indexed all existing product registries, schemas and technical records, preserving historical QA and manifest versions.

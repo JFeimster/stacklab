@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "templates": [
     {
       "id": "finance-review",
@@ -8,44 +8,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "read",
-      "description": "Retrieve authorized accounting information, apply a documented review and verify findings.",
+      "description": "Produce a reconciled monthly management review.",
       "category": "Finance",
-      "objective": "Retrieve authorized accounting information, apply a documented review and verify findings.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Produce a reconciled monthly management review.",
+      "inputs": "Ledger, bank reconciliation, prior month and budget",
+      "outputs": "Variance report, exceptions and management questions",
+      "limitations": "Not an audit; reconcile totals before interpreting changes.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Establish reporting period",
+          "description": "Confirm entity, cutoff and account coverage",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Close calendar and account list",
+          "outputs": "Reporting scope",
+          "validation": "Confirm dates and missing accounts",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Retrieve authorized accounting information, apply a documented review and verify findings.",
+          "name": "Reconcile balances",
+          "description": "Compare ledger and reconciled statements",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Ledger and reconciliations",
+          "outputs": "Exception schedule",
+          "validation": "Cross-check opening and closing balances",
+          "approval": false
+        },
+        {
+          "name": "Explain variances",
+          "description": "Compare budget and previous period",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Reconciled totals and budget",
+          "outputs": "Variance commentary",
+          "validation": "Show calculations and supporting rows",
+          "approval": false
+        },
+        {
+          "name": "Prepare management review",
+          "description": "Summarize cash flow and open decisions",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Variance schedule",
+          "outputs": "Management packet",
+          "validation": "Resolve or label material exceptions",
+          "approval": false
         }
+      ],
+      "trigger": "Monthly close",
+      "recommendedTools": [
+        "roi",
+        "skillsmith",
+        "permission-guard"
       ]
     },
     {
@@ -55,44 +83,72 @@
       "connection": "existing",
       "packaging": "yes",
       "action": "draft",
-      "description": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review.",
+      "description": "Prepare a reviewable applicant package.",
       "category": "Funding",
-      "objective": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Prepare a reviewable applicant package.",
+      "inputs": "Applicant-authorized intake, product requirements, document inventory",
+      "outputs": "Draft application and missing-item checklist",
+      "limitations": "No approval, underwriting or submission implied.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Identify funding objective",
+          "description": "Record purpose, amount and business profile",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Applicant intake",
+          "outputs": "Funding objective",
+          "validation": "Check applicant statements",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review.",
+          "name": "Inventory documents",
+          "description": "Map statements and supporting files to provider requirements",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Authorized document inventory",
+          "outputs": "Coverage matrix",
+          "validation": "Check dates and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare application",
+          "description": "Organize verified facts and unresolved questions",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Coverage matrix and intake",
+          "outputs": "Draft application packet",
+          "validation": "Do not guess missing values",
+          "approval": false
+        },
+        {
+          "name": "Review delivery readiness",
+          "description": "Identify destination and remaining applicant decisions",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Draft packet",
+          "outputs": "Handoff checklist",
+          "validation": "Confirm intended recipient and completeness",
+          "approval": false
         }
+      ],
+      "trigger": "New funding inquiry",
+      "recommendedTools": [
+        "workflow-forge",
+        "permission-guard",
+        "project-workspace"
       ]
     },
     {
@@ -102,44 +158,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Retrieve editorial records, standardize drafting and keep publishing separate.",
+      "description": "Turn a researched article into a coordinated campaign.",
       "category": "Editorial",
-      "objective": "Retrieve editorial records, standardize drafting and keep publishing separate.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Turn a researched article into a coordinated campaign.",
+      "inputs": "Keyword, audience, sources, existing URLs and assets",
+      "outputs": "Article, metadata and companion briefs",
+      "limitations": "Verify claims and citations; publication is separate.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Check content overlap",
+          "description": "Identify existing URLs and search intent",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Editorial brief and inventory",
+          "outputs": "Canonical content brief",
+          "validation": "Check keyword ownership",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Retrieve editorial records, standardize drafting and keep publishing separate.",
+          "name": "Research and write",
+          "description": "Use primary sources and distinguish evidence from recommendations",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Brief and sources",
+          "outputs": "Article with citations",
+          "validation": "Check factual claims and metadata",
+          "approval": false
+        },
+        {
+          "name": "Package companions",
+          "description": "Adapt article for video, email, social and community",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Reviewed article and assets",
+          "outputs": "Channel drafts",
+          "validation": "Preserve claims and disclosures",
+          "approval": false
+        },
+        {
+          "name": "Prepare release handoff",
+          "description": "Record final versions and destinations",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Article and companions",
+          "outputs": "Editorial handoff",
+          "validation": "Verify fidelity and destination requirements",
+          "approval": false
         }
+      ],
+      "trigger": "Accepted editorial brief",
+      "recommendedTools": [
+        "workflow-forge",
+        "skillsmith",
+        "project-workspace"
       ]
     },
     {
@@ -149,44 +233,72 @@
       "connection": "custom",
       "packaging": "no",
       "action": "read",
-      "description": "Expose a scoped calculation function, with verified inputs and outputs.",
+      "description": "Define a deterministic calculation and portable contract.",
       "category": "Data",
-      "objective": "Expose a scoped calculation function, with verified inputs and outputs.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Define a deterministic calculation and portable contract.",
+      "inputs": "Formula, units, sample inputs and expected results",
+      "outputs": "Schema, fixtures and validation report",
+      "limitations": "Local fixture only; not a deployed API.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "MCP"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Specify function",
+          "description": "Define inputs, units, ranges and formula",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Calculation rules",
+          "outputs": "Function specification",
+          "validation": "Confirm units and edge cases",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Expose a scoped calculation function, with verified inputs and outputs.",
+          "name": "Define contract",
+          "description": "Describe fields, outputs and errors",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Function specification",
+          "outputs": "Input/output schema",
+          "validation": "Check required fields and bounds",
+          "approval": false
+        },
+        {
+          "name": "Test synthetic fixtures",
+          "description": "Calculate expected normal and invalid results",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Schema and examples",
+          "outputs": "Fixture set",
+          "validation": "Cross-check arithmetic",
+          "approval": false
+        },
+        {
+          "name": "Package implementation",
+          "description": "Prepare scaffold and test instructions",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Contract and fixtures",
+          "outputs": "Portable package",
+          "validation": "No live service or credentials assumed",
+          "approval": false
         }
+      ],
+      "trigger": "New calculation requirement",
+      "recommendedTools": [
+        "mcp-workshop",
+        "stack-playground",
+        "plugin-blueprint"
       ]
     },
     {
@@ -196,44 +308,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare document collection using authorized inputs and human review.",
+      "description": "Organize requested files and track missing items.",
       "category": "Operations",
-      "objective": "Prepare document collection using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Organize requested files and track missing items.",
+      "inputs": "Authorized inventory, requirements and due dates",
+      "outputs": "Coverage matrix and request draft",
+      "limitations": "Do not assume access to missing documents.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Define requirements",
+          "description": "Identify types, periods and formats",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Recipient requirements",
+          "outputs": "Checklist",
+          "validation": "Verify current requirements",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare document collection using authorized inputs and human review.",
+          "name": "Inventory available files",
+          "description": "Match files to checklist entries",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Authorized inventory",
+          "outputs": "Coverage report",
+          "validation": "Check dates and duplicates",
+          "approval": false
+        },
+        {
+          "name": "Prepare missing-item request",
+          "description": "Draft a request for gaps only",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Coverage report",
+          "outputs": "Request draft",
+          "validation": "Exclude unnecessary sensitive data",
+          "approval": false
+        },
+        {
+          "name": "Assemble handoff",
+          "description": "Organize references and outstanding items",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Available files",
+          "outputs": "Document handoff",
+          "validation": "Check destination and file names",
+          "approval": false
         }
+      ],
+      "trigger": "New document request",
+      "recommendedTools": [
+        "workflow-forge",
+        "permission-guard",
+        "project-workspace"
       ]
     },
     {
@@ -243,44 +383,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare loan-broker prospecting using authorized inputs and human review.",
+      "description": "Convert a business signal into a researched prospect.",
       "category": "Funding",
-      "objective": "Prepare loan-broker prospecting using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Convert a business signal into a researched prospect.",
+      "inputs": "Business name or public signal, target criteria and sources",
+      "outputs": "Evidence-backed prospect record and outreach draft",
+      "limitations": "Do not infer funding need from appearance; no automatic contact.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Capture business signal",
+          "description": "Record observed identity and context",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Business signal or vehicle signage",
+          "outputs": "Research seed",
+          "validation": "Separate observations from assumptions",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare loan-broker prospecting using authorized inputs and human review.",
+          "name": "Research business identity",
+          "description": "Verify company, industry and public contact channels",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Research seed and public sources",
+          "outputs": "Source-linked record",
+          "validation": "Cross-check identity and source dates",
+          "approval": false
+        },
+        {
+          "name": "Assess relevance",
+          "description": "Compare context with target criteria",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Company record and criteria",
+          "outputs": "Relevance notes",
+          "validation": "Avoid invented revenue or funding need",
+          "approval": false
+        },
+        {
+          "name": "Prepare outreach and follow-up",
+          "description": "Draft message and next action",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Relevance notes and contact channel",
+          "outputs": "Outreach draft and task",
+          "validation": "Check accuracy and duplication",
+          "approval": false
         }
+      ],
+      "trigger": "Observed business opportunity",
+      "recommendedTools": [
+        "workflow-forge",
+        "skillsmith",
+        "roi"
       ]
     },
     {
@@ -290,44 +458,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare lead qualification using authorized inputs and human review.",
+      "description": "Prioritize leads using observable fit criteria.",
       "category": "Sales",
-      "objective": "Prepare lead qualification using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Prioritize leads using observable fit criteria.",
+      "inputs": "Lead record, target profile and criteria",
+      "outputs": "Fit assessment and next-action queue",
+      "limitations": "Unknown values stay unknown; no automated credit decision.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Normalize lead information",
+          "description": "Identify company, channel and objective",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Lead record",
+          "outputs": "Normalized lead",
+          "validation": "Check identity and required fields",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare lead qualification using authorized inputs and human review.",
+          "name": "Apply fit criteria",
+          "description": "Compare known attributes with criteria",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Lead and criteria",
+          "outputs": "Fit rationale",
+          "validation": "Separate evidence from unknowns",
+          "approval": false
+        },
+        {
+          "name": "Identify discovery questions",
+          "description": "List missing details for a useful conversation",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Fit rationale",
+          "outputs": "Question list",
+          "validation": "Avoid redundant questions",
+          "approval": false
+        },
+        {
+          "name": "Prioritize follow-up",
+          "description": "Assign next action and reason",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Rationale and questions",
+          "outputs": "Prioritized queue",
+          "validation": "Check ownership and duplicates",
+          "approval": false
         }
+      ],
+      "trigger": "New lead",
+      "recommendedTools": [
+        "advisor",
+        "workflow-forge",
+        "permission-guard"
       ]
     },
     {
@@ -337,44 +533,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare crm enrichment using authorized inputs and human review.",
+      "description": "Prepare evidence-backed CRM updates without duplicates.",
       "category": "Sales",
-      "objective": "Prepare crm enrichment using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Prepare evidence-backed CRM updates without duplicates.",
+      "inputs": "CRM records, public sources and field mapping",
+      "outputs": "Proposed field changes and duplicate-resolution queue",
+      "limitations": "Do not overwrite verified data with guesses; writes are separate.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Identify record and gaps",
+          "description": "Read fields and record ID",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "CRM record",
+          "outputs": "Gap inventory",
+          "validation": "Check identity",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare crm enrichment using authorized inputs and human review.",
+          "name": "Collect corroborating evidence",
+          "description": "Research missing business attributes",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Gap inventory and public sources",
+          "outputs": "Field evidence",
+          "validation": "Record source and date",
+          "approval": false
+        },
+        {
+          "name": "Compare proposed changes",
+          "description": "Distinguish additions, conflicts and unchanged fields",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Existing and proposed values",
+          "outputs": "Field-level diff",
+          "validation": "Check duplicates and conflicts",
+          "approval": false
+        },
+        {
+          "name": "Prepare update queue",
+          "description": "Package record ID and provenance",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Field-level diff",
+          "outputs": "Reviewable update queue",
+          "validation": "Preserve unrelated fields",
+          "approval": false
         }
+      ],
+      "trigger": "CRM hygiene review",
+      "recommendedTools": [
+        "permission-guard",
+        "workflow-forge",
+        "stack-playground"
       ]
     },
     {
@@ -384,44 +608,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare sales outreach preparation using authorized inputs and human review.",
+      "description": "Prepare relevant outreach and follow-up.",
       "category": "Sales",
-      "objective": "Prepare sales outreach preparation using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Prepare relevant outreach and follow-up.",
+      "inputs": "Verified context, offer and channel constraints",
+      "outputs": "Message variants and follow-up plan",
+      "limitations": "No sending or invented personalization.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Establish audience context",
+          "description": "Identify role, known need and channel",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Qualified prospect",
+          "outputs": "Audience brief",
+          "validation": "Verify personalization evidence",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare sales outreach preparation using authorized inputs and human review.",
+          "name": "Draft initial message",
+          "description": "Connect offer to documented context",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Audience brief and offer",
+          "outputs": "Initial message",
+          "validation": "Check claims and next action",
+          "approval": false
+        },
+        {
+          "name": "Plan follow-up",
+          "description": "Draft distinct responses to activity or inactivity",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Initial message and rules",
+          "outputs": "Follow-up sequence",
+          "validation": "Avoid misleading copy",
+          "approval": false
+        },
+        {
+          "name": "Review outreach queue",
+          "description": "Check recipient, message and timing",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Message sequence",
+          "outputs": "Outreach package",
+          "validation": "Check opt-outs and duplicates",
+          "approval": false
         }
+      ],
+      "trigger": "Qualified prospect",
+      "recommendedTools": [
+        "skillsmith",
+        "workflow-forge",
+        "roi"
       ]
     },
     {
@@ -431,44 +683,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare marketing campaign preparation using authorized inputs and human review.",
+      "description": "Package an offer into trackable multi-channel assets.",
       "category": "Marketing",
-      "objective": "Prepare marketing campaign preparation using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Package an offer into trackable multi-channel assets.",
+      "inputs": "Offer, audience, source content and creative assets",
+      "outputs": "Channel copy, tracking links and measurement plan",
+      "limitations": "No ad spend or publication implied.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Define objective",
+          "description": "Set audience, offer and conversion event",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Campaign brief",
+          "outputs": "Measurement objective",
+          "validation": "Check conversion definition",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare marketing campaign preparation using authorized inputs and human review.",
+          "name": "Reuse source assets",
+          "description": "Select relevant existing content and destinations",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Asset inventory",
+          "outputs": "Asset mapping",
+          "validation": "Confirm rights, claims and links",
+          "approval": false
+        },
+        {
+          "name": "Prepare channel variants",
+          "description": "Draft tailored copy and tracking parameters",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Asset mapping",
+          "outputs": "Channel packages",
+          "validation": "Validate links and disclosures",
+          "approval": false
+        },
+        {
+          "name": "Build measurement plan",
+          "description": "Define baseline and comparison signals",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Channel packages",
+          "outputs": "Measurement plan",
+          "validation": "Separate clicks from conversions",
+          "approval": false
         }
+      ],
+      "trigger": "New campaign brief",
+      "recommendedTools": [
+        "workflow-forge",
+        "roi",
+        "template-library"
       ]
     },
     {
@@ -478,44 +758,72 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare customer onboarding using authorized inputs and human review.",
+      "description": "Translate intake into an implementation handoff.",
       "category": "Operations",
-      "objective": "Prepare customer onboarding using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Translate intake into an implementation handoff.",
+      "inputs": "Customer intake, purchased scope and requirements",
+      "outputs": "Setup checklist, responsibilities and milestones",
+      "limitations": "No automatic account creation or messaging.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Confirm purchased scope",
+          "description": "Review goals and deliverables",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Intake and scope",
+          "outputs": "Scope summary",
+          "validation": "Resolve mismatches",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare customer onboarding using authorized inputs and human review.",
+          "name": "Map requirements",
+          "description": "Identify dependencies and responsible parties",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Scope summary",
+          "outputs": "Setup checklist",
+          "validation": "Check required access",
+          "approval": false
+        },
+        {
+          "name": "Prepare kickoff package",
+          "description": "Draft timeline and handoff materials",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Setup checklist",
+          "outputs": "Kickoff package",
+          "validation": "Avoid invented dates",
+          "approval": false
+        },
+        {
+          "name": "Review readiness",
+          "description": "Confirm owners and dependencies",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Kickoff package",
+          "outputs": "Implementation handoff",
+          "validation": "Check acceptance criteria",
+          "approval": false
         }
+      ],
+      "trigger": "New customer",
+      "recommendedTools": [
+        "workflow-forge",
+        "skillsmith",
+        "project-workspace"
       ]
     },
     {
@@ -525,43 +833,471 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Prepare operational sop development using authorized inputs and human review.",
+      "description": "Convert a repeatable process into a testable SOP.",
       "category": "Operations",
-      "objective": "Prepare operational sop development using authorized inputs and human review.",
-      "inputs": "Authorized source materials and documented requirements",
-      "outputs": "Reviewed draft and outstanding questions",
-      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "objective": "Convert a repeatable process into a testable SOP.",
+      "inputs": "Process notes, examples, exceptions and owner",
+      "outputs": "Versioned SOP with checks and escalation rules",
+      "limitations": "Validate representative cases before adopting.",
       "suggestedComponents": [
         "human",
-        "AI"
+        "AI",
+        "skill",
+        "app"
       ],
       "permissions": [
         "read",
         "draft"
       ],
       "approvalGates": [
-        "Human review before external action"
+        "External actions require separate authorization; this template prepares an artifact."
       ],
       "stages": [
         {
-          "name": "Gather authorized inputs",
-          "description": "Confirm scope and available materials.",
+          "name": "Map current process",
+          "description": "Identify trigger, steps, outputs and owner",
           "responsibility": "human",
           "operation": "read",
-          "inputs": "Authorized materials",
-          "outputs": "Input inventory",
-          "validation": "Check authorization and completeness",
+          "inputs": "Process notes",
+          "outputs": "Process map",
+          "validation": "Check actual examples",
           "approval": false
         },
         {
-          "name": "Prepare and review",
-          "description": "Prepare operational sop development using authorized inputs and human review.",
+          "name": "Draft procedure",
+          "description": "Write ordered instructions and exceptions",
           "responsibility": "AI",
           "operation": "draft",
-          "inputs": "Input inventory",
-          "outputs": "Draft and open questions",
-          "validation": "Human verifies accuracy and completeness",
-          "approval": true
+          "inputs": "Process map",
+          "outputs": "SOP draft",
+          "validation": "Every branch has an outcome",
+          "approval": false
+        },
+        {
+          "name": "Test representative cases",
+          "description": "Walk through routine and exceptional cases",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "SOP draft and examples",
+          "outputs": "Test findings",
+          "validation": "Record mismatches",
+          "approval": false
+        },
+        {
+          "name": "Finalize handoff",
+          "description": "Refine procedure and identify owner",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Test findings",
+          "outputs": "Versioned SOP",
+          "validation": "Confirm acceptance and escalation",
+          "approval": false
+        }
+      ],
+      "trigger": "Recurring task",
+      "recommendedTools": [
+        "skillsmith",
+        "workflow-forge",
+        "stack-readiness"
+      ]
+    },
+    {
+      "id": "cash-flow",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "name": "Cash-flow trend review",
+      "category": "Finance",
+      "objective": "Prepare an evidence-based cash-flow summary.",
+      "description": "Prepare an evidence-based cash-flow summary.",
+      "trigger": "Monthly reporting",
+      "inputs": "Authorized inflows, outflows and balances",
+      "outputs": "Trend report and questions",
+      "limitations": "Not a financing eligibility determination.",
+      "recommendedTools": [
+        "roi",
+        "workflow-forge",
+        "skillsmith"
+      ],
+      "suggestedComponents": [
+        "human",
+        "AI",
+        "skill",
+        "app"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "External actions require separate authorization; this template prepares an artifact."
+      ],
+      "stages": [
+        {
+          "name": "Normalize periods",
+          "description": "Align dates and categories",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Cash-flow data",
+          "outputs": "Monthly totals",
+          "validation": "Reconcile balances",
+          "approval": false
+        },
+        {
+          "name": "Calculate trends",
+          "description": "Calculate net movement and recurring expenses",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Monthly totals",
+          "outputs": "Trend table",
+          "validation": "Check formulas",
+          "approval": false
+        },
+        {
+          "name": "Review exceptions",
+          "description": "Identify seasonality and anomalies",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Trend table",
+          "outputs": "Exception notes",
+          "validation": "Separate patterns from projections",
+          "approval": false
+        }
+      ]
+    },
+    {
+      "id": "funding-routing",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "name": "Funding product routing",
+      "category": "Funding",
+      "objective": "Compare applicant facts with documented criteria.",
+      "description": "Compare applicant facts with documented criteria.",
+      "trigger": "Prepared applicant profile",
+      "inputs": "Applicant facts and current provider requirements",
+      "outputs": "Product comparison and missing criteria",
+      "limitations": "No automated eligibility or approval determination.",
+      "recommendedTools": [
+        "advisor",
+        "permission-guard",
+        "workflow-forge"
+      ],
+      "suggestedComponents": [
+        "human",
+        "AI",
+        "skill",
+        "app"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "External actions require separate authorization; this template prepares an artifact."
+      ],
+      "stages": [
+        {
+          "name": "Summarize applicant facts",
+          "description": "Record stated use and verified metrics",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized profile",
+          "outputs": "Fact summary",
+          "validation": "Mark unknown values",
+          "approval": false
+        },
+        {
+          "name": "Compare product criteria",
+          "description": "Match facts against documented requirements",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Facts and criteria",
+          "outputs": "Comparison matrix",
+          "validation": "Cite requirements and date",
+          "approval": false
+        },
+        {
+          "name": "Prepare options",
+          "description": "List pathways, gaps and questions",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Comparison matrix",
+          "outputs": "Routing draft",
+          "validation": "Do not promise terms or approval",
+          "approval": false
+        }
+      ]
+    },
+    {
+      "id": "pipeline-review",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "name": "CRM pipeline review",
+      "category": "Sales",
+      "objective": "Prioritize actionable pipeline follow-up.",
+      "description": "Prioritize actionable pipeline follow-up.",
+      "trigger": "Weekly review",
+      "inputs": "CRM stages, activity, owner and next action",
+      "outputs": "Pipeline exceptions and action list",
+      "limitations": "CRM changes require separate execution.",
+      "recommendedTools": [
+        "workflow-forge",
+        "roi",
+        "permission-guard"
+      ],
+      "suggestedComponents": [
+        "human",
+        "AI",
+        "skill",
+        "app"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "External actions require separate authorization; this template prepares an artifact."
+      ],
+      "stages": [
+        {
+          "name": "Read pipeline snapshot",
+          "description": "Collect stage and activity dates",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "CRM snapshot",
+          "outputs": "Pipeline inventory",
+          "validation": "Check duplicates and owners",
+          "approval": false
+        },
+        {
+          "name": "Find stalled opportunities",
+          "description": "Flag missing actions and inconsistent stages",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Pipeline inventory",
+          "outputs": "Exception queue",
+          "validation": "Apply defined stages",
+          "approval": false
+        },
+        {
+          "name": "Prepare follow-up plan",
+          "description": "Prioritize actions by owner",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Exception queue",
+          "outputs": "Owner action list",
+          "validation": "Avoid invented deadlines",
+          "approval": false
+        }
+      ]
+    },
+    {
+      "id": "affiliate-promotion",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "name": "Affiliate resource campaign",
+      "category": "Marketing",
+      "objective": "Package partner resources into attributable promotion.",
+      "description": "Package partner resources into attributable promotion.",
+      "trigger": "Partner opportunity",
+      "inputs": "Offer, terms, source content and assets",
+      "outputs": "Channel copy, tracked links and disclosures",
+      "limitations": "No earnings promises or paid promotion.",
+      "recommendedTools": [
+        "template-library",
+        "workflow-forge",
+        "roi"
+      ],
+      "suggestedComponents": [
+        "human",
+        "AI",
+        "skill",
+        "app"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "External actions require separate authorization; this template prepares an artifact."
+      ],
+      "stages": [
+        {
+          "name": "Verify offer context",
+          "description": "Identify audience, terms and disclosures",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Offer and terms",
+          "outputs": "Offer brief",
+          "validation": "Confirm current terms",
+          "approval": false
+        },
+        {
+          "name": "Assemble resource package",
+          "description": "Reuse relevant tools and content",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Brief and assets",
+          "outputs": "Promotional draft",
+          "validation": "Check claims and destinations",
+          "approval": false
+        },
+        {
+          "name": "Plan distribution",
+          "description": "Assign channels and public labels",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Promotional draft",
+          "outputs": "Distribution package",
+          "validation": "Verify links and disclosures",
+          "approval": false
+        }
+      ]
+    },
+    {
+      "id": "video-derivative",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "name": "Article-to-video production",
+      "category": "Editorial",
+      "objective": "Turn an existing article into a video production brief.",
+      "description": "Turn an existing article into a video production brief.",
+      "trigger": "Approved article",
+      "inputs": "Article, citations, artwork and channel requirements",
+      "outputs": "Narration, storyboard and metadata",
+      "limitations": "No rendering, credit use or publishing implied.",
+      "recommendedTools": [
+        "skillsmith",
+        "workflow-forge",
+        "project-workspace"
+      ],
+      "suggestedComponents": [
+        "human",
+        "AI",
+        "skill",
+        "app"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "External actions require separate authorization; this template prepares an artifact."
+      ],
+      "stages": [
+        {
+          "name": "Extract narrative",
+          "description": "Identify supported claims and audience takeaway",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Approved article",
+          "outputs": "Narrative outline",
+          "validation": "Preserve limitations",
+          "approval": false
+        },
+        {
+          "name": "Draft spoken script",
+          "description": "Write narration for selected format",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Narrative outline",
+          "outputs": "Voiceover script",
+          "validation": "Check runtime assumptions",
+          "approval": false
+        },
+        {
+          "name": "Plan visual sequence",
+          "description": "Map scenes to existing assets",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Script and inventory",
+          "outputs": "Storyboard and asset list",
+          "validation": "Check claim-to-visual alignment",
+          "approval": false
+        },
+        {
+          "name": "Package video metadata",
+          "description": "Prepare title, description and source links",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Storyboard and article",
+          "outputs": "Production handoff",
+          "validation": "Verify destinations",
+          "approval": false
+        }
+      ]
+    },
+    {
+      "id": "operations-report",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "name": "Recurring operations report",
+      "category": "Operations",
+      "objective": "Summarize metrics and actionable exceptions.",
+      "description": "Summarize metrics and actionable exceptions.",
+      "trigger": "Weekly review",
+      "inputs": "Metrics, task status and targets",
+      "outputs": "Performance summary and exception list",
+      "limitations": "Incomplete metrics are not verified results.",
+      "recommendedTools": [
+        "roi",
+        "skillsmith",
+        "project-workspace"
+      ],
+      "suggestedComponents": [
+        "human",
+        "AI",
+        "skill",
+        "app"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "External actions require separate authorization; this template prepares an artifact."
+      ],
+      "stages": [
+        {
+          "name": "Collect metrics",
+          "description": "Read current and prior metrics",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized metrics",
+          "outputs": "Metric table",
+          "validation": "Check dates and gaps",
+          "approval": false
+        },
+        {
+          "name": "Compare performance",
+          "description": "Calculate changes and exceptions",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Metrics and targets",
+          "outputs": "Variance report",
+          "validation": "Check arithmetic",
+          "approval": false
+        },
+        {
+          "name": "Prepare action summary",
+          "description": "Identify actions and owners",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Variance report",
+          "outputs": "Review packet",
+          "validation": "Separate proposed from completed actions",
+          "approval": false
         }
       ]
     }
