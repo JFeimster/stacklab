@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "documents": [
     {
       "title": "Architecture",
@@ -25,6 +25,36 @@
       "title": "Deployment",
       "source": "docs/DEPLOYMENT.md",
       "path": "/knowledge/docs/DEPLOYMENT.md"
+    },
+    {
+      "title": "Design system",
+      "source": "docs/DESIGN-SYSTEM.md",
+      "path": "/knowledge/docs/DESIGN-SYSTEM.md",
+      "description": "Design tokens, themes and presentation"
+    },
+    {
+      "title": "Product roadmap",
+      "source": "docs/PRODUCT-ROADMAP.md",
+      "path": "/knowledge/docs/PRODUCT-ROADMAP.md",
+      "description": "Released and planned capabilities"
+    },
+    {
+      "title": "Source references",
+      "source": "docs/SOURCE-REFERENCES.md",
+      "path": "/knowledge/docs/SOURCE-REFERENCES.md",
+      "description": "Source attribution and reuse decisions"
+    },
+    {
+      "title": "Historical file manifest",
+      "source": "docs/FILE-MANIFEST.json",
+      "path": "/knowledge/docs/FILE-MANIFEST.json",
+      "description": "Original v0.1.0 SHA256 inventory, not current checksums"
+    },
+    {
+      "title": "Historical QA results",
+      "source": "docs/QA-RESULTS.json",
+      "path": "/knowledge/docs/QA-RESULTS.json",
+      "description": "Historical release-specific tests and limitations, not current QA"
     }
   ],
   "registries": [
@@ -122,6 +152,73 @@
       "title": "glossary schema",
       "path": "/schemas/glossary.schema.json",
       "kind": "Schema"
+    },
+    {
+      "title": "Brand configuration",
+      "path": "/data/brand.config.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Assessment question bank",
+      "path": "/data/challenge.questions.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Design source references",
+      "path": "/data/design-source-reference.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Design themes",
+      "path": "/data/design-themes.registry.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Documentation inventory",
+      "path": "/data/documentation.registry.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Promotional assets",
+      "path": "/data/promotional-assets.registry.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Readiness assessment model",
+      "path": "/data/readiness.model.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Educational and ecosystem resources",
+      "path": "/data/resources.registry.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Source asset provenance",
+      "path": "/data/source-assets.registry.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "Historical file manifest",
+      "path": "/knowledge/docs/FILE-MANIFEST.json",
+      "kind": "Historical record"
+    },
+    {
+      "title": "Historical QA results",
+      "path": "/knowledge/docs/QA-RESULTS.json",
+      "kind": "Historical record"
+    },
+    {
+      "title": "Tool capabilities (generated)",
+      "path": "/data/capabilities.registry.v1.json",
+      "kind": "Generated registry",
+      "generated": true
+    },
+    {
+      "title": "Discovery manifest (generated)",
+      "path": "/discovery.json",
+      "kind": "Generated manifest",
+      "generated": true
     }
   ],
   "pages": [

@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.1 — Open Resource & AI Discovery
+
+- Indexed all existing product registries, schemas and technical records, preserving historical QA and manifest versions.
+- Generated a capability registry, discovery manifest, llms.txt and SoftwareApplication metadata with related resources for all 14 tools.
+- Preserved browser-local execution and existing security policies.
+
 ## v0.5.0 — Technical Resource Architecture
 
 - Added six public knowledge pages, a curated registry explorer, searchable glossary and compatibility matrix.

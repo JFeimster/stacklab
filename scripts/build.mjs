@@ -1,3 +1,4 @@
+import {buildDiscovery} from './discovery.mjs';
 import {buildKnowledge} from './knowledge.mjs';
 import {header,searchIndex} from './navigation.mjs';
 import {readdir} from 'node:fs/promises';
@@ -32,8 +33,10 @@ await writeFile(resolve(releaseDir,'stacklab-editorial-v'+RELEASE+'.zip'),new Ui
 console.log('Built static site in dist/ (no runtime dependencies).');
 
 const navigation=await json('data/navigation.registry.v1.json');
-const knowledge=await buildKnowledge(root,dist,catalog(inventory,distribution,assets));
-const search=[...new Map([...searchIndex(inventory,navigation,learning,examples,references),...knowledge].map(x=>[x.path,x])).values()];
+const liveTools=catalog(inventory,distribution,assets);
+const discovery=await buildDiscovery(root,dist,liveTools,learning,examples);
+const knowledge=await buildKnowledge(root,dist,liveTools);
+const search=[...new Map([...searchIndex(inventory,navigation,learning,examples,references),...knowledge,...discovery].map(x=>[x.path,x])).values()];
 await writeFile(resolve(dist,'data/search.generated.json'),JSON.stringify(search));
-async function headers(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);if(entry.isDirectory())await headers(file);else if(entry.name.endsWith('.html')){let html=await readFile(file,'utf8');const path='/'+file.slice(dist.length+1).replaceAll('\\','/').replace(/index\.html$/,'');await writeFile(file,header(html.replace(/v0\.4\.[234]\./g,'v'+RELEASE+'.'),navigation,path));}}}
+async function headers(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);if(entry.isDirectory())await headers(file);else if(entry.name.endsWith('.html')){let html=await readFile(file,'utf8');const path='/'+file.slice(dist.length+1).replaceAll('\\','/').replace(/index\.html$/,'');await writeFile(file,header(html.replace(/v0\.(?:4\.[234]|5\.0)\./g,'v'+RELEASE+'.'),navigation,path));}}}
 await headers(dist);
