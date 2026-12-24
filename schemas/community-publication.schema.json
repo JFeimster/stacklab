@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "community publication",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "toolID",
+    "targetGroupName",
+    "targetGroupURL",
+    "postTitle",
+    "featuredImage",
+    "imageFilename",
+    "imageAlt",
+    "imageHyperlink",
+    "postCaption",
+    "practicalUseCases",
+    "embedCode",
+    "standaloneToolURL",
+    "relevantArticleLinks",
+    "relevantVideoLinks",
+    "primaryButtonLabel",
+    "primaryButtonDestination",
+    "secondaryButtonLabel",
+    "secondaryButtonDestination",
+    "discussionQuestion",
+    "hashtags",
+    "trackingParameters",
+    "postingOrder",
+    "platformFallback",
+    "publicationStatus"
+  ],
+  "properties": {
+    "toolID": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "targetGroupName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "targetGroupURL": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "postTitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "featuredImage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "imageFilename": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageAlt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageHyperlink": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "postCaption": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "practicalUseCases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "embedCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "standaloneToolURL": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "relevantArticleLinks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      }
+    },
+    "relevantVideoLinks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      }
+    },
+    "primaryButtonLabel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "primaryButtonDestination": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "secondaryButtonLabel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "secondaryButtonDestination": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "discussionQuestion": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hashtags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "trackingParameters": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "postingOrder": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "platformFallback": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publicationStatus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

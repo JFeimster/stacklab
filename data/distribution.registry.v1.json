@@ -1,0 +1,449 @@
+{
+  "version": "1.0.0",
+  "release": "0.4.0",
+  "categories": {
+    "architecture": "AI Architecture",
+    "studio": "Workflow Studio",
+    "developer": "Developer Toolkit"
+  },
+  "references": [
+    "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+    "https://www.linkedin.com/pulse/stop-collecting-ai-tools-start-building-ai-powered-systems-feimster-mosef",
+    "https://youtu.be/jwv2UVeO0KA",
+    "https://funding-agency-blueprint.vercel.app/"
+  ],
+  "tools": {
+    "advisor": {
+      "category": "architecture",
+      "focus": "Architecture decisions",
+      "extended": "Decide whether a business problem calls for native AI, an app, a skill, a plugin, or MCP.",
+      "audiences": [
+        "Business operators",
+        "AI architects"
+      ],
+      "useCases": [
+        "Plan an intake workflow",
+        "Check connections and permissions"
+      ],
+      "support": "embed",
+      "height": 960,
+      "storage": "Workspace storage is optional for the architecture handoff.",
+      "exports": [
+        "Markdown",
+        "JSON",
+        "CSV",
+        "Print"
+      ],
+      "next": "stack-playground",
+      "composition": "branch",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations.",
+      "references": [
+        "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp"
+      ]
+    },
+    "explorer": {
+      "category": "architecture",
+      "focus": "Component field guide",
+      "extended": "Compare four AI components and inspect where each fits in an implementation.",
+      "audiences": [
+        "AI learners",
+        "Implementation teams"
+      ],
+      "useCases": [
+        "Teach the component model",
+        "Compare capabilities side by side"
+      ],
+      "support": "embed",
+      "height": 1620,
+      "storage": "No browser storage required to browse.",
+      "exports": [],
+      "next": "advisor",
+      "composition": "layers",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "roi": {
+      "category": "architecture",
+      "focus": "Capacity economics",
+      "extended": "Compare recovered working capacity with setup and ongoing costs using editable assumptions.",
+      "audiences": [
+        "Funding professionals",
+        "Operations leads"
+      ],
+      "useCases": [
+        "Estimate capacity value",
+        "Compare workflow assumptions"
+      ],
+      "support": "embed",
+      "height": 1740,
+      "storage": "Browser workspace is optional for the implementation handoff.",
+      "exports": [
+        "Markdown",
+        "JSON",
+        "CSV",
+        "Print"
+      ],
+      "next": "build-or-buy",
+      "composition": "bars",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "workflow-forge": {
+      "category": "studio",
+      "focus": "Workflow design",
+      "extended": "Build a staged operating procedure with triggers, owners, controls and handoffs.",
+      "audiences": [
+        "Operations teams",
+        "Process owners"
+      ],
+      "useCases": [
+        "Map a repeatable intake process",
+        "Draft an implementation checklist"
+      ],
+      "support": "conditional",
+      "height": 1350,
+      "storage": "Editing and exports are available without saving; project handoffs require browser storage.",
+      "exports": [
+        "Markdown",
+        "JSON"
+      ],
+      "next": "skillsmith",
+      "composition": "sequence",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "skillsmith": {
+      "category": "studio",
+      "focus": "Reusable instructions",
+      "extended": "Turn a defined procedure into reusable skill instructions with review and constraints.",
+      "audiences": [
+        "Process owners",
+        "AI implementers"
+      ],
+      "useCases": [
+        "Package a repeatable checklist",
+        "Document human review requirements"
+      ],
+      "support": "conditional",
+      "height": 1740,
+      "storage": "Project save and handoff depend on browser storage.",
+      "exports": [
+        "SKILL.md",
+        "Markdown",
+        "JSON"
+      ],
+      "next": "permission-guard",
+      "composition": "document",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "template-library": {
+      "category": "studio",
+      "focus": "Workflow starting points",
+      "extended": "Find an existing workflow template and open it as an editable starting point.",
+      "audiences": [
+        "Operations teams",
+        "Community educators"
+      ],
+      "useCases": [
+        "Browse reusable procedures",
+        "Start a workflow from a template"
+      ],
+      "support": "conditional",
+      "height": 3150,
+      "storage": "Catalog browsing can run without storage; opening a template is best done in the full site.",
+      "exports": [
+        "Markdown",
+        "JSON"
+      ],
+      "next": "workflow-forge",
+      "composition": "library",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "permission-guard": {
+      "category": "studio",
+      "focus": "Authorization decisions",
+      "extended": "Assess data access, outbound actions and approval boundaries before implementation.",
+      "audiences": [
+        "Risk reviewers",
+        "Automation owners"
+      ],
+      "useCases": [
+        "Draft a permission matrix",
+        "Identify where approvals belong"
+      ],
+      "support": "conditional",
+      "height": 1250,
+      "storage": "Saving and downstream project handoffs depend on browser storage. Verify approvals with the relevant owner.",
+      "exports": [
+        "Markdown",
+        "JSON"
+      ],
+      "next": "plugin-blueprint",
+      "composition": "guard",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "project-workspace": {
+      "category": "studio",
+      "focus": "Local project artifacts",
+      "extended": "Organize saved artifacts, reopen tool work and transfer projects through JSON exports.",
+      "audiences": [
+        "Project leads",
+        "Implementation teams"
+      ],
+      "useCases": [
+        "Review project artifacts",
+        "Transfer a project backup"
+      ],
+      "support": "link",
+      "height": 0,
+      "storage": "Browser-local storage is required for the workspace. Export backups before moving browsers.",
+      "exports": [
+        "Project JSON",
+        "Workspace backup JSON"
+      ],
+      "next": "workflow-forge",
+      "composition": "folders",
+      "channels": [
+        "shared",
+        "partner",
+        "wix-group",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "plugin-blueprint": {
+      "category": "developer",
+      "focus": "Capability packaging",
+      "extended": "Map plugin capabilities and permissions into an inspectable developer scaffold.",
+      "audiences": [
+        "Developers",
+        "Technical leads"
+      ],
+      "useCases": [
+        "Review a capability manifest",
+        "Export a package scaffold"
+      ],
+      "support": "conditional",
+      "height": 2450,
+      "storage": "Workspace save depends on storage. Generated scaffolding still needs implementation and installation review.",
+      "exports": [
+        "Markdown",
+        "JSON",
+        "ZIP"
+      ],
+      "next": "permission-guard",
+      "composition": "modules",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "mcp-workshop": {
+      "category": "developer",
+      "focus": "Tool contracts",
+      "extended": "Define MCP tools and parameter schemas, validate synthetic inputs and export a local server fixture.",
+      "audiences": [
+        "Developers",
+        "Integration designers"
+      ],
+      "useCases": [
+        "Review a tool schema",
+        "Test a synthetic contract"
+      ],
+      "support": "conditional",
+      "height": 1800,
+      "storage": "Workspace save depends on storage. Server fixtures use synthetic data and require a separate local runtime.",
+      "exports": [
+        "Markdown",
+        "JSON",
+        "ZIP",
+        "Server fixture"
+      ],
+      "next": "plugin-blueprint",
+      "composition": "schema",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "stack-playground": {
+      "category": "developer",
+      "focus": "Architecture diagrams",
+      "extended": "Assemble an architecture graph and export an implementation plan with its dependencies.",
+      "audiences": [
+        "AI architects",
+        "Technical leads"
+      ],
+      "useCases": [
+        "Review component connections",
+        "Hand off an implementation plan"
+      ],
+      "support": "link",
+      "height": 0,
+      "storage": "Standalone is recommended for the diagram editor and project handoffs.",
+      "exports": [
+        "SVG",
+        "Markdown",
+        "JSON",
+        "ZIP"
+      ],
+      "next": "mcp-workshop",
+      "composition": "graph",
+      "channels": [
+        "shared",
+        "partner",
+        "wix-group",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "build-or-buy": {
+      "category": "developer",
+      "focus": "Acquisition economics",
+      "extended": "Compare adoption, configuration, build and hybrid scenarios over a selected time horizon.",
+      "audiences": [
+        "Business owners",
+        "Technical leads"
+      ],
+      "useCases": [
+        "Estimate comparative acquisition costs",
+        "Review assumptions before procurement"
+      ],
+      "support": "embed",
+      "height": 3100,
+      "storage": "Estimates are illustrative. Workspace saving and scenario handoff depend on browser storage.",
+      "exports": [
+        "CSV",
+        "Markdown",
+        "JSON",
+        "ZIP"
+      ],
+      "next": "roi",
+      "composition": "compare",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "stack-challenge": {
+      "category": "developer",
+      "focus": "Architecture practice",
+      "extended": "Practice architecture decisions and get targeted learning recommendations.",
+      "audiences": [
+        "AI learners",
+        "Team trainers"
+      ],
+      "useCases": [
+        "Run a training exercise",
+        "Review missed concepts"
+      ],
+      "support": "embed",
+      "height": 1300,
+      "storage": "Full assessment can grow beyond the starting height. Workspace saving is optional.",
+      "exports": [
+        "Markdown",
+        "JSON",
+        "ZIP"
+      ],
+      "next": "explorer",
+      "composition": "quiz",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    },
+    "stack-readiness": {
+      "category": "developer",
+      "focus": "Implementation readiness",
+      "extended": "Score implementation conditions, review critical blockers and export a practical checklist.",
+      "audiences": [
+        "Project sponsors",
+        "Implementation leads"
+      ],
+      "useCases": [
+        "Identify blocking dependencies",
+        "Prioritize implementation steps"
+      ],
+      "support": "embed",
+      "height": 3520,
+      "storage": "The assessment depends on user-entered scores. Workspace saving and the comparison handoff are optional.",
+      "exports": [
+        "Markdown",
+        "JSON",
+        "ZIP"
+      ],
+      "next": "build-or-buy",
+      "composition": "gauges",
+      "channels": [
+        "shared",
+        "wix-article",
+        "wix-page",
+        "partner",
+        "newsletter"
+      ],
+      "verification": "Product metadata checked against the live tool registry and local implementations."
+    }
+  }
+}

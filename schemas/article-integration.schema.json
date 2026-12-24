@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "article integration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "targetArticleTitle",
+    "targetCanonicalURL",
+    "existingSection",
+    "placementInstruction",
+    "recommendedToolID",
+    "integrationRationale",
+    "recommendedHeading",
+    "introductoryCopy",
+    "embedConfiguration",
+    "completeEmbedCode",
+    "caption",
+    "imageAsset",
+    "imageAlt",
+    "imageHyperlink",
+    "primaryCTALabel",
+    "primaryCTADestination",
+    "internalLinkAnchorText",
+    "standaloneFallback",
+    "priority",
+    "verificationStatus"
+  ],
+  "properties": {
+    "targetArticleTitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "targetCanonicalURL": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "existingSection": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "placementInstruction": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recommendedToolID": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "integrationRationale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recommendedHeading": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "introductoryCopy": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "embedConfiguration": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "completeEmbedCode": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "caption": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageAsset": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "imageAlt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imageHyperlink": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "primaryCTALabel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "primaryCTADestination": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "internalLinkAnchorText": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "standaloneFallback": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "priority": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verificationStatus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

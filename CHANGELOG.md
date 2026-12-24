@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.0 — Commercial Distribution Infrastructure
+
+- Added the Distribution Center and partner resources for all 14 tools.
+- Expanded the Embed Generator to 12 eligible tools and eight profiles, including the community linked-image fallback.
+- Published 70 promotional assets with tool-specific Open Graph art and an offline-capable browser-based generator.
+- Added nine integration package types, partner ZIP exports and a versioned editorial handoff.
+- Added validated campaign links and locally observable events using the existing static pipeline and framing policy.
+
 ## v0.3.0 — Developer Toolkit
 
 - Released Plugin Blueprint, MCP Workshop, Stack Playground, Build or Buy, Stack Challenge and Stack Readiness.

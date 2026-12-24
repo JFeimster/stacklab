@@ -1,31 +1,33 @@
-# Embed integration
+# StackLab embedding
 
-Standalone: `/advisor/`, `/explorer/`, `/roi/`. Same route in embed mode, e.g. `https://stacklab-beta.vercel.app/advisor/?embed=1&theme=capital-stack`.
+Use [Embed Generator](https://stacklab-beta.vercel.app/embeds/) for validated iframe HTML, a responsive wrapper, Wix fixed-height markup or site URL, a tracked standalone URL, and an image-link fallback. The same tool route and engine serve both modes. A theme is selected using the existing `theme` parameter. Stack Playground and Project Workspace use standalone links. The other 12 tools have iframe configurations, with project-dependent flows marked conditional in the catalog.
 
-```html
-<iframe src="https://stacklab-beta.vercel.app/advisor/?embed=1&amp;theme=capital-stack" title="StackLab AI Stack Advisor" width="100%" height="1100" loading="lazy" style="border:0;"></iframe>
-```
+The production `frame-ancestors` policy allows StackLab, Distilled Funding and its subdomains, and subdomains of `wixsite.com` and `wix.com`. Every ancestor must be allowed. Partners elsewhere should use the linked image, resource card or direct link. The published policy can be reviewed in `vercel.json`.
 
-Use `/embeds/` for generated markup. Adjust fixed height to your layout (ROI starts at 1600px). Framing is initially restricted by Vercel `frame-ancestors` to self, Distilled Funding and Wix domains. Actual Wix nested-frame ancestry may require a reviewed additional origin; validate after deployment, do not use a permissive wildcard just to make an embed work. External partners need explicit framing allowlist expansion. Wix groups may not support arbitrary embeds; link to the tool instead.
+## Fixed height and Wix
 
-The embed child sends height messages only to an allowed origin resolved from document.referrer. On a parent page you control, use the following listener with a reference to the actual iframe. A restrictive referrer policy may suppress messages; fixed-height embeds remain usable. This protocol is implemented but real cross-origin behavior is pending browser deployment QA.
+Choose an article, resource, partner, workbench, mobile, or educational profile. The width and height are starting values. Tool results and assessments can exceed the initial viewport, in which case users can scroll inside the frame or follow its standalone link. The community profile produces links and linked-image markup.
+
+For the applicable Wix surface, use its Embed HTML or Embed Site control with the HTTPS source and its own desktop/mobile outer dimensions. Check the actual ancestor chain, sandbox, clipboard, downloads, scrolling and mobile layout in the relevant Wix editor and published page. See the [Wix page guidance](https://support.wix.com/en/article/wix-editor-embedding-a-site-or-a-widget) and [Wix blog guidance](https://support.wix.com/en/article/wix-blog-adding-html-code-to-a-blog-post). For groups, use the supplied image and link until the specific surface is verified.
+
+## Optional parent resize listener
+
+On a permitted parent you control, load this logic from a host script. Install the listener before setting the iframe source, then use the generated fixed height as the fallback. A restricted referrer or sandbox can suppress messages. Use the exact iframe instance and origin.
 
 ```js
 const frame = document.querySelector('#stacklab-frame');
-window.addEventListener('message', e => {
-  if (e.origin !== new URL(frame.src).origin || e.source !== frame.contentWindow) return;
-  const d = e.data;
-  if (d?.type !== 'STACKLAB_EMBED_HEIGHT' || d.path !== new URL(frame.src).pathname) return;
-  if (!Number.isFinite(d.height) || d.height < 100 || d.height > 30000) return;
-  frame.style.height = Math.ceil(d.height + 8) + 'px';
+window.addEventListener('message', event => {
+  const url = new URL(frame.src);
+  if (event.origin !== url.origin || event.source !== frame.contentWindow) return;
+  const data = event.data;
+  if (data?.type !== 'STACKLAB_EMBED_HEIGHT' || data.path !== url.pathname ||
+      !Number.isInteger(data.height) || data.height < 100 || data.height > 30000) return;
+  frame.height = data.height + 8;
 });
 ```
 
-Use non-sensitive source labels only. No analytics event collection in v0.1.0. Tool inputs never leave the page automatically.
+The payload carries only the message type, tool URL path, and content height. The child checks the parent origin from the referrer against the existing policy and sends to that exact origin. Local-only loopback exceptions apply when the tool itself runs on loopback.
 
+## Storage and browser features
 
-## Developer Toolkit embeds
-
-Build or Buy, Stack Challenge, Stack Readiness, Plugin Blueprint and MCP Workshop are available from the embed catalog. Open Stack Playground standalone for its diagram and relationship editor. The generated iframe and standalone routes share the same HTML, theme manager and tool engines.
-
-Browser policies can partition or block local storage inside third-party iframes. A project saved in an embedded context may be unavailable in the standalone tab. Open the standalone tool for regular workspace access, or use an artifact JSON download and import where allowed. A host iframe sandbox may also require download and script permissions.
+Browser storage may be partitioned or denied. Save and workspace-backed handoffs can fail or use a different browser partition. Use the standalone link to access the normal browser workspace, or export/import a compatible artifact. Clipboard and downloads can be restricted by the host and browser. Preserve the fallback and test under the actual sandbox policies. Check the catalog for tool-specific limitations.

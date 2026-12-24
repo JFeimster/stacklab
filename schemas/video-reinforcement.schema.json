@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "video reinforcement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "existingVideoTitle",
+    "videoURL",
+    "relevantToolIDs",
+    "supportingArticleURL",
+    "recommendedDescriptionSection",
+    "suggestedLinkPlacement",
+    "resourceText",
+    "suggestedPinnedComment",
+    "primaryCTA",
+    "trackedToolLinks",
+    "existingThumbnailReference",
+    "integrationRationale",
+    "verificationStatus"
+  ],
+  "properties": {
+    "existingVideoTitle": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "videoURL": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "relevantToolIDs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supportingArticleURL": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "recommendedDescriptionSection": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "suggestedLinkPlacement": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resourceText": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "suggestedPinnedComment": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "primaryCTA": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "trackedToolLinks": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      }
+    },
+    "existingThumbnailReference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://"
+    },
+    "integrationRationale": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verificationStatus": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

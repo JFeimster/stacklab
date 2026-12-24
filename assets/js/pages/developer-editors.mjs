@@ -162,6 +162,7 @@ export function challengeEditor(ctx,p) {
       if(!scoreAssessment(bank,p).complete)throw Error('Answer every question before scoring.');
       p.completed=true;
       refresh('Start assessment');
+      document.dispatchEvent(new CustomEvent('stacklab:distribution-action',{detail:'interaction_completed'}));
     }),true));
   }
   ctx.review=()=>{

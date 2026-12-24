@@ -71,5 +71,52 @@
         "Prompt list and prompt rendering"
       ]
     }
+  },
+  "phase04_1": {
+    "release": "0.4.0",
+    "automatedTests": 55,
+    "htmlPagesValidated": 26,
+    "staticBuild": "PASS",
+    "promotionalAssets": 70,
+    "editorialArchiveEntries": 61,
+    "browser": "Headless Edge/Chromium against the real static build",
+    "checks": [
+      "Catalog filtering, tool deep links, keyboard focus, accessible controls and all six themes on distribution routes at desktop and 390 px.",
+      "Clipboard, individual image and Markdown/JSON/HTML/text exports, image ZIP, partner ZIP and editorial ZIP.",
+      "Existing 14-tool regression suite including Phase 03 artifact import/export and workspace handoffs.",
+      "The 12 eligible tools loaded in synthetic cross-origin loopback hosts across seven iframe profiles. Community link-only output verified separately.",
+      "Simulated localStorage denial inside third-party frames, including a workspace-save error and the standalone fallback.",
+      "Promotional raster dimensions, contrast, title legibility and asset URLs checked in automated tests and browser-rendered contact sheets."
+    ],
+    "measuredChildHeightPx": {
+      "advisor": 904,
+      "explorer": 2271,
+      "roi": 1853,
+      "workflow-forge": 1092,
+      "skillsmith": 1710,
+      "permission-guard": 567,
+      "plugin-blueprint": 2726,
+      "mcp-workshop": 1957,
+      "build-or-buy": 3452,
+      "stack-challenge": 1765,
+      "stack-readiness": 4551,
+      "template-library": 4413
+    },
+    "iframeProfileSamples": {
+      "article": ["advisor", "skillsmith", "permission-guard", "plugin-blueprint", "build-or-buy", "template-library"],
+      "compact": ["explorer"],
+      "resource": ["roi"],
+      "partner": ["workflow-forge"],
+      "workspace": ["mcp-workshop"],
+      "mobile": ["stack-challenge"],
+      "education": ["stack-readiness"],
+      "community": ["advisor, linked-image fallback"]
+    },
+    "heightContext": "Representative initial content, measured at the profile width in Blueprint Press under simulated storage denial. Generators use fixed starting heights and longer or expanded content can scroll.",
+    "limitations": [
+      "Actual Wix editor, Wix nested-frame ancestry and portal-specific features require host testing.",
+      "Storage denial was simulated; native storage partitioning varies by browser and configuration.",
+      "Distribution events are locally observable and have no centralized transport."
+    ]
   }
 }

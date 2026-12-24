@@ -55,3 +55,7 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Target repository: `JFeimster/stac
 - [Development and QA](docs/DEVELOPMENT.md)
 
 Source and bundled artwork are provided for the owner's review and authorized project use. No open-source license is assigned by this package. Choose licensing terms deliberately before public redistribution.
+
+## Distribution
+
+Use the [Distribution Center](https://stacklab-beta.vercel.app/distribute/) to find tool graphics and publisher kits, the [Embed Generator](https://stacklab-beta.vercel.app/embeds/) to build validated iframe or tracked-link configurations, and the [partner resources](https://stacklab-beta.vercel.app/partners/) for resource cards and ZIP kits. See [the distribution guide](docs/DISTRIBUTION.md) for asset regeneration, attribution, and editorial handoff details.

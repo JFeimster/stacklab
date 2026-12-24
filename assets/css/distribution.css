@@ -1,0 +1,28 @@
+.distribution-nav{padding:0 0 22px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+.distribution-block{margin:30px 0;scroll-margin-top:98px}
+.distribution-controls,.distribution-columns,.distribution-assets,.distribution-list{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.distribution-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.distribution-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.distribution-card{display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--rule);background:var(--panel);min-width:0}
+.distribution-card p,.distribution-card h3{margin:0}
+.distribution-card .actions{margin-top:auto}
+.distribution-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin:0 0 24px}
+.distribution-meta div{padding-top:9px;border-top:1px solid var(--rule)}
+.distribution-meta dt{font-weight:700}
+.distribution-meta dd{margin:2px 0 0;color:var(--muted)}
+.distribution-assets figure{margin:0}
+.distribution-assets img{width:100%;aspect-ratio:16 / 10;object-fit:contain;background:#0b0c0b;border:1px solid var(--rule)}
+.distribution-assets a:has(img){display:block}
+.distribution-sample{max-width:100%;border:0;max-height:min(720px,90vh);background:var(--bg);margin-top:16px}
+.bordered-preview{border:1px solid var(--outline)}
+.distribution-panel textarea{display:block;width:100%}
+.distribution-panel fieldset{min-width:0;margin:0 0 14px;padding:12px;border:1px solid var(--rule)}
+.distribution-panel fieldset:disabled{opacity:.65}
+.distribution-panel details{margin:14px 0}
+.distribution-panel summary{cursor:pointer;font-weight:700}
+.distribution-panel .note{margin-top:8px}
+.distribution-check{display:flex;gap:8px;align-items:center}
+.distribution-status{min-height:1.5em;margin:8px 0;color:var(--muted)}
+@media(max-width:860px){.distribution-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.distribution-controls,.distribution-columns,.distribution-assets{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.distribution-list,.distribution-meta{grid-template-columns:minmax(0,1fr)}}
