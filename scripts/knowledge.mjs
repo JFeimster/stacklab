@@ -10,7 +10,7 @@ export function glossaryTerms(components,glossary){
 export function validateKnowledge(registry,terms,tools){
  const ids=new Set(terms.map(x=>x.id));assert.equal(ids.size,terms.length);
  for(const x of terms){assert(x.name&&x.definition&&x.example);assert(x.path.startsWith('/'));for(const id of x.related)assert(ids.has(id),id)}
- assert.equal(new Set(registry.pages.map(x=>x.path)).size,6);assert.equal(tools.length,14);
+ assert.equal(new Set(registry.pages.map(x=>x.path)).size,7);assert.equal(tools.length,14);
  for(const x of registry.registries)assert(/^\/(?:data|schemas)\/[a-z0-9.-]+\.json$/.test(x.path)||/^\/knowledge\/docs\/[A-Z-]+\.json$/.test(x.path)||x.path==='/discovery.json');
  for(const x of registry.documents){assert(/^docs\/[A-Z-]+\.(md|json)$/.test(x.source));assert.equal(x.path,'/knowledge/'+x.source)}
 }

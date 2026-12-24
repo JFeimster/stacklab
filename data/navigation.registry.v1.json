@@ -185,6 +185,11 @@
           "label": "Registry Explorer",
           "path": "/developers/registry/",
           "group": "Reference"
+        },
+        {
+          "label": "Developer interfaces",
+          "path": "/developers/interfaces/",
+          "group": "Reference"
         }
       ]
     },

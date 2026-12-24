@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.4 — Developer Interoperability
+
+- Published five local interfaces over existing engines, with input/output contracts, examples and downloadable JavaScript/MCP kit.
+- No hosted API or MCP service; existing tools remain unchanged.
+
 ## v0.5.3 — Ecosystem Integration
 
 - Added seven implementation pathways and 17 contextual companion resources from existing Moonshine products.

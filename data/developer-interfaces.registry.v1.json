@@ -1,0 +1,538 @@
+{
+  "version": "1.0.0",
+  "execution": "local-only",
+  "hostedAPI": false,
+  "hostedMCP": false,
+  "interfaces": [
+    {
+      "id": "recommend",
+      "tool": "advisor",
+      "description": "Recommend architecture components using StackLab decision rules.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "string",
+            "enum": [
+              "standardize",
+              "review",
+              "workflow",
+              "access",
+              "other"
+            ]
+          },
+          "connection": {
+            "type": "string",
+            "enum": [
+              "none",
+              "existing",
+              "custom",
+              "both"
+            ]
+          },
+          "packaging": {
+            "type": "string",
+            "enum": [
+              "no",
+              "yes"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "read",
+              "draft",
+              "write"
+            ]
+          }
+        },
+        "required": [
+          "goal",
+          "connection",
+          "packaging",
+          "action"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "version",
+          "input",
+          "selected",
+          "control",
+          "next",
+          "source"
+        ],
+        "properties": {
+          "version": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "input": {
+            "type": "object"
+          },
+          "selected": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "control": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "next": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      },
+      "example": {
+        "goal": "workflow",
+        "connection": "existing",
+        "packaging": "no",
+        "action": "draft"
+      }
+    },
+    {
+      "id": "calculate_roi",
+      "tool": "roi",
+      "description": "Estimate recovered capacity, net value and payback; not guaranteed savings.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1000000
+          },
+          "monthly": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "setup": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000
+          },
+          "realization": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "workflows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 80
+                },
+                "enabled": {
+                  "type": "boolean"
+                },
+                "tasks": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1000000
+                },
+                "minutes": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1440
+                }
+              },
+              "required": [
+                "name",
+                "enabled",
+                "tasks",
+                "minutes"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 120
+          }
+        },
+        "required": [
+          "rate",
+          "monthly",
+          "setup",
+          "realization",
+          "workflows"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "hours",
+          "gross",
+          "net",
+          "annualNet",
+          "roi",
+          "payback",
+          "rows"
+        ],
+        "properties": {
+          "hours": {
+            "type": "number"
+          },
+          "gross": {
+            "type": "number"
+          },
+          "net": {
+            "type": "number"
+          },
+          "annualNet": {
+            "type": "number"
+          },
+          "roi": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "payback": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rows": {
+            "type": "array"
+          }
+        }
+      },
+      "example": {
+        "rate": 40,
+        "monthly": 0,
+        "setup": 0,
+        "realization": 75,
+        "workflows": [
+          {
+            "name": "Document checks",
+            "enabled": true,
+            "tasks": 12,
+            "minutes": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "scenario_cost",
+      "tool": "build-or-buy",
+      "description": "Calculate acquisition cost and modeled capacity over a chosen horizon.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 36
+          },
+          "costs": {
+            "type": "object",
+            "properties": {
+              "initial": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "development": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "contractor": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "subscription": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "usage": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "maintenance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "infrastructure": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "training": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "integration": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "delay": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "migration": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "recovered": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              },
+              "life": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1000000000
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "period",
+          "costs"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "investment",
+          "monthly",
+          "annual",
+          "active",
+          "cost",
+          "capacity",
+          "net",
+          "payback"
+        ],
+        "properties": {
+          "investment": {
+            "type": "number"
+          },
+          "monthly": {
+            "type": "number"
+          },
+          "annual": {
+            "type": "number"
+          },
+          "active": {
+            "type": "number"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "capacity": {
+            "type": "number"
+          },
+          "net": {
+            "type": "number"
+          },
+          "payback": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "example": {
+        "period": 12,
+        "costs": {
+          "initial": 1000,
+          "subscription": 50,
+          "rate": 40,
+          "recovered": 10
+        }
+      }
+    },
+    {
+      "id": "permission_controls",
+      "tool": "permission-guard",
+      "description": "Describe permission controls for a proposed operation; does not enforce authorization.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "read",
+              "draft",
+              "write",
+              "publish",
+              "financial",
+              "destructive"
+            ]
+          },
+          "sensitive": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "operation",
+          "sensitive"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "approval",
+          "flags",
+          "controls"
+        ],
+        "properties": {
+          "approval": {
+            "type": "boolean"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          },
+          "controls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        }
+      },
+      "example": {
+        "operation": "write",
+        "sensitive": true
+      }
+    },
+    {
+      "id": "assess_workflow",
+      "tool": "workflow-forge",
+      "description": "Identify missing workflow details and approval flags.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "objective": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "inputs": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "inputs": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "outputs": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "validation": {
+                  "type": "string",
+                  "maxLength": 500
+                },
+                "operation": {
+                  "type": "string",
+                  "enum": [
+                    "read",
+                    "draft",
+                    "write",
+                    "publish",
+                    "financial",
+                    "destructive"
+                  ]
+                },
+                "approval": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "name",
+                "inputs",
+                "outputs",
+                "validation",
+                "operation",
+                "approval"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 120
+          }
+        },
+        "required": [
+          "objective",
+          "inputs",
+          "stages"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "required": [
+          "issues"
+        ],
+        "properties": {
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 500
+            }
+          }
+        }
+      },
+      "example": {
+        "objective": "Prepare intake",
+        "inputs": "Sample form",
+        "stages": [
+          {
+            "name": "Draft",
+            "inputs": "Form",
+            "outputs": "Checklist",
+            "validation": "Check fields",
+            "operation": "draft",
+            "approval": false
+          }
+        ]
+      }
+    }
+  ]
+}

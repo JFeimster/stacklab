@@ -1,0 +1,23 @@
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {zipFiles} from '../assets/js/export-engine.mjs';
+import {RELEASE,escapeHTML as esc} from '../assets/js/tool-engines/distribution.mjs';
+const json=x=>JSON.stringify(x,null,2)+'\n';
+export async function buildPortable(root,dist){
+ const files={};
+ // Copy the existing engine graph and export helpers unchanged, preserving relative imports.
+ const {readdir}=await import('node:fs/promises');
+ for(const name of await readdir(resolve(root,'assets/js/tool-engines')))if(name.endsWith('.mjs'))files['assets/js/tool-engines/'+name]=await readFile(resolve(root,'assets/js/tool-engines',name),'utf8');
+ for(const name of ['export-engine.mjs','theme-manager.mjs'])files['assets/js/'+name]=await readFile(resolve(root,'assets/js',name),'utf8');
+ for(const name of ['developer-interfaces.registry.v1.json','decision-rules.json','components.json'])files['data/'+name]=await readFile(resolve(root,'data',name),'utf8');
+ const registry=JSON.parse(files['data/developer-interfaces.registry.v1.json']);
+ files['package.json']=json({name:'stacklab-local-interfaces',version:RELEASE,private:true,type:'module',engines:{node:'>=22'},scripts:{test:'node example.mjs',mcp:'node server.mjs'},dependencies:{'@modelcontextprotocol/sdk':'1.32.3'}});
+ files['index.mjs']="import {readFileSync} from 'node:fs';\nimport {createInterfaces} from './assets/js/tool-engines/portable.mjs';\nconst json=p=>JSON.parse(readFileSync(new URL('./data/'+p,import.meta.url),'utf8'));\nexport const interfaces=createInterfaces(json('developer-interfaces.registry.v1.json'),json('decision-rules.json'),json('components.json'));\n";
+ files['example.mjs']="import assert from 'node:assert/strict';\nimport {interfaces} from './index.mjs';\nconst samples="+json(registry.interfaces.map(x=>({id:x.id,input:x.example})))+";\nfor(const x of samples){const result=interfaces.invoke(x.id,x.input);assert(result);console.log(x.id,JSON.stringify(result));}\nassert.throws(()=>interfaces.invoke('calculate_roi',{}));\nassert.equal(interfaces.invoke('calculate_roi',samples.find(x=>x.id==='calculate_roi').input).hours,1.5);\n";
+ files['server.mjs']="import {Server} from '@modelcontextprotocol/sdk/server/index.js';\nimport {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';\nimport {ListToolsRequestSchema,CallToolRequestSchema} from '@modelcontextprotocol/sdk/types.js';\nimport {interfaces} from './index.mjs';\nconst server=new Server({name:'stacklab-local',version:'"+RELEASE+"'},{capabilities:{tools:{}}});\nserver.setRequestHandler(ListToolsRequestSchema,async()=>({tools:interfaces.list()}));\nserver.setRequestHandler(CallToolRequestSchema,async({params})=>{try{const result=interfaces.invoke(params.name,params.arguments??{});return {content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result}}catch(error){return {isError:true,content:[{type:'text',text:error.message}]}}});\nawait server.connect(new StdioServerTransport());\n";
+ files['README.md']='# StackLab local interfaces\n\nNode 22+. Run node example.mjs without installing dependencies. Import interfaces from index.mjs and call interfaces.invoke(name,input). The contract registry includes JSON Schema inputs and output descriptions plus examples. The local MCP adapter uses the existing SDK version: npm install, then node server.mjs over stdio. Configure your MCP client to launch Node with the absolute server.mjs path. No hosted endpoint, credentials, network retrieval or external writes. Inputs are processed locally. Estimates and permission recommendations are not guarantees or enforced authorization. MCP transport is supplied as source; test in your client before relying on it.\n';
+ const zip=zipFiles(files);await mkdir(resolve(dist,'assets/developer'),{recursive:true});await writeFile(resolve(dist,'assets/developer/stacklab-local-interfaces.zip'),new Uint8Array(await zip.arrayBuffer()));
+ const path=resolve(dist,'developers/interfaces/index.html');const html=await readFile(path,'utf8');const cards=registry.interfaces.map(x=>'<article class="panel panel-body" id="'+esc(x.id)+'"><h2>'+esc(x.id)+'</h2><p>'+esc(x.description)+'</p><details><summary>Input and output contracts</summary><pre>'+esc(json({input:x.input,output:x.output}))+'</pre></details><details><summary>Example input</summary><pre>'+esc(json(x.example))+'</pre></details></article>').join('');
+ await writeFile(path,html.replace('<!-- portable:interfaces -->',cards));
+ return registry.interfaces.map(x=>({label:x.id,path:'/developers/interfaces/#'+x.id,description:x.description,group:'Developer interface'}));
+}

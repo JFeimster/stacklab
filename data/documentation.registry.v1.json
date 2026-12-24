@@ -219,6 +219,11 @@
       "path": "/discovery.json",
       "kind": "Generated manifest",
       "generated": true
+    },
+    {
+      "title": "Developer interface contracts",
+      "path": "/data/developer-interfaces.registry.v1.json",
+      "kind": "Registry"
     }
   ],
   "pages": [
@@ -251,6 +256,11 @@
       "label": "Wix integration guide",
       "path": "/embeds/wix/",
       "description": "Wix Blog, Groups and website embed settings and fallback options."
+    },
+    {
+      "label": "Developer interfaces",
+      "path": "/developers/interfaces/",
+      "description": "Local JavaScript contracts, examples and MCP adapter kit."
     }
   ]
 }
