@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.0 — Technical Resource Architecture
+
+- Added six public knowledge pages, a curated registry explorer, searchable glossary and compatibility matrix.
+- Generate documentation and search entries from existing sources; preserve framing policy. Wix resolution reported by owner, exact host evidence not available.
+
 ## v0.4.4 — Navigation polish and Wix embed profiles
 
 - Restored the wordmark, grouped disclosure navigation, and expanded deduplicated search.

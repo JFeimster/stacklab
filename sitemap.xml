@@ -28,4 +28,10 @@
   <url><loc>https://stacklab-beta.vercel.app/distribute/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/partners/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/studio/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/developers/docs/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/developers/registry/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/glossary/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/embeds/docs/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/embeds/compatibility/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/embeds/wix/</loc></url>
 </urlset>

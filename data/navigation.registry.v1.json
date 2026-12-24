@@ -130,6 +130,11 @@
         {
           "label": "Funding Preparation Walkthrough",
           "path": "/examples/funding-prep/"
+        },
+        {
+          "label": "AI architecture glossary",
+          "path": "/glossary/",
+          "group": "Reference"
         }
       ]
     },
@@ -166,6 +171,16 @@
           "label": "Stack Readiness",
           "path": "/readiness/",
           "group": "Implementation decisions"
+        },
+        {
+          "label": "Developer documentation",
+          "path": "/developers/docs/",
+          "group": "Reference"
+        },
+        {
+          "label": "Registry Explorer",
+          "path": "/developers/registry/",
+          "group": "Reference"
         }
       ]
     },
@@ -176,6 +191,21 @@
         {
           "label": "Embed Generator and compatibility",
           "path": "/embeds/"
+        },
+        {
+          "label": "Embed documentation",
+          "path": "/embeds/docs/",
+          "group": "Reference"
+        },
+        {
+          "label": "Host compatibility",
+          "path": "/embeds/compatibility/",
+          "group": "Reference"
+        },
+        {
+          "label": "Wix integration guide",
+          "path": "/embeds/wix/",
+          "group": "Reference"
         }
       ]
     },

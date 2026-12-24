@@ -1,0 +1,136 @@
+{
+  "version": "1.0.0",
+  "componentSource": "/data/components.json",
+  "terms": [
+    {
+      "id": "workflow",
+      "name": "Workflow",
+      "definition": "An ordered sequence of tasks with inputs, outputs, responsibilities and controls.",
+      "example": "Prepare a funding package for owner review.",
+      "path": "/workflows/",
+      "related": [
+        "skill",
+        "approval-gate"
+      ]
+    },
+    {
+      "id": "approval-gate",
+      "name": "Approval gate",
+      "definition": "An authorization decision required before a specified action proceeds.",
+      "example": "Confirm recipient and approved files before sending records.",
+      "path": "/permissions/",
+      "related": [
+        "workflow",
+        "least-privilege"
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "name": "Least privilege",
+      "definition": "Limit access and actions to the minimum required for an authorized task.",
+      "example": "Grant read access without write access.",
+      "path": "/permissions/",
+      "related": [
+        "app",
+        "approval-gate"
+      ]
+    },
+    {
+      "id": "tool-contract",
+      "name": "Tool contract",
+      "definition": "A description of a tool's purpose, accepted inputs and expected outputs.",
+      "example": "Define a calculation tool's input fields.",
+      "path": "/mcp/",
+      "related": [
+        "mcp",
+        "schema"
+      ]
+    },
+    {
+      "id": "schema",
+      "name": "Schema",
+      "definition": "A structured specification of expected data fields and constraints.",
+      "example": "Validate a workflow before importing.",
+      "path": "/developers/registry/",
+      "related": [
+        "tool-contract",
+        "artifact"
+      ]
+    },
+    {
+      "id": "artifact",
+      "name": "Artifact",
+      "definition": "A portable output such as a workflow, skill, specification or backup.",
+      "example": "Export a workflow as JSON.",
+      "path": "/workspace/",
+      "related": [
+        "schema",
+        "workflow"
+      ]
+    },
+    {
+      "id": "local-storage",
+      "name": "Browser-local storage",
+      "definition": "Storage associated with a browser and origin, not a cross-device account.",
+      "example": "Save a local project and export a backup.",
+      "path": "/workspace/",
+      "related": [
+        "artifact",
+        "iframe"
+      ]
+    },
+    {
+      "id": "iframe",
+      "name": "Iframe",
+      "definition": "An HTML element displaying another document subject to browser and host restrictions.",
+      "example": "Embed an eligible StackLab tool.",
+      "path": "/embeds/docs/",
+      "related": [
+        "csp",
+        "local-storage"
+      ]
+    },
+    {
+      "id": "csp",
+      "name": "Content Security Policy",
+      "definition": "Browser-enforced restrictions on content sources and framing ancestors.",
+      "example": "Permit only approved framing origins.",
+      "path": "/embeds/compatibility/",
+      "related": [
+        "iframe",
+        "least-privilege"
+      ]
+    },
+    {
+      "id": "realization",
+      "name": "Realization factor",
+      "definition": "The fraction of estimated time savings expected to materialize.",
+      "example": "Apply 75% realization to estimated savings.",
+      "path": "/roi/",
+      "related": [
+        "workflow"
+      ]
+    },
+    {
+      "id": "attribution",
+      "name": "Campaign attribution",
+      "definition": "Public link labels identifying distribution context, not proof of conversion.",
+      "example": "Add campaign UTM parameters.",
+      "path": "/distribute/",
+      "related": [
+        "iframe"
+      ]
+    },
+    {
+      "id": "synthetic-data",
+      "name": "Synthetic data",
+      "definition": "Fictional test inputs used instead of real customer information.",
+      "example": "Test a local MCP scaffold with fictional records.",
+      "path": "/mcp/",
+      "related": [
+        "mcp",
+        "tool-contract"
+      ]
+    }
+  ]
+}

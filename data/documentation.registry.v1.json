@@ -1,0 +1,159 @@
+{
+  "version": "1.0.0",
+  "documents": [
+    {
+      "title": "Architecture",
+      "source": "docs/ARCHITECTURE.md",
+      "path": "/knowledge/docs/ARCHITECTURE.md"
+    },
+    {
+      "title": "Development",
+      "source": "docs/DEVELOPMENT.md",
+      "path": "/knowledge/docs/DEVELOPMENT.md"
+    },
+    {
+      "title": "Embedding",
+      "source": "docs/EMBEDDING.md",
+      "path": "/knowledge/docs/EMBEDDING.md"
+    },
+    {
+      "title": "Distribution",
+      "source": "docs/DISTRIBUTION.md",
+      "path": "/knowledge/docs/DISTRIBUTION.md"
+    },
+    {
+      "title": "Deployment",
+      "source": "docs/DEPLOYMENT.md",
+      "path": "/knowledge/docs/DEPLOYMENT.md"
+    }
+  ],
+  "registries": [
+    {
+      "title": "tools.registry",
+      "path": "/data/tools.registry.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "components",
+      "path": "/data/components.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "decision-rules",
+      "path": "/data/decision-rules.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "permissions",
+      "path": "/data/permissions.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "workflow-templates",
+      "path": "/data/workflow-templates.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "architecture.templates.v1",
+      "path": "/data/architecture.templates.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "distribution.registry.v1",
+      "path": "/data/distribution.registry.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "navigation.registry.v1",
+      "path": "/data/navigation.registry.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "learning-resources.registry.v1",
+      "path": "/data/learning-resources.registry.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "examples.registry.v1",
+      "path": "/data/examples.registry.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "glossary.registry.v1",
+      "path": "/data/glossary.registry.v1.json",
+      "kind": "Registry"
+    },
+    {
+      "title": "tool schema",
+      "path": "/schemas/tool.schema.json",
+      "kind": "Schema"
+    },
+    {
+      "title": "workflow schema",
+      "path": "/schemas/workflow.schema.json",
+      "kind": "Schema"
+    },
+    {
+      "title": "developer-artifact schema",
+      "path": "/schemas/developer-artifact.schema.json",
+      "kind": "Schema"
+    },
+    {
+      "title": "theme schema",
+      "path": "/schemas/theme.schema.json",
+      "kind": "Schema"
+    },
+    {
+      "title": "article-integration schema",
+      "path": "/schemas/article-integration.schema.json",
+      "kind": "Schema"
+    },
+    {
+      "title": "community-publication schema",
+      "path": "/schemas/community-publication.schema.json",
+      "kind": "Schema"
+    },
+    {
+      "title": "video-reinforcement schema",
+      "path": "/schemas/video-reinforcement.schema.json",
+      "kind": "Schema"
+    },
+    {
+      "title": "glossary schema",
+      "path": "/schemas/glossary.schema.json",
+      "kind": "Schema"
+    }
+  ],
+  "pages": [
+    {
+      "label": "Developer documentation",
+      "path": "/developers/docs/",
+      "description": "Architecture, development, distribution and deployment references."
+    },
+    {
+      "label": "Registry Explorer",
+      "path": "/developers/registry/",
+      "description": "Inspect and download public JSON registries and schemas."
+    },
+    {
+      "label": "AI architecture glossary",
+      "path": "/glossary/",
+      "description": "Search AI architecture concepts and practical examples."
+    },
+    {
+      "label": "Embed documentation",
+      "path": "/embeds/docs/",
+      "description": "Iframe configuration, message validation and storage."
+    },
+    {
+      "label": "Host compatibility",
+      "path": "/embeds/compatibility/",
+      "description": "Tool-specific embed eligibility and host limitations."
+    },
+    {
+      "label": "Wix integration guide",
+      "path": "/embeds/wix/",
+      "description": "Wix Blog, Groups and website embed settings and fallback options."
+    }
+  ]
+}
