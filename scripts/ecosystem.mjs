@@ -14,7 +14,7 @@ export async function buildEcosystem(root,dist,tools,registry,examples){
  const templates=JSON.parse(await readFile(resolve(root,'data/workflow-templates.json'),'utf8')).templates;
  const resources=validateEcosystem(registry,tools,templates,examples.examples);
  const byId=new Map(resources.map(x=>[x.id,x]));
- const card=x=>'<li><strong>'+link(x.url,x.title)+'</strong><p>'+esc(x.description)+'</p></li>';
+ const card=x=>'<li><strong><a data-distribution-event="cta_selected" href="'+esc(x.url)+'">'+esc(x.title)+'</a>'+'</strong><p>'+esc(x.description)+'</p></li>';
  const section=(items)=>'<section class="section" data-embed-hide><h2>Continue in the Moonshine ecosystem</h2><ul>'+items.map(card).join('')+'</ul><p>'+link('/ecosystem/','Explore implementation pathways')+'</p></section>';
  const content='<section class="section"><h2>Implementation pathways</h2>'+registry.pathways.map(p=>'<article class="panel panel-body" id="'+esc(p.id)+'"><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><p>'+link('/workflows/?template='+p.template,'Load workflow')+' · '+link(examples.examples.find(x=>x.id===p.example).path,'Walkthrough')+'</p><ol>'+p.resources.map(id=>card(byId.get(id))).join('')+'</ol></article>').join('')+'</section><section class="section"><h2>Connected resources</h2><ul>'+resources.map(card).join('')+'</ul></section>';
  const file=resolve(dist,'ecosystem/index.html');await writeFile(file,(await readFile(file,'utf8')).replace('<!-- ecosystem:content -->',content));

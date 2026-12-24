@@ -31,7 +31,9 @@ const releaseDir=resolve(dist,'.'+RELEASE_FILES);
 await mkdir(releaseDir,{recursive:true});
 await Promise.all(['README.md','handoff.json'].map(name=>writeFile(resolve(releaseDir,name),filesForEditors[name])));
 const archive=zipFiles(filesForEditors);
-await writeFile(resolve(releaseDir,'stacklab-editorial-v'+RELEASE+'.zip'),new Uint8Array(await archive.arrayBuffer()));
+const editorialBytes=new Uint8Array(await archive.arrayBuffer());
+await writeFile(resolve(releaseDir,'stacklab-editorial-v'+RELEASE+'.zip'),editorialBytes);
+await writeFile(resolve(releaseDir,'stacklab-editorial-latest.zip'),editorialBytes);
 console.log('Built static site in dist/ (no runtime dependencies).');
 
 const navigation=await json('data/navigation.registry.v1.json');
@@ -42,5 +44,5 @@ const ecosystem=await buildEcosystem(root,dist,liveTools,references,examples);
 const knowledge=await buildKnowledge(root,dist,liveTools);
 const search=[...new Map([...searchIndex(inventory,navigation,learning,examples,references),...knowledge,...discovery,...ecosystem,...portable].map(x=>[x.path,x])).values()];
 await writeFile(resolve(dist,'data/search.generated.json'),JSON.stringify(search));
-async function headers(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);if(entry.isDirectory())await headers(file);else if(entry.name.endsWith('.html')){let html=await readFile(file,'utf8');const path='/'+file.slice(dist.length+1).replaceAll('\\','/').replace(/index\.html$/,'');await writeFile(file,header(html.replace(/v0\.(?:4\.[234]|5\.[0123])\./g,'v'+RELEASE+'.'),navigation,path));}}}
+async function headers(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);if(entry.isDirectory())await headers(file);else if(entry.name.endsWith('.html')){let html=await readFile(file,'utf8');const path='/'+file.slice(dist.length+1).replaceAll('\\','/').replace(/index\.html$/,'');await writeFile(file,header(html.replace(/v0\.(?:4\.[234]|5\.[01234])\./g,'v'+RELEASE+'.'),navigation,path));}}}
 await headers(dist);

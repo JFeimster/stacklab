@@ -2,7 +2,7 @@
 
 - [Distribution Center](https://stacklab-beta.vercel.app/distribute/) provides search, category filters, a shareable `?tool=<id>#tool-details` view, the promotional gallery, and the integration kit generator.
 - [Partner resources](https://stacklab-beta.vercel.app/partners/) offers resource cards, linked images, tracked links, partner ZIPs and individual file exports. `?tool=<id>` preselects a tool.
-- [Editorial handoff](https://stacklab-beta.vercel.app/assets/distribution/stacklab-editorial-v0.5.3.zip) packages the inventory, compatibility data, configuration recipes, briefs, three reusable schemas, and known reference URLs. Start with `README.md`. The same build publishes [handoff JSON](https://stacklab-beta.vercel.app/assets/distribution/handoff.json).
+- [Editorial handoff](https://stacklab-beta.vercel.app/assets/distribution/stacklab-editorial-latest.zip) packages the inventory, compatibility data, configuration recipes, briefs, three reusable schemas, and known reference URLs. Start with `README.md`. The same build publishes [handoff JSON](https://stacklab-beta.vercel.app/assets/distribution/handoff.json).
 
 ## Content and assets
 

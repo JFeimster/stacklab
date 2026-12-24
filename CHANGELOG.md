@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.5 — Optimization & Release Consolidation
+
+- Ranked token search, deferred index retrieval, progressive results and same-origin campaign continuity.
+- Deduplicated application JSON-LD and added local developer interfaces to llms.txt.
+- Packaged only transitive engine dependencies and executed the extracted JavaScript examples during the build.
+- Added a stable editorial ZIP URL and contextual CTA event labels without adding tracking infrastructure.
+
 ## v0.5.4 — Developer Interoperability
 
 - Published five local interfaces over existing engines, with input/output contracts, examples and downloadable JavaScript/MCP kit.
