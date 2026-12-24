@@ -73,6 +73,11 @@
       "title": "Stack Readiness",
       "type": "StackLab tool",
       "url": "/readiness/"
+    },
+    {
+      "title": "AI Funding Prep Lab",
+      "type": "Applied tool collection",
+      "url": "https://ai-funding-prep-lab.vercel.app/?utm_source=stacklab&utm_medium=referral&utm_campaign=funding-preparation&utm_content=cp01-resources-toolkit-overview"
     }
   ]
 }
