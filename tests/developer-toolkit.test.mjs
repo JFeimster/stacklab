@@ -112,7 +112,8 @@ test('graph detects approval bypasses, dependency cycles and missing validation'
 });
 
 test('architecture templates and diagram exports retain relationships and escape text',()=>{
-  assert.equal(templates.templates.length,10);
+  assert.equal(templates.templates.length,14);
+  assert.equal(new Set(templates.templates.map(t=>t.id)).size,14);
   for(const template of templates.templates){
     const p=loadArchitecture(template);
     assert.ok(p.nodes.every(n=>Object.hasOwn(NODE_TYPES,n.type)));
