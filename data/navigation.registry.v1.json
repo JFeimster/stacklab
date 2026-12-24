@@ -135,6 +135,10 @@
           "label": "AI architecture glossary",
           "path": "/glossary/",
           "group": "Reference"
+        },
+        {
+          "label": "Ecosystem pathways",
+          "path": "/ecosystem/"
         }
       ]
     },

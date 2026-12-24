@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.5.3 — Ecosystem Integration
+
+- Added seven implementation pathways and 17 contextual companion resources from existing Moonshine products.
+- Connected tools, templates, examples, search and AI discovery through the existing resources registry. Link-only handoffs; no new backend or account synchronization.
+
 ## v0.5.2 — Applied Intelligence
 
 - Expanded 12 existing workflows and added six targeted industry workflows, preserving stable IDs and JSON/Markdown exports.

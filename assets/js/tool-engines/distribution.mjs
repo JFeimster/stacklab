@@ -1,7 +1,7 @@
 import { THEME_IDS } from '../theme-manager.mjs';
 
 export const ORIGIN = 'https://stacklab-beta.vercel.app';
-export const RELEASE = '0.5.2';
+export const RELEASE = '0.5.3';
 export const WIX_LIMITS = Object.freeze({width:940,height:1200});
 export const DEFAULT_THEME = 'capital-stack';
 export const ATTRIBUTION_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','partner_id','source'];

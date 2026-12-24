@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "resources": [
     {
       "title": "ChatGPT Plugins vs Apps vs Skills vs MCP Servers",
@@ -19,12 +19,46 @@
     {
       "title": "AI Loan Broker Automation ROI Calculator",
       "type": "Related tool",
-      "url": "https://tools.distilledfunding.com/ai-loan-broker-roi"
+      "url": "https://tools.distilledfunding.com/ai-loan-broker-roi",
+      "id": "broker-roi",
+      "description": "Estimate time and capacity value for broker automation.",
+      "source": "https://github.com/JFeimster/distilled-funding-tools/blob/main/README.md",
+      "tools": [
+        "roi",
+        "build-or-buy"
+      ],
+      "templates": [
+        "prospecting",
+        "pipeline-review",
+        "operations-report"
+      ],
+      "examples": [
+        "operations-report"
+      ],
+      "integration": "link-only"
     },
     {
       "title": "Funding Workflow Guardrail Builder",
       "type": "Related tool",
-      "url": "https://funding-workflow-builder.vercel.app/"
+      "url": "https://funding-workflow-builder.vercel.app/",
+      "id": "guardrail",
+      "description": "Design human-review checkpoints, roles and workflow controls.",
+      "source": "https://github.com/JFeimster/funding-workflow-builder/blob/main/README.md",
+      "tools": [
+        "permission-guard",
+        "stack-readiness",
+        "stack-challenge"
+      ],
+      "templates": [
+        "broker-intake",
+        "crm",
+        "qualification"
+      ],
+      "examples": [
+        "crm-enrichment",
+        "funding-routing"
+      ],
+      "integration": "link-only"
     },
     {
       "title": "Agent Plugins package reference",
@@ -77,7 +111,384 @@
     {
       "title": "AI Funding Prep Lab",
       "type": "Applied tool collection",
-      "url": "https://ai-funding-prep-lab.vercel.app/?utm_source=stacklab&utm_medium=referral&utm_campaign=funding-preparation&utm_content=cp01-resources-toolkit-overview"
+      "url": "https://ai-funding-prep-lab.vercel.app/?utm_source=stacklab&utm_medium=referral&utm_campaign=funding-preparation&utm_content=cp01-resources-toolkit-overview",
+      "id": "prep-lab",
+      "description": "Six browser-local tools for financial preparation and document readiness.",
+      "source": "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+      "tools": [
+        "advisor",
+        "template-library"
+      ],
+      "templates": [
+        "broker-intake"
+      ],
+      "examples": [
+        "funding-prep"
+      ],
+      "integration": "link-only"
+    },
+    {
+      "id": "prep-documents",
+      "title": "Funding document checklist",
+      "url": "https://ai-funding-prep-lab.vercel.app/document-checklist/",
+      "description": "Create a purpose-specific document checklist and status report.",
+      "source": "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+      "tools": [
+        "workflow-forge",
+        "project-workspace"
+      ],
+      "templates": [
+        "broker-intake",
+        "documents"
+      ],
+      "examples": [
+        "funding-prep"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "prep-cash-gap",
+      "title": "Cash gap calculator",
+      "url": "https://ai-funding-prep-lab.vercel.app/cash-gap/",
+      "description": "Model monthly cash balances and reserve gaps; not a borrowing recommendation.",
+      "source": "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+      "tools": [
+        "roi"
+      ],
+      "templates": [
+        "finance-review",
+        "cash-flow"
+      ],
+      "examples": [
+        "finance-review"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "prep-safety",
+      "title": "Funding data safety checker",
+      "url": "https://ai-funding-prep-lab.vercel.app/data-safety/",
+      "description": "Review information-sharing and verification controls.",
+      "source": "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+      "tools": [
+        "permission-guard"
+      ],
+      "templates": [
+        "broker-intake",
+        "documents"
+      ],
+      "examples": [
+        "funding-prep"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "prep-roi",
+      "title": "Funding tool cost calculator",
+      "url": "https://ai-funding-prep-lab.vercel.app/tool-roi/",
+      "description": "Model cost, recovered time and estimated payback.",
+      "source": "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+      "tools": [
+        "roi",
+        "build-or-buy"
+      ],
+      "templates": [
+        "cash-flow",
+        "operations-report"
+      ],
+      "examples": [
+        "operations-report"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "prep-workflow",
+      "title": "Funding workflow builder",
+      "url": "https://ai-funding-prep-lab.vercel.app/workflow-builder/",
+      "description": "Prepare task-based funding workflows and reusable prompts.",
+      "source": "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+      "tools": [
+        "workflow-forge",
+        "skillsmith"
+      ],
+      "templates": [
+        "broker-intake",
+        "sop"
+      ],
+      "examples": [
+        "funding-prep"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "prep-options",
+      "title": "Financing explorer",
+      "url": "https://ai-funding-prep-lab.vercel.app/financing-explorer/",
+      "description": "Explore financing structures and provider questions by funding purpose.",
+      "source": "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+      "tools": [
+        "advisor"
+      ],
+      "templates": [
+        "funding-routing"
+      ],
+      "examples": [
+        "funding-routing"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "fab",
+      "title": "Funding Agency Blueprint",
+      "url": "https://funding-agency-blueprint.vercel.app/",
+      "description": "Editorial and practical resource hub for funding agencies.",
+      "source": "https://github.com/JFeimster/funding-agency-blueprint/blob/main/README.md",
+      "tools": [
+        "template-library",
+        "stack-readiness"
+      ],
+      "templates": [
+        "onboarding",
+        "sop"
+      ],
+      "examples": [
+        "prospecting"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "fab-prospecting",
+      "title": "From Truck Photos to Funding Applications",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/ai-prospecting-for-funding-brokers/",
+      "description": "Applied business-signal prospecting methodology from the existing publication.",
+      "source": "https://github.com/JFeimster/funding-agency-blueprint/blob/main/README.md",
+      "tools": [
+        "workflow-forge",
+        "skillsmith"
+      ],
+      "templates": [
+        "prospecting",
+        "qualification",
+        "outreach"
+      ],
+      "examples": [
+        "prospecting"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "fab-ai-lab",
+      "title": "Funding Agency Blueprint AI Lab",
+      "url": "https://funding-agency-blueprint.vercel.app/ai-lab/",
+      "description": "Discover existing agents and prompts for funding operators.",
+      "source": "https://github.com/JFeimster/funding-agency-blueprint/blob/main/README.md",
+      "tools": [
+        "explorer",
+        "skillsmith",
+        "plugin-blueprint"
+      ],
+      "templates": [
+        "content-ops",
+        "prospecting"
+      ],
+      "examples": [
+        "article-to-video"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "fab-automations",
+      "title": "Funding Agency Blueprint Automations",
+      "url": "https://funding-agency-blueprint.vercel.app/automations/",
+      "description": "Explore existing workflow and automation resources.",
+      "source": "https://github.com/JFeimster/funding-agency-blueprint/blob/main/README.md",
+      "tools": [
+        "stack-playground",
+        "mcp-workshop",
+        "workflow-forge"
+      ],
+      "templates": [
+        "crm",
+        "pipeline-review",
+        "sop",
+        "custom-calculation"
+      ],
+      "examples": [
+        "crm-enrichment"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "distilled-tools",
+      "title": "Distilled Funding Tools",
+      "url": "https://tools.distilledfunding.com/",
+      "description": "Search existing calculators, scorecards, guides and lead magnets; some downloads require lead capture.",
+      "source": "https://github.com/JFeimster/distilled-funding-tools/blob/main/README.md",
+      "tools": [
+        "template-library",
+        "explorer"
+      ],
+      "templates": [
+        "campaign",
+        "affiliate-promotion",
+        "finance-review"
+      ],
+      "examples": [
+        "marketing-campaign"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "funding-options",
+      "title": "Funding for ANY Reason — options",
+      "url": "https://funding-any-reason.vercel.app/options/",
+      "description": "Explore funding categories and educational pathways.",
+      "source": "https://github.com/JFeimster/Funding-Any-Reason/blob/main/README.md",
+      "tools": [
+        "advisor"
+      ],
+      "templates": [
+        "funding-routing"
+      ],
+      "examples": [
+        "funding-routing"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "funding-partners",
+      "title": "Funding for ANY Reason — partner resources",
+      "url": "https://funding-any-reason.vercel.app/partners/",
+      "description": "Access existing partner links, artwork and embed guidance.",
+      "source": "https://github.com/JFeimster/Funding-Any-Reason/blob/main/README.md",
+      "tools": [
+        "template-library",
+        "plugin-blueprint"
+      ],
+      "templates": [
+        "affiliate-promotion",
+        "campaign"
+      ],
+      "examples": [
+        "marketing-campaign"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    },
+    {
+      "id": "funding-application",
+      "title": "Funding for ANY Reason — application",
+      "url": "https://funding-any-reason.vercel.app/apply/",
+      "description": "Optional applicant-directed destination after preparation; no automatic submission.",
+      "source": "https://github.com/JFeimster/Funding-Any-Reason/blob/main/README.md",
+      "tools": [
+        "workflow-forge"
+      ],
+      "templates": [
+        "broker-intake"
+      ],
+      "examples": [
+        "funding-prep"
+      ],
+      "integration": "link-only",
+      "type": "Ecosystem resource"
+    }
+  ],
+  "pathways": [
+    {
+      "id": "funding-preparation",
+      "title": "Prepare a funding request",
+      "description": "Map documents, review sharing, explore funding options and choose whether to apply.",
+      "template": "broker-intake",
+      "example": "funding-prep",
+      "resources": [
+        "prep-documents",
+        "prep-safety",
+        "prep-options",
+        "funding-application"
+      ]
+    },
+    {
+      "id": "agency-prospecting",
+      "title": "Build a prospecting workflow",
+      "description": "Turn business signals into researched leads and estimate operator capacity.",
+      "template": "prospecting",
+      "example": "prospecting",
+      "resources": [
+        "fab-prospecting",
+        "fab-ai-lab",
+        "broker-roi"
+      ]
+    },
+    {
+      "id": "crm-operations",
+      "title": "Improve CRM operations",
+      "description": "Prepare record-level changes, identify control points and evaluate existing automations.",
+      "template": "crm",
+      "example": "crm-enrichment",
+      "resources": [
+        "guardrail",
+        "fab-automations"
+      ]
+    },
+    {
+      "id": "finance-review",
+      "title": "Review cash flow",
+      "description": "Prepare monthly reporting and explore cash gaps.",
+      "template": "finance-review",
+      "example": "finance-review",
+      "resources": [
+        "prep-cash-gap",
+        "distilled-tools"
+      ]
+    },
+    {
+      "id": "partner-distribution",
+      "title": "Launch a partner campaign",
+      "description": "Select a resource, package promotion and measure capacity.",
+      "template": "affiliate-promotion",
+      "example": "marketing-campaign",
+      "resources": [
+        "distilled-tools",
+        "funding-partners",
+        "fab"
+      ]
+    },
+    {
+      "id": "editorial-production",
+      "title": "Produce reusable educational content",
+      "description": "Convert an article into a production brief and discover complementary AI resources.",
+      "template": "video-derivative",
+      "example": "article-to-video",
+      "resources": [
+        "fab-ai-lab",
+        "fab",
+        "distilled-tools"
+      ]
+    },
+    {
+      "id": "operations-improvement",
+      "title": "Improve recurring operations",
+      "description": "Prepare operational reporting, identify automation opportunities and estimate cost.",
+      "template": "operations-report",
+      "example": "operations-report",
+      "resources": [
+        "fab-automations",
+        "prep-roi",
+        "guardrail"
+      ]
     }
   ]
 }
