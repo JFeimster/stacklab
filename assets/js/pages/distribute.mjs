@@ -31,7 +31,7 @@ try {
     by('catalog-count').textContent=matches.length+' '+(matches.length===1?'tool':'tools');
     by('catalog-list').replaceChildren(...matches.map(item=>{
       const card=el('article',undefined,'distribution-card image-card');
-      const art=item.assets.find(a=>a.role==='thumbnail');if(art){const img=el('img');img.src=art.path;img.alt=art.alt;img.loading='lazy';card.append(img)}
+      const art=item.assets.find(a=>a.role==='thumbnail');if(art){const img=el('img');img.src=art.path;img.alt=art.alt;img.loading='lazy';img.decoding='async';img.width=art.width;img.height=art.height;card.append(img)}
       const detail=link('Distribution details',trackedLocal(toolQuery(item)));
       detail.setAttribute('aria-label','Distribution details for '+item.name);
       detail.addEventListener('click',event=>{

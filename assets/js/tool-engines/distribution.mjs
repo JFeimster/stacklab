@@ -1,7 +1,8 @@
 import { THEME_IDS } from '../theme-manager.mjs';
 
 export const ORIGIN = 'https://stacklab-beta.vercel.app';
-export const RELEASE = '0.4.2';
+export const RELEASE = '0.4.4';
+export const WIX_LIMITS = Object.freeze({width:940,height:1200});
 export const DEFAULT_THEME = 'capital-stack';
 export const ATTRIBUTION_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','partner_id','source'];
 export const CHANNELS = {
@@ -12,6 +13,8 @@ export const CHANNELS = {
   distilled: ['distilled-funding','resource-page'], shared: ['stacklab','shared-link']
 };
 export const PROFILES = {
+  'wix-article': {label:'Wix Blog / Groups',width:940,delta:0,wix:true},
+  'wix-page': {label:'Wix resource page',width:940,delta:180,wix:true},
   article: {label:'Blog article: standard',width:850,delta:0},
   compact: {label:'Blog article: compact',width:680,delta:-240},
   resource: {label:'Dedicated resource page',width:1080,delta:180},
@@ -78,7 +81,7 @@ export function getTool(tools,id) {
 }
 
 export function dimensions(tool,profile) {
-  return {width:profile.width,height:Math.min(4000, Math.max(480,(tool.height || 980) + profile.delta))};
+  return {width:profile.width,height:Math.min(profile.wix?WIX_LIMITS.height:4000, Math.max(480,(tool.height || 980) + profile.delta))};
 }
 
 function integer(value,min,max,fallback) {
@@ -100,8 +103,8 @@ export function buildEmbed(tool, input = {}) {
   const profile = PROFILES[profileId];
   const size = dimensions(tool,profile);
   const options = {
-    profile:profileId, width:integer(input.width,280,1920,size.width), height:integer(input.height,320,4000,size.height),
-    responsive:input.responsive !== false, border:input.border === true, fallback:input.fallback !== false,
+    profile:profileId, width:Math.min(profile.wix?WIX_LIMITS.width:1920,integer(input.width,280,1920,size.width)), height:Math.min(profile.wix?WIX_LIMITS.height:4000,integer(input.height,320,4000,size.height)),
+    responsive:profile.wix || input.responsive !== false, border:input.border === true, fallback:input.fallback !== false,
     loading:input.loading === 'eager' ? 'eager' : 'lazy',
     theme:THEME_IDS.includes(input.theme) ? input.theme : DEFAULT_THEME,
     title:typeof input.title === 'string' && input.title.trim() ?
@@ -123,8 +126,11 @@ export function buildEmbed(tool, input = {}) {
     '" width="' + width + '" height="' + options.height + '" loading="' + options.loading +
     '" style="display:block;max-width:100%;border:' + border + ';" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
   const iframe = frame + (options.fallback ? '\n<p>' + link + '</p>' : '');
+  const wixWidth=Math.min(options.width,WIX_LIMITS.width),wixHeight=Math.min(options.height,WIX_LIMITS.height);
+  const wixFrame=frame.replace(/width="(?:100%|\d+)"/, 'width="100%"').replace(/height="\d+"/, 'height="'+wixHeight+'"');
+  const wix='<div style="width:100%;max-width:'+wixWidth+'px">\n'+wixFrame+(options.fallback?'\n<p>'+link+'</p>':'')+'\n</div>';
   return {...base,iframe,wrapper:'<div style="max-width:' + options.width + 'px">\n' + iframe + '\n</div>',
-    wix:iframe,embedURL:embedURL.href};
+    wix,embedURL:embedURL.href};
 }
 
 export function compatibility(tool) {

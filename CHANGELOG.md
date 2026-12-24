@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.4.4 — Navigation polish and Wix embed profiles
+
+- Restored the wordmark, grouped disclosure navigation, and expanded deduplicated search.
+- Added intrinsic distribution artwork dimensions and synchronized release handoffs.
+- Added Wix-specific responsive 940px width / 1200px height caps; non-Wix profiles retain their existing limits. Actual Wix framing remains unverified; CSP and origin validation are unchanged.
+
+## v0.4.3 — Navigation and discoverability
+
+- Added shared navigation, Studio and Examples directories, image-led catalogs and local command search.
+
 ## v0.4.2 — Visual refinement and Learning Hub
 
 - Refined the homepage hero across all six themes and reused promotional artwork for the homepage and Developer Toolkit cards.

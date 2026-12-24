@@ -12,7 +12,7 @@ const packageChannels = {
   article:'wix-article', resource:'wix-page', community:'wix-group', newsletter:'newsletter',
   social:'linkedin', video:'youtube', card:'shared', partner:'partner', developer:'shared'
 };
-const profileFor = {article:'article',resource:'resource',partner:'partner'};
+const profileFor = {article:'wix-article',resource:'wix-page',partner:'partner'};
 const htmlFor = new Set(['article','resource','card','partner','newsletter']);
 const text = (value,limit=500) => typeof value === 'string' ? value.trim().slice(0,limit) : '';
 function publicURL(value) {
@@ -49,6 +49,7 @@ export function integrationKit(tool, type, options = {}) {
   const [source,medium] = CHANNELS[packageChannels[type]];
   const attribution = cleanAttribution({utm_source:source,utm_medium:medium,...options.attribution});
   const preview = buildEmbed(tool,{...options.embed,profile:options.embed?.profile || profileFor[type] || 'community',attribution});
+  const embedHTML = PROFILES[preview.options.profile]?.wix ? preview.wix : preview.iframe;
   const framed = Object.hasOwn(profileFor,type) && (!destination.url || !!url) && canFrameHost(url) && !!preview.iframe;
   const asset = tool.assets.find(item=>item.role==='thumbnail');
   const image = asset ? {...asset,url:new URL(asset.path,ORIGIN).href,hyperlink:preview.tracked} : null;
@@ -68,7 +69,7 @@ export function integrationKit(tool, type, options = {}) {
     placementInstruction:text(notes.placementInstruction)||null,recommendedToolID:tool.id,
     integrationRationale:text(notes.integrationRationale)||tool.extended,recommendedHeading:text(notes.recommendedHeading)||tool.name,
     introductoryCopy:text(notes.introductoryCopy,1200)||null,embedConfiguration:framed?preview.options:null,
-    completeEmbedCode:framed?preview.iframe:null,caption:text(notes.caption)||null,imageAsset:image?.url??null,
+    completeEmbedCode:framed?embedHTML:null,caption:text(notes.caption)||null,imageAsset:image?.url??null,
     imageAlt:image?.alt??null,imageHyperlink:cta.url,primaryCTALabel:cta.label,primaryCTADestination:cta.url,
     internalLinkAnchorText:text(notes.internalLinkAnchorText)||null,standaloneFallback:fallback,priority:text(notes.priority,40)||null,verificationStatus
   };
@@ -76,7 +77,7 @@ export function integrationKit(tool, type, options = {}) {
     toolID:tool.id,targetGroupName:title,targetGroupURL:url,postTitle:text(notes.postTitle)||tool.name,
     featuredImage:image?.url??null,imageFilename:image?.filename??null,imageAlt:image?.alt??null,imageHyperlink:cta.url,
     postCaption:text(notes.postCaption,1200)||tool.extended,practicalUseCases:tool.useCases,
-    embedCode:buildEmbed(tool,{profile:'article',attribution}).iframe,standaloneToolURL:fallback,
+    embedCode:buildEmbed(tool,{profile:'wix-article',attribution}).wix,standaloneToolURL:fallback,
     relevantArticleLinks:urlList(notes.relevantArticleLinks),relevantVideoLinks:urlList(notes.relevantVideoLinks),
     primaryButtonLabel:cta.label,primaryButtonDestination:cta.url,secondaryButtonLabel:'Distribution resources',
     secondaryButtonDestination:ORIGIN+'/distribute/?tool='+tool.id,
@@ -96,8 +97,8 @@ export function integrationKit(tool, type, options = {}) {
   return {
     version:'1.0.0',release:RELEASE,type,title:PACKAGE_TYPES[type],tool:{id:tool.id,name:tool.name,
       description:tool.extended,useCases:tool.useCases,canonical:fallback},destination:{title,url,section,verificationStatus},
-    cta,image,attribution,contract,iframe:framed?preview.iframe:null,linkedImage:preview.linkedImage,resourceCard:card,
-    html:htmlFor.has(type) ? (framed ? preview.iframe : card) : null,instructions,
+    cta,image,attribution,contract,iframe:framed?embedHTML:null,linkedImage:preview.linkedImage,resourceCard:card,
+    html:htmlFor.has(type) ? (framed ? embedHTML : card) : null,instructions,
     editorial:pending
   };
 }

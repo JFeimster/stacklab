@@ -1,4 +1,4 @@
-import {header} from './navigation.mjs';
+import {header,searchIndex} from './navigation.mjs';
 import {readdir} from 'node:fs/promises';
 import {cp,mkdir,readFile,rm,writeFile} from 'node:fs/promises';import {resolve} from 'node:path';
 import {catalog,RELEASE,RELEASE_FILES} from '../assets/js/tool-engines/distribution.mjs';
@@ -31,7 +31,7 @@ await writeFile(resolve(releaseDir,'stacklab-editorial-v'+RELEASE+'.zip'),new Ui
 console.log('Built static site in dist/ (no runtime dependencies).');
 
 const navigation=await json('data/navigation.registry.v1.json');
-const search=[...inventory.tools.filter(x=>x.status==='live').map(x=>({label:x.name,path:x.path,description:x.description,group:['','AI Architecture','Workflow Studio','Developer Toolkit'][x.phase]})),...navigation.items.flatMap(x=>[{label:x.label,path:x.path},...x.links])];
+const search=searchIndex(inventory,navigation,learning,examples,references);
 await writeFile(resolve(dist,'data/search.generated.json'),JSON.stringify(search));
 async function headers(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const file=resolve(dir,entry.name);if(entry.isDirectory())await headers(file);else if(entry.name.endsWith('.html')){let html=await readFile(file,'utf8');const path='/'+file.slice(dist.length+1).replaceAll('\\','/').replace(/index\.html$/,'');await writeFile(file,header(html,navigation,path));}}}
 await headers(dist);

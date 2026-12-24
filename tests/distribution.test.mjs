@@ -172,7 +172,7 @@ test('exports partner kits with proper fallbacks and complete editable editorial
   assert.equal(handoff.communityPackages.length,14);
   assert.equal(handoff.partnerPackages.length,14);
   assert.equal(handoff.promotionalAssets.length,70);
-  assert.equal(handoff.embedConfigurations.length,84);
+  assert.equal(handoff.embedConfigurations.length,108);
   assert.equal(Object.keys(archive).length,61);
 });
 test('existing ZIP utility handles binary assets alongside Phase 03 text without corrupting archive bytes',async()=>{
@@ -187,3 +187,5 @@ test('existing ZIP utility handles binary assets alongside Phase 03 text without
   assert.equal(zip.readUInt32LE(zip.length-22),0x06054b50);
   assert.equal(zip.readUInt16LE(zip.length-12),2);
 });
+
+test('Wix profiles cap dimensions without restricting non-Wix configurations',()=>{for(const tool of tools){const w=buildEmbed(tool,{profile:'wix-article',width:1500,height:2000,responsive:false});assert.equal(w.options.width,940);assert.equal(w.options.height,1200);assert.equal(w.options.responsive,true);if(w.wix){assert.match(w.wix,/max-width:940px/);assert.match(w.wix,/height="1200"/)}else assert.equal(tool.support,'link');const general=buildEmbed(tool,{profile:'partner',width:1500,height:2000});assert.equal(general.options.width,1500);assert.equal(general.options.height,2000)}});

@@ -1,6 +1,6 @@
 import { showError } from '../core.mjs';
 import { HEIGHT_MESSAGE, readEmbedHeight } from '../embed-manager.mjs';
-import { HOST_SOURCES, PROFILES, buildEmbed, dimensions, getTool } from '../tool-engines/distribution.mjs';
+import { HOST_SOURCES, PROFILES, WIX_LIMITS, buildEmbed, dimensions, getTool } from '../tool-engines/distribution.mjs';
 import { attributionControls, by, copyOutput, currentAttribution, distributionData, params, selectOptions } from './distribution-ui.mjs';
 
 const controls=by('embed-settings');
@@ -27,7 +27,12 @@ try {
 
   function defaults(resetTitle) {
     const tool=selected();
-    const {width,height}=dimensions(tool,PROFILES[profileControl.value]);
+    const profile=PROFILES[profileControl.value];
+    const {width,height}=dimensions(tool,profile);
+    by('embed-width').max=profile.wix?WIX_LIMITS.width:1920;
+    by('embed-height').max=profile.wix?WIX_LIMITS.height:4000;
+    by('embed-responsive').disabled=Boolean(profile.wix);
+    if(profile.wix)by('embed-responsive').checked=true;
     by('embed-width').value=width;
     by('embed-height').value=height;
     if(resetTitle)by('embed-title').value='StackLab '+tool.name;
@@ -43,6 +48,7 @@ try {
       attribution:{...attribution.read(),...(by('embed-source').value ? {source:by('embed-source').value} : {})}
     };
     preview=buildEmbed(tool,options);
+    if(PROFILES[profileControl.value].wix){if(Number(options.width)>WIX_LIMITS.width)by('embed-width').value=preview.options.width;if(Number(options.height)>WIX_LIMITS.height)by('embed-height').value=preview.options.height;}
     const available={
       iframe:'HTML iframe',wrapper:'Responsive wrapper',wix:'Wix fixed-height HTML',
       embedURL:'Wix Embed Site URL',standalone:'Standalone URL',tracked:'Tracked standalone URL',
