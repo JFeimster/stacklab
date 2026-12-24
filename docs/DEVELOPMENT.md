@@ -8,6 +8,8 @@ Security: CSP, no external user-data submission, explicit framing allowlist, no 
 
 Optional offline fixture: install Python Playwright in your own environment, install its Chromium browser, then run `python tests/browser-offline.py`. It is not a production-origin test.
 
+The static build fills showcase sections from the tool, promotional asset, and learning resource registries. The public `data/learning-resources.registry.v1.json` keeps the publisher, article and cover sources alongside the local WebP assets. Update those records after checking published destinations and the relationship between each video and article. Run `node tests/browser-showcase.mjs` using the browser settings above to check the built pages and live YouTube playback. Set `STACKLAB_SCREENSHOTS` to capture the rendered pages.
+
 
 ## Phase 03 development
 

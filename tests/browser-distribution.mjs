@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { buildEmbed, catalog, getTool, ORIGIN, PROFILES } from '../assets/js/tool-engines/distribution.mjs';
+import { buildEmbed, catalog, getTool, ORIGIN, PROFILES, RELEASE } from '../assets/js/tool-engines/distribution.mjs';
 import { HEIGHT_MESSAGE } from '../assets/js/embed-manager.mjs';
 
 const {chromium}=createRequire(import.meta.url)(process.env.STACKLAB_PLAYWRIGHT || 'playwright');
@@ -84,9 +84,11 @@ try{
   assert.match(await page.evaluate(()=>navigator.clipboard.readText()),/Permission Guard/);
   assert.ok((await download('Download image',/thumbnail\.webp$/,'link')).length>0);
   assert.equal((await download('Download image collection',/images\.zip$/)).readUInt32LE(0),0x04034b50);
-  assert.equal((await download('Download editorial handoff ZIP',/0\.4\.0\.zip$/,'link')).readUInt32LE(0),0x04034b50);
+  const archiveName=new RegExp(`^stacklab-editorial-v${RELEASE.replaceAll('.','\\.')}\\.zip$`);
+  assert.equal((await download('Download editorial handoff ZIP',archiveName,'link')).readUInt32LE(0),0x04034b50);
   const handoff=await download('Download handoff JSON',/handoff\.json$/,'link');
   assert.equal(JSON.parse(handoff).masterInventory.length,14);
+  assert.equal(JSON.parse(handoff).release,RELEASE);
 
   await get('#destination-url').fill('https://www.distilledfunding.com/post/example');
   await get('#destination-title').fill('<img src=x onerror=alert(1)>');

@@ -1,0 +1,299 @@
+{
+  "version": "1.0.0",
+  "sources": {
+    "watch": "https://www.youtube.com/@MoonshineCapitalTV",
+    "editions": "https://github.com/JFeimster/funding-agency-blueprint/blob/b376930a6a9f4dd511c2451bd93d778d26c11e90/data/editions.json"
+  },
+  "fabNavigation": [
+    {
+      "label": "Publication home",
+      "url": "https://funding-agency-blueprint.vercel.app/"
+    },
+    {
+      "label": "All editions",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/"
+    },
+    {
+      "label": "AI Lab",
+      "url": "https://funding-agency-blueprint.vercel.app/ai-lab/"
+    },
+    {
+      "label": "Automations",
+      "url": "https://funding-agency-blueprint.vercel.app/automations/"
+    }
+  ],
+  "watch": [
+    {
+      "id": "jwv2UVeO0KA",
+      "title": "ChatGPT Plugins vs Apps vs Skills vs MCP — Finally Explained",
+      "published": "2026-12-23",
+      "description": "See what each of the four architecture components does and how to decide which ones your workflow needs.",
+      "article": "chatgpt-plugins-vs-apps-skills-mcp",
+      "tool": "advisor",
+      "image": {
+        "path": "/assets/images/learning/watch-jwv2UVeO0KA.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://i.ytimg.com/vi/jwv2UVeO0KA/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "LrYxrR_79oQ",
+      "title": "Private vs Public ChatGPT Plugins: Which One Should You Build?",
+      "published": "2026-12-18",
+      "description": "Compare a plugin for your own team with one built for customers, including access and publishing decisions.",
+      "article": "private-vs-public-chatgpt-plugins",
+      "tool": "plugin-blueprint",
+      "image": {
+        "path": "/assets/images/learning/watch-LrYxrR_79oQ.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://i.ytimg.com/vi/LrYxrR_79oQ/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "EGZ7hs4oTsc",
+      "title": "7 AI Agents Every Loan Broker Should Consider",
+      "published": "2026-12-11",
+      "description": "Walk through seven agent use cases for broker operations, including document collection, follow-up and CRM updates.",
+      "article": "ai-agents-for-loan-brokers",
+      "tool": "workflow-forge",
+      "image": {
+        "path": "/assets/images/learning/watch-EGZ7hs4oTsc.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://i.ytimg.com/vi/EGZ7hs4oTsc/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "8PIAxJpB5p0",
+      "title": "15 ChatGPT Finance Apps That Actually Do Something",
+      "published": "2026-12-06",
+      "description": "Survey finance apps that connect to accounting, banking and other financial platforms.",
+      "article": "best-chatgpt-apps-for-finance",
+      "tool": "explorer",
+      "image": {
+        "path": "/assets/images/learning/watch-8PIAxJpB5p0.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://i.ytimg.com/vi/8PIAxJpB5p0/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "hXYtY6BYgQk",
+      "title": "Claude Skills for Finance Are Here and Most People Are Using Them Wrong",
+      "published": "2026-11-18",
+      "description": "See how reusable procedures can turn recurring finance tasks into more consistent workflows.",
+      "article": "claude-skills-for-finance",
+      "tool": "skillsmith",
+      "image": {
+        "path": "/assets/images/learning/watch-hXYtY6BYgQk.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://i.ytimg.com/vi/hXYtY6BYgQk/maxresdefault.jpg"
+      }
+    },
+    {
+      "id": "4P22uJdIK2c",
+      "title": "AI Can Touch Your Money: 13 Finance MCP Servers for 2026",
+      "published": "2026-08-29",
+      "description": "Walk through 13 financial MCP servers and the kinds of data and tools they expose.",
+      "article": "best-mcp-servers-finance-2026",
+      "tool": "mcp-workshop",
+      "image": {
+        "path": "/assets/images/learning/watch-4P22uJdIK2c.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://i.ytimg.com/vi/4P22uJdIK2c/maxresdefault.jpg"
+      }
+    }
+  ],
+  "build": [
+    {
+      "id": "ai-prospecting-for-funding-brokers",
+      "number": 18,
+      "title": "From Truck Photos to Funding Applications: AI Prospecting in Action",
+      "published": "2026-12-19",
+      "description": "Turn everyday business encounters into potential funding opportunities using the TRACTION framework, a practical eight-step operating system for AI-assisted prospecting and relationship development.",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/ai-prospecting-for-funding-brokers/",
+      "image": {
+        "path": "/assets/images/learning/fab-18.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://funding-agency-blueprint.vercel.app/assets/images/editions/ai-prospecting-for-funding-brokers.png"
+      }
+    },
+    {
+      "id": "your-funding-agency-just-got-two-ai-employees",
+      "number": 17,
+      "title": "Your Funding Agency Just Got Two AI Employees",
+      "published": "2026-11-25",
+      "description": "Two AI outreach agents support client acquisition and broker recruitment while human operators retain oversight.",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/your-funding-agency-just-got-two-ai-employees/",
+      "image": {
+        "path": "/assets/images/learning/fab-17.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://funding-agency-blueprint.vercel.app/assets/images/editions/funding-agency-two-ai-employees-featured.webp"
+      }
+    },
+    {
+      "id": "your-income-problem-isnt-leads-its-your-identity",
+      "number": 16,
+      "title": "Your Income Problem Isn’t Leads. It’s Your Identity.",
+      "published": "2026-04-17",
+      "description": "Argues that a broker’s professional identity shapes follow-up, persistence, and execution more than access to additional leads.",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/your-income-problem-isnt-leads-its-your-identity/",
+      "image": {
+        "path": "/assets/images/learning/fab-16.webp",
+        "width": 960,
+        "height": 536,
+        "alt": "",
+        "source": "https://funding-agency-blueprint.vercel.app/assets/images/editions/your-income-problem-isnt-leads-its-your-identity.png",
+        "provenance": "subject-matched replacement from existing local production artwork; original published cover not verified"
+      }
+    },
+    {
+      "id": "stop-selling-funding-start-being-the-local-plug",
+      "number": 15,
+      "title": "Stop Selling Funding. Start Being The Local Plug.",
+      "published": "2026-01-17",
+      "description": "Explains how local visibility, bank relationships, and practical resources can position a funding broker as a trusted community contact.",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/stop-selling-funding-start-being-the-local-plug/",
+      "image": {
+        "path": "/assets/images/learning/fab-15.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://funding-agency-blueprint.vercel.app/assets/images/editions/stop-selling-funding-start-being-the-local-plug.webp",
+        "provenance": "subject-matched replacement from existing local production artwork; original published cover not verified"
+      }
+    },
+    {
+      "id": "stop-quoting-rates-start-closing-deals-the-january-gym-funding-play-what-dac-just-changed",
+      "number": 14,
+      "title": "Stop Quoting Rates. Start Closing Deals: The January “Gym Funding” Play + What DAC Just Changed",
+      "published": "2026-01-12",
+      "description": "Reviews DAC updates, broker messaging, gym-owner outreach, training, and the activity checklist presented in the January update.",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/stop-quoting-rates-start-closing-deals-the-january-gym-funding-play-what-dac-just-changed/",
+      "image": {
+        "path": "/assets/images/learning/fab-14.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://funding-agency-blueprint.vercel.app/assets/images/editions/stop-quoting-rates-start-closing-deals-the-january-gym-funding-play-what-dac-just-changed.webp",
+        "provenance": "subject-matched replacement from existing local production artwork; original published cover not verified"
+      }
+    },
+    {
+      "id": "taking-your-funding-business-to-the-next-level-without-chasing-instant-gratification",
+      "number": 13,
+      "title": "Taking Your Funding Business to the Next Level (Without Chasing Instant Gratification)",
+      "published": "2026-01-08",
+      "description": "Discusses patient agency building, training, team development, and the Spanish-language funding opportunity described in the source update.",
+      "url": "https://funding-agency-blueprint.vercel.app/editions/taking-your-funding-business-to-the-next-level-without-chasing-instant-gratification/",
+      "image": {
+        "path": "/assets/images/learning/fab-13.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "",
+        "source": "https://funding-agency-blueprint.vercel.app/assets/images/editions/taking-your-funding-business-to-the-next-level-without-chasing-instant-gratification.webp",
+        "provenance": "subject-matched replacement from existing local production artwork; original published cover not verified"
+      }
+    }
+  ],
+  "read": [
+    {
+      "id": "chatgpt-plugins-vs-apps-skills-mcp",
+      "title": "ChatGPT Plugins vs Apps vs Skills vs MCP Servers",
+      "description": "Compare how plugins, apps, skills and MCP servers work together and which components a business needs.",
+      "url": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "tool": "advisor",
+      "image": {
+        "path": "/assets/images/learning/read-chatgpt-plugins-vs-apps-skills-mcp.webp",
+        "width": 960,
+        "height": 504,
+        "alt": "Illustration comparing plugins, apps, skills and MCP servers.",
+        "source": "https://static.wixstatic.com/media/d981d2_2b1295d0f76c4161a0235b7b60d51d81~mv2.png/v1/fill/w_1731,h_909,al_c/d981d2_2b1295d0f76c4161a0235b7b60d51d81~mv2.png"
+      }
+    },
+    {
+      "id": "private-vs-public-chatgpt-plugins",
+      "title": "Private vs Public ChatGPT Plugins: Which Should You Build?",
+      "description": "Compare private and public plugin approaches across access, security, publishing requirements and costs.",
+      "url": "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+      "tool": "plugin-blueprint",
+      "image": {
+        "path": "/assets/images/learning/read-private-vs-public-chatgpt-plugins.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "Illustration comparing private and public ChatGPT plugins.",
+        "source": "https://static.wixstatic.com/media/d981d2_b151eed8b2cc4ae188969303ebdb102e~mv2.png/v1/fill/w_1672,h_941,al_c/d981d2_b151eed8b2cc4ae188969303ebdb102e~mv2.png"
+      }
+    },
+    {
+      "id": "ai-agents-for-loan-brokers",
+      "title": "AI Agents for Loan Brokers: 7 Workflows to Automate",
+      "description": "Seven workflows show where agents can help with repetitive broker tasks such as chasing documents and updating a CRM.",
+      "url": "https://www.distilledfunding.com/post/ai-agents-for-loan-brokers",
+      "tool": "workflow-forge",
+      "image": {
+        "path": "/assets/images/learning/read-ai-agents-for-loan-brokers.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "Featured artwork for the seven loan broker agent workflows.",
+        "source": "https://static.wixstatic.com/media/d981d2_c34a6f1879c441ad8cb8396e5c542e02~mv2.png/v1/fill/w_1672,h_941,al_c/d981d2_c34a6f1879c441ad8cb8396e5c542e02~mv2.png"
+      }
+    },
+    {
+      "id": "best-chatgpt-apps-for-finance",
+      "title": "Best ChatGPT Apps for Finance: 2026 Comparison Guide",
+      "description": "Compare the capabilities and limitations of 15 ChatGPT apps for accounting, banking, expenses, credit and funding.",
+      "url": "https://www.distilledfunding.com/post/best-chatgpt-apps-for-finance",
+      "tool": "explorer",
+      "image": {
+        "path": "/assets/images/learning/read-best-chatgpt-apps-for-finance.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "Illustration of ChatGPT apps connected to finance platforms.",
+        "source": "https://static.wixstatic.com/media/d981d2_5ca59eb9e3c1413bb068a849f10a3762~mv2.png/v1/fill/w_1672,h_941,al_c/d981d2_5ca59eb9e3c1413bb068a849f10a3762~mv2.png"
+      }
+    },
+    {
+      "id": "claude-skills-for-finance",
+      "title": "Claude Skills for Finance: Best Uses and Examples",
+      "description": "See how procedures, templates and quality checks shape reusable Claude Skills for financial tasks.",
+      "url": "https://www.distilledfunding.com/post/claude-skills-for-finance",
+      "tool": "skillsmith",
+      "image": {
+        "path": "/assets/images/learning/read-claude-skills-for-finance.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "Featured artwork for Claude Skills for Finance.",
+        "source": "https://static.wixstatic.com/media/d981d2_9c1df9fa97144d21888907555972d11a~mv2.png/v1/fill/w_1672,h_941,al_c/d981d2_9c1df9fa97144d21888907555972d11a~mv2.png"
+      }
+    },
+    {
+      "id": "best-mcp-servers-finance-2026",
+      "title": "The Best MCP Servers for Finance in 2026: Banking, Lending, Credit & Financial Data",
+      "description": "Compare MCP servers for banking, lending, credit, accounting, payments and treasury, with attention to where human controls still matter.",
+      "url": "https://www.distilledfunding.com/post/best-mcp-servers-finance-2026",
+      "tool": "mcp-workshop",
+      "image": {
+        "path": "/assets/images/learning/read-best-mcp-servers-finance-2026.webp",
+        "width": 960,
+        "height": 540,
+        "alt": "Featured artwork for the finance MCP server comparison.",
+        "source": "https://static.wixstatic.com/media/d981d2_60dfa2a9c21749cc93c7d9db733ba5db~mv2.png/v1/fill/w_1672,h_941,al_c/d981d2_60dfa2a9c21749cc93c7d9db733ba5db~mv2.png"
+      }
+    }
+  ]
+}

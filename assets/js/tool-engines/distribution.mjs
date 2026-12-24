@@ -1,7 +1,7 @@
 import { THEME_IDS } from '../theme-manager.mjs';
 
 export const ORIGIN = 'https://stacklab-beta.vercel.app';
-export const RELEASE = '0.4.0';
+export const RELEASE = '0.4.2';
 export const DEFAULT_THEME = 'capital-stack';
 export const ATTRIBUTION_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','partner_id','source'];
 export const CHANNELS = {

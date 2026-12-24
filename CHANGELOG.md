@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.2 — Visual refinement and Learning Hub
+
+- Refined the homepage hero across all six themes and reused promotional artwork for the homepage and Developer Toolkit cards.
+- Built a static Learning Hub with click-to-play Moonshine Capital TV videos, published Funding Agency Blueprint editions, paired Distilled Funding articles, and developer references.
+- Scoped the YouTube privacy-enhanced player permission to the Learning Hub and kept canonical watch links available.
+
 ## v0.4.0 — Commercial Distribution Infrastructure
 
 - Added the Distribution Center and partner resources for all 14 tools.

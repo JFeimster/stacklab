@@ -14,10 +14,6 @@
       "source": "/(.*)",
       "headers": [
         {
-          "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://distilledfunding.com https://*.distilledfunding.com https://*.wixsite.com https://*.wix.com; upgrade-insecure-requests"
-        },
-        {
           "key": "X-Content-Type-Options",
           "value": "nosniff"
         },
@@ -28,6 +24,24 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
+    },
+    {
+      "source": "/((?!resources(?:/|/index\\.html)?$).*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://distilledfunding.com https://*.distilledfunding.com https://*.wixsite.com https://*.wix.com; upgrade-insecure-requests"
+        }
+      ]
+    },
+    {
+      "source": "/(resources/?|resources/index\\.html)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'self' https://www.youtube-nocookie.com/embed/; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self' https://distilledfunding.com https://*.distilledfunding.com https://*.wixsite.com https://*.wix.com; upgrade-insecure-requests"
         }
       ]
     }
