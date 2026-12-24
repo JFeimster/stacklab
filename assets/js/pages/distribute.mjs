@@ -30,7 +30,8 @@ try {
       [item.name,item.extended,item.focus,categories[item.category],...item.audiences,...item.useCases].join(' ').toLowerCase().includes(query));
     by('catalog-count').textContent=matches.length+' '+(matches.length===1?'tool':'tools');
     by('catalog-list').replaceChildren(...matches.map(item=>{
-      const card=el('article',undefined,'distribution-card');
+      const card=el('article',undefined,'distribution-card image-card');
+      const art=item.assets.find(a=>a.role==='thumbnail');if(art){const img=el('img');img.src=art.path;img.alt=art.alt;img.loading='lazy';card.append(img)}
       const detail=link('Distribution details',trackedLocal(toolQuery(item)));
       detail.setAttribute('aria-label','Distribution details for '+item.name);
       detail.addEventListener('click',event=>{
@@ -39,7 +40,7 @@ try {
         select(item,true);
       });
       card.append(el('p',categories[item.category],'micro'),el('h3',item.name),el('p',item.extended),
-        el('p',supportLabels[item.support]+' · '+item.assets.length+' assets','note'),actionRow(detail));
+        el('p',supportLabels[item.support]+' · '+item.assets.length+' assets','note'),actionRow(detail,link('Open tool',trackedLocal(item.path)),link('Assets',trackedLocal('/distribute/?tool='+item.id+'#promotional-assets')),link('Publication kit',trackedLocal('/distribute/?tool='+item.id+'#integration-kit')),link(item.support==='link'?'Tracked link':'Configure embed',trackedLocal('/embeds/?tool='+item.id))));
       return card;
     }));
   }

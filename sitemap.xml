@@ -6,6 +6,7 @@
   <url><loc>https://stacklab-beta.vercel.app/explorer/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/roi/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/resources/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/examples/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/examples/funding-prep/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/developers/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/embeds/</loc></url>
@@ -26,4 +27,5 @@
   <url><loc>https://stacklab-beta.vercel.app/readiness/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/distribute/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/partners/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/studio/</loc></url>
 </urlset>

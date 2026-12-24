@@ -14,7 +14,7 @@ const formatDate = new Intl.DateTimeFormat('en-US', {dateStyle:'medium', timeZon
 const date = value => `<time datetime="${value}">${formatDate.format(new Date(value))}</time>`;
 
 function toolCard(tool, art) {
-  return `<article class="tool-card image-card">
+  return `<article class="tool-card image-card" data-category="${tool.phase}">
   <div class="card-media">${image(art)}</div>
   <div class="card-copy">
     <h3>${link(tool.path,tool.name)}<span class="card-arrow" aria-hidden="true">↗</span></h3>
@@ -56,7 +56,7 @@ function renderVideo(record, articles, toolLink) {
   });
 }
 
-export function renderShowcase(inventory, artwork, learning, references) {
+export function renderShowcase(inventory, artwork, learning, references, examples) {
   const tools = inventory.tools.filter(tool => tool.status === 'live');
   const toolMap = new Map(tools.map(tool => [tool.id,tool]));
   const thumbnails = new Map(artwork.assets.filter(asset => asset.role === 'thumbnail').map(asset => [asset.tool,asset]));
@@ -67,6 +67,9 @@ export function renderShowcase(inventory, artwork, learning, references) {
   };
   const toolCards = items => items.map(tool => toolCard(tool,thumbnails.get(tool.id))).join('\n');
   return {
+    examples:examples.examples.map(record => resourceCard(record,{media:media(thumbnails.get(record.tool)), titleURL:record.path})).join('\n'),
+    all:toolCards(tools),
+    studio:toolCards(tools.filter(tool=>tool.phase===2)),
     architecture:toolCards(['advisor','explorer','roi'].map(id => toolMap.get(id))),
     developer:toolCards(tools.filter(tool => tool.phase === 3)),
     watch:learning.watch.map(record => renderVideo(record,articles,toolLink)).join('\n'),

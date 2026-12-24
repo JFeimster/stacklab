@@ -1,0 +1,209 @@
+{
+  "version": "1.0.0",
+  "items": [
+    {
+      "label": "Tools",
+      "path": "/tools/",
+      "links": [
+        {
+          "label": "Stack Advisor",
+          "path": "/advisor/",
+          "group": "AI Architecture"
+        },
+        {
+          "label": "Stack Explorer",
+          "path": "/explorer/",
+          "group": "AI Architecture"
+        },
+        {
+          "label": "Stack Economics",
+          "path": "/roi/",
+          "group": "AI Architecture"
+        },
+        {
+          "label": "Workflow Forge",
+          "path": "/workflows/",
+          "group": "Workflow Studio"
+        },
+        {
+          "label": "SkillSmith",
+          "path": "/skills/",
+          "group": "Workflow Studio"
+        },
+        {
+          "label": "Permission Guard",
+          "path": "/permissions/",
+          "group": "Workflow Studio"
+        },
+        {
+          "label": "Template Library",
+          "path": "/templates/",
+          "group": "Workflow Studio"
+        },
+        {
+          "label": "Project Workspace",
+          "path": "/workspace/",
+          "group": "Workflow Studio"
+        },
+        {
+          "label": "Plugin Blueprint",
+          "path": "/plugins/",
+          "group": "Developer Toolkit"
+        },
+        {
+          "label": "MCP Workshop",
+          "path": "/mcp/",
+          "group": "Developer Toolkit"
+        },
+        {
+          "label": "Stack Playground",
+          "path": "/playground/",
+          "group": "Developer Toolkit"
+        },
+        {
+          "label": "Build or Buy",
+          "path": "/build-vs-buy/",
+          "group": "Developer Toolkit"
+        },
+        {
+          "label": "Stack Challenge",
+          "path": "/challenge/",
+          "group": "Developer Toolkit"
+        },
+        {
+          "label": "Stack Readiness",
+          "path": "/readiness/",
+          "group": "Developer Toolkit"
+        }
+      ]
+    },
+    {
+      "label": "Studio",
+      "path": "/studio/",
+      "links": [
+        {
+          "label": "Workflow Forge",
+          "path": "/workflows/"
+        },
+        {
+          "label": "SkillSmith",
+          "path": "/skills/"
+        },
+        {
+          "label": "Permission Guard",
+          "path": "/permissions/"
+        },
+        {
+          "label": "Template Library",
+          "path": "/templates/"
+        },
+        {
+          "label": "Project Workspace",
+          "path": "/workspace/"
+        }
+      ]
+    },
+    {
+      "label": "Learn",
+      "path": "/resources/",
+      "links": [
+        {
+          "label": "Watch",
+          "path": "/resources/#watch"
+        },
+        {
+          "label": "Blueprint editions",
+          "path": "/resources/#build"
+        },
+        {
+          "label": "Field guides",
+          "path": "/resources/#read"
+        },
+        {
+          "label": "References",
+          "path": "/resources/#reference"
+        },
+        {
+          "label": "Examples",
+          "path": "/examples/"
+        },
+        {
+          "label": "Funding Preparation Walkthrough",
+          "path": "/examples/funding-prep/"
+        }
+      ]
+    },
+    {
+      "label": "Develop",
+      "path": "/developers/",
+      "links": [
+        {
+          "label": "Plugin Blueprint",
+          "path": "/plugins/",
+          "group": "Scaffolding"
+        },
+        {
+          "label": "MCP Workshop",
+          "path": "/mcp/",
+          "group": "Architecture"
+        },
+        {
+          "label": "Stack Playground",
+          "path": "/playground/",
+          "group": "Architecture"
+        },
+        {
+          "label": "Build or Buy",
+          "path": "/build-vs-buy/",
+          "group": "Implementation decisions"
+        },
+        {
+          "label": "Stack Challenge",
+          "path": "/challenge/",
+          "group": "Implementation decisions"
+        },
+        {
+          "label": "Stack Readiness",
+          "path": "/readiness/",
+          "group": "Implementation decisions"
+        }
+      ]
+    },
+    {
+      "label": "Embed",
+      "path": "/embeds/",
+      "links": [
+        {
+          "label": "Embed Generator and compatibility",
+          "path": "/embeds/"
+        }
+      ]
+    },
+    {
+      "label": "Distribute",
+      "path": "/distribute/",
+      "links": [
+        {
+          "label": "Tool catalog",
+          "path": "/distribute/#catalog-heading"
+        },
+        {
+          "label": "Promotional assets",
+          "path": "/distribute/#promotional-assets"
+        },
+        {
+          "label": "Integration kit generator",
+          "path": "/distribute/#integration-kit"
+        },
+        {
+          "label": "Editorial handoff",
+          "path": "/distribute/#editorial-handoff"
+        },
+        {
+          "label": "Partner Center",
+          "path": "/partners/"
+        }
+      ]
+    }
+  ]
+}

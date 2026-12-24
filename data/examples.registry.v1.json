@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "id": "funding-prep",
+      "title": "Funding Preparation Walkthrough",
+      "description": "Use a fictional business case to map a funding document handoff, set sharing controls, and estimate recovered work time in StackLab.",
+      "path": "/examples/funding-prep/",
+      "tool": "workflow-forge"
+    }
+  ]
+}
