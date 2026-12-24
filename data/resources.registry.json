@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "resources": [
     {
       "title": "ChatGPT Plugins vs Apps vs Skills vs MCP Servers",
@@ -25,6 +25,54 @@
       "title": "Funding Workflow Guardrail Builder",
       "type": "Related tool",
       "url": "https://funding-workflow-builder.vercel.app/"
+    },
+    {
+      "title": "Agent Plugins package reference",
+      "type": "Official documentation",
+      "url": "https://developers.openai.com/plugins/build/plugins",
+      "verified": "2026-12-24"
+    },
+    {
+      "title": "MCP tools specification",
+      "type": "Official documentation",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25/server/tools",
+      "verified": "2026-12-24"
+    },
+    {
+      "title": "MCP TypeScript SDK v1 server guide",
+      "type": "Official documentation",
+      "url": "https://ts.sdk.modelcontextprotocol.io/server",
+      "verified": "2026-12-24"
+    },
+    {
+      "title": "Plugin Blueprint",
+      "type": "StackLab tool",
+      "url": "/plugins/"
+    },
+    {
+      "title": "MCP Workshop",
+      "type": "StackLab tool",
+      "url": "/mcp/"
+    },
+    {
+      "title": "Stack Playground",
+      "type": "StackLab tool",
+      "url": "/playground/"
+    },
+    {
+      "title": "Build or Buy",
+      "type": "StackLab tool",
+      "url": "/build-vs-buy/"
+    },
+    {
+      "title": "Stack Challenge",
+      "type": "StackLab tool",
+      "url": "/challenge/"
+    },
+    {
+      "title": "Stack Readiness",
+      "type": "StackLab tool",
+      "url": "/readiness/"
     }
   ]
 }

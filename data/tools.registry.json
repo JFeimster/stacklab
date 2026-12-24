@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "tools": [
     {
       "id": "advisor",
@@ -16,7 +16,7 @@
       "name": "Stack Explorer",
       "number": "02",
       "path": "/explorer/",
-      "description": "Explore plugins, apps, skills and MCP \u2014 side by side.",
+      "description": "Explore plugins, apps, skills and MCP — side by side.",
       "type": "Interactive field guide",
       "phase": 1,
       "status": "live"
@@ -62,49 +62,67 @@
       "id": "plugin-blueprint",
       "name": "Plugin Blueprint",
       "number": "07",
-      "description": "Plugin development planner",
+      "description": "Plan a plugin package, map capabilities and permissions, and export developer scaffolding.",
       "phase": 3,
-      "status": "planned"
+      "status": "live",
+      "path": "/plugins/",
+      "type": "Developer Toolkit",
+      "embed": true
     },
     {
       "id": "mcp-workshop",
       "name": "MCP Workshop",
       "number": "08",
-      "description": "Tool definition builder",
+      "description": "Design MCP tools and schemas, check synthetic inputs and export a local server fixture.",
       "phase": 3,
-      "status": "planned"
+      "status": "live",
+      "path": "/mcp/",
+      "type": "Developer Toolkit",
+      "embed": true
     },
     {
       "id": "stack-playground",
       "name": "Stack Playground",
       "number": "09",
-      "description": "Architecture simulator",
+      "description": "Assemble an AI architecture diagram, inspect relationships and export an implementation plan.",
       "phase": 3,
-      "status": "planned"
+      "status": "live",
+      "path": "/playground/",
+      "type": "Developer Toolkit",
+      "embed": false
     },
     {
       "id": "build-or-buy",
       "name": "Build or Buy",
       "number": "10",
-      "description": "Build vs install calculator",
+      "description": "Compare adopting, building, configuring or combining AI tools over 12, 24 or 36 months.",
       "phase": 3,
-      "status": "planned"
+      "status": "live",
+      "path": "/build-vs-buy/",
+      "type": "Developer Toolkit",
+      "embed": true
     },
     {
       "id": "stack-challenge",
       "name": "Stack Challenge",
       "number": "11",
-      "description": "Knowledge assessment",
+      "description": "Practice AI architecture decisions with a 30-question assessment and targeted learning recommendations.",
       "phase": 3,
-      "status": "planned"
+      "status": "live",
+      "path": "/challenge/",
+      "type": "Developer Toolkit",
+      "embed": true
     },
     {
       "id": "stack-readiness",
       "name": "Stack Readiness",
       "number": "12",
-      "description": "Integration readiness assessment",
+      "description": "Assess AI implementation readiness and prioritize critical blockers and practical next steps.",
       "phase": 3,
-      "status": "planned"
+      "status": "live",
+      "path": "/readiness/",
+      "type": "Developer Toolkit",
+      "embed": true
     },
     {
       "id": "template-library",

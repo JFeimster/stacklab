@@ -12,4 +12,15 @@
   <url><loc>https://stacklab-beta.vercel.app/about/</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/privacy.html</loc></url>
   <url><loc>https://stacklab-beta.vercel.app/terms.html</loc></url>
-<url><loc>https://stacklab-beta.vercel.app/workflows/</loc></url><url><loc>https://stacklab-beta.vercel.app/skills/</loc></url><url><loc>https://stacklab-beta.vercel.app/templates/</loc></url><url><loc>https://stacklab-beta.vercel.app/permissions/</loc></url><url><loc>https://stacklab-beta.vercel.app/workspace/</loc></url></urlset>
+  <url><loc>https://stacklab-beta.vercel.app/workflows/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/skills/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/templates/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/permissions/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/workspace/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/plugins/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/mcp/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/playground/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/build-vs-buy/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/challenge/</loc></url>
+  <url><loc>https://stacklab-beta.vercel.app/readiness/</loc></url>
+</urlset>

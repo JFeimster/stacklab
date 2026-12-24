@@ -1,10 +1,10 @@
 <img width="1200" height="825" alt="01-site-thumbnail-compressed" src="https://github.com/user-attachments/assets/64f26304-4d57-442a-af5e-13f1722cd7d3" />
 
-# StackLab. — v0.2.0
+# StackLab. — v0.3.0
 
 **Stop collecting AI tools. Start building systems.**
 
-A local-first AI architecture toolkit by Moonshine Capital. This release includes eight working tools, six visual themes and eighteen HTML pages. No runtime packages, server-side app, sign-up, database or AI API are required.
+A local-first AI architecture toolkit by Moonshine Capital. This release includes 14 working tools, six visual themes and 24 HTML pages. No runtime packages, server-side app, sign-up, database or AI API are required.
 
 ## Run locally (Node.js 22+)
 
@@ -26,11 +26,24 @@ Open http://localhost:8080. Stop the server with Ctrl+C. If you prefer Python, r
 
 `/tools/` shows the catalog and explicitly labeled roadmap. `/embeds/` generates iframe snippets. `/themes/` previews six variants. `/resources/` links the article, newsletter and video. `/developers/` describes actual technical capabilities.
 
-All three tools export Markdown, JSON, CSV, copyable reports and browser Print / PDF. The Print command does not create a PDF automatically; select Save as PDF in the browser dialog. Tool inputs stay in memory until the page is reloaded; only the theme preference may persist locally. No data is submitted to any business system.
+All three tools export Markdown, JSON, CSV, copyable reports and browser Print / PDF. The Print command does not create a PDF automatically; select Save as PDF in the browser dialog. Phase 01 tools hold inputs in memory. Use Project Workspace to save supported Workflow Studio and Developer Toolkit artifacts in this browser. No data is submitted to any business system.
+
+## Developer Toolkit
+
+| Tool | Route | Implementation assets |
+|---|---|---|
+| Plugin Blueprint | /plugins/ | Blueprint, permission matrix, skills, file tree and optional Agent Plugins manifest |
+| MCP Workshop | /mcp/ | Tool schemas, local synthetic tests, stdio server fixture and integration handoff |
+| Stack Playground | /playground/ | Editable node diagram, design checks, Markdown, Mermaid and SVG |
+| Build or Buy | /build-vs-buy/ | Four-scenario acquisition comparison with assumptions and cost crossings |
+| Stack Challenge | /challenge/ | 30 questions, four practice modes, scoring and targeted review |
+| Stack Readiness | /readiness/ | 15 weighted dimensions, independent critical flags and implementation roadmap |
+
+The new tools export individually previewable files and ZIP archives. Use a workspace artifact JSON or a workspace backup for import and editing. Project Workspace retains v1 Workflow Forge, SkillSmith and Permission Guard artifacts, alongside the six new artifact types. Use synthetic or non-sensitive inputs.
 
 ## Deploy
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Target repository: `JFeimster/stacklab`; target URL: `https://stacklab-beta.vercel.app` (both subject to availability and owner approval). `npm run build` stages public files to `dist/` so project docs, test scripts and CI configuration are not deployed. Vercel Git settings explicitly allow `main` and disable other branches. No deployment is part of this release.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Target repository: `JFeimster/stacklab`; target URL: `https://stacklab-beta.vercel.app`. `npm run build` stages public files to `dist/` so project docs, test scripts and CI configuration are not deployed. Vercel Git settings explicitly allow `main` and disable other branches. Main deploys through the existing Vercel Git integration.
 
 ## Documentation
 

@@ -1,0 +1,599 @@
+{
+  "version": "1.0.0",
+  "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+  "templates": [
+    {
+      "id": "funding-prep",
+      "name": "Funding application preparation",
+      "objective": "Prepare a reviewable draft from synthetic funding forms.",
+      "nodes": [
+        [
+          "data",
+          "Applicant form"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "skill",
+          "Intake checklist",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Draft application"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ]
+      ]
+    },
+    {
+      "id": "brokerage",
+      "name": "Funding brokerage",
+      "objective": "Route a qualified submission for approved delivery.",
+      "nodes": [
+        [
+          "data",
+          "Synthetic deal file"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "plugin",
+          "Routing procedure",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Lender intake"
+        ],
+        [
+          "approval",
+          "Authorize final write",
+          "",
+          "Approved record only"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          5,
+          "flow"
+        ],
+        [
+          5,
+          4,
+          "write"
+        ]
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM research and enrichment",
+      "objective": "Verify basic account fields before any enrichment write.",
+      "nodes": [
+        [
+          "data",
+          "CRM account sample"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "app",
+          "Research connector",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "CRM enrichment queue"
+        ],
+        [
+          "approval",
+          "Authorize final write",
+          "",
+          "Approved record only"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          5,
+          "flow"
+        ],
+        [
+          5,
+          4,
+          "write"
+        ]
+      ]
+    },
+    {
+      "id": "editorial",
+      "name": "Editorial production",
+      "objective": "Produce a draft article with a traceable source review.",
+      "nodes": [
+        [
+          "data",
+          "Source notes"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "skill",
+          "Drafting procedure",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Editorial queue"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ]
+      ]
+    },
+    {
+      "id": "prospecting",
+      "name": "Sales prospecting",
+      "objective": "Draft prospect notes and review before creating records.",
+      "nodes": [
+        [
+          "data",
+          "Synthetic lead list"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "app",
+          "Enrichment connector",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Lead queue"
+        ],
+        [
+          "approval",
+          "Authorize final write",
+          "",
+          "Approved record only"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          5,
+          "flow"
+        ],
+        [
+          5,
+          4,
+          "write"
+        ]
+      ]
+    },
+    {
+      "id": "review",
+      "name": "Business financial review",
+      "objective": "Validate synthetic financial inputs and present a review packet.",
+      "nodes": [
+        [
+          "data",
+          "Synthetic ledger"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "skill",
+          "Review procedure",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Review packet"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ]
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Customer onboarding",
+      "objective": "Prepare a setup plan and approve updates to the customer record.",
+      "nodes": [
+        [
+          "data",
+          "Synthetic questionnaire"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "plugin",
+          "Onboarding package",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Onboarding queue"
+        ],
+        [
+          "approval",
+          "Authorize final write",
+          "",
+          "Approved record only"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          5,
+          "flow"
+        ],
+        [
+          5,
+          4,
+          "write"
+        ]
+      ]
+    },
+    {
+      "id": "procedure",
+      "name": "Operating-procedure automation",
+      "objective": "Prepare a dependable internal handoff.",
+      "nodes": [
+        [
+          "data",
+          "Operations request"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "workflow",
+          "Runbook procedure",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Team queue"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ]
+      ]
+    },
+    {
+      "id": "calculator",
+      "name": "Proprietary calculation service",
+      "objective": "Expose a bounded calculation with synthetic examples.",
+      "nodes": [
+        [
+          "data",
+          "Synthetic parameters"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "tool",
+          "Calculation tool",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Calculated result"
+        ],
+        [
+          "server",
+          "Synthetic MCP server"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ],
+        [
+          2,
+          5,
+          "dependency"
+        ]
+      ]
+    },
+    {
+      "id": "assistant",
+      "name": "Multi-tool assistant",
+      "objective": "Coordinate approved access to multiple tools.",
+      "nodes": [
+        [
+          "data",
+          "Synthetic case file"
+        ],
+        [
+          "assistant",
+          "AI assistant"
+        ],
+        [
+          "tool",
+          "Case lookup",
+          "",
+          "Read only"
+        ],
+        [
+          "validation",
+          "Confirm output and required fields"
+        ],
+        [
+          "output",
+          "Verified response"
+        ],
+        [
+          "server",
+          "Synthetic MCP server"
+        ],
+        [
+          "tool",
+          "Case summary",
+          "",
+          "Read only"
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1,
+          "flow"
+        ],
+        [
+          1,
+          2,
+          "flow"
+        ],
+        [
+          2,
+          3,
+          "flow"
+        ],
+        [
+          3,
+          4,
+          "flow"
+        ],
+        [
+          2,
+          5,
+          "dependency"
+        ],
+        [
+          1,
+          6,
+          "flow"
+        ],
+        [
+          6,
+          3,
+          "flow"
+        ],
+        [
+          6,
+          5,
+          "dependency"
+        ]
+      ]
+    }
+  ]
+}

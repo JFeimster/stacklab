@@ -1,0 +1,575 @@
+{
+  "version": "1.0.0",
+  "questions": [
+    {
+      "id": "plugin-1",
+      "category": "plugin",
+      "difficulty": "foundation",
+      "question": "A five-step procedure works in one assistant and has no external dependencies. What should you build first?",
+      "answers": [
+        "A reusable skill",
+        "A marketplace plugin",
+        "A remote tool server"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The repeatable procedure can be developed and tested as a skill before packaging it.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/plugins/",
+      "business": false
+    },
+    {
+      "id": "plugin-2",
+      "category": "plugin",
+      "difficulty": "applied",
+      "question": "A team needs to distribute three related skills and an optional connector together. Which design fits?",
+      "answers": [
+        "New workflows for every user",
+        "A plugin with documented dependencies",
+        "A shared API credential"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A package can distribute reusable components while installation and connector authorization remain separate.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/plugins/",
+      "business": true
+    },
+    {
+      "id": "plugin-3",
+      "category": "plugin",
+      "difficulty": "advanced",
+      "question": "A generated manifest passes schema validation. What remains before claiming client compatibility?",
+      "answers": [
+        "Test installation and the actual capability flow",
+        "Add a deployment badge",
+        "Rename every skill to match the package"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Valid manifest shape covers structure. Installation and execution depend on the target client and packaged components.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/plugins/",
+      "business": true
+    },
+    {
+      "id": "app-1",
+      "category": "app",
+      "difficulty": "foundation",
+      "question": "A CRM connector is already installed. Research needs basic account fields. What authorization is appropriate?",
+      "answers": [
+        "Full CRM access",
+        "Read-only access to needed fields",
+        "Reuse the owner's credential"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Scope the grant to necessary read operations and data fields.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/explorer/",
+      "business": false
+    },
+    {
+      "id": "app-2",
+      "category": "app",
+      "difficulty": "applied",
+      "question": "The team has approved a native connector covering the needed reads. How should it start?",
+      "answers": [
+        "Run the connector with the approved scope",
+        "Build a custom MCP server first",
+        "Require a skill marketplace listing"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Reuse approved capabilities when they meet the workflow requirements.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/explorer/",
+      "business": true
+    },
+    {
+      "id": "app-3",
+      "category": "app",
+      "difficulty": "advanced",
+      "question": "A connector can create leads, but the workflow currently drafts suggestions. What should its design allow?",
+      "answers": [
+        "Create production leads automatically",
+        "Use admin access to simplify testing",
+        "Read existing fields and keep suggestions in draft"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Drafting and external writes have different access and approval requirements.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/explorer/",
+      "business": true
+    },
+    {
+      "id": "skill-1",
+      "category": "skill",
+      "difficulty": "foundation",
+      "question": "An analyst gets inconsistent summaries from the same inputs. Which skill revision helps?",
+      "answers": [
+        "Define input requirements, ordered steps and acceptance criteria",
+        "Add a connector with write access",
+        "Install a broader plugin"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Procedural instructions and output checks improve repeatability and testability.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/skills/",
+      "business": false
+    },
+    {
+      "id": "skill-2",
+      "category": "skill",
+      "difficulty": "applied",
+      "question": "A procedure requires a pricing sheet that may be absent. What should the skill specify?",
+      "answers": [
+        "Use guessed rates",
+        "Identify the required sheet and stop on a missing version",
+        "Ignore the sheet until deployment"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A reusable skill needs explicit required inputs and stop conditions.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/skills/",
+      "business": true
+    },
+    {
+      "id": "skill-3",
+      "category": "skill",
+      "difficulty": "advanced",
+      "question": "A support process uses the same rubric across different queues. What belongs in its skill?",
+      "answers": [
+        "A permanent support-system credential",
+        "A list of live customers",
+        "The rubric, input shape and review criteria"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The reusable procedure can refer to approved resources without storing credentials or customer data.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/skills/",
+      "business": true
+    },
+    {
+      "id": "mcp-1",
+      "category": "mcp",
+      "difficulty": "foundation",
+      "question": "A source provides reference documentation and a separate search operation. Which mapping is appropriate?",
+      "answers": [
+        "Both are approval gates",
+        "The reference can be a resource and search a tool",
+        "Each requires a prompt"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "MCP resources represent contextual data. Tools expose operations. Prompts are optional reusable templates.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/mcp/",
+      "business": false
+    },
+    {
+      "id": "mcp-2",
+      "category": "mcp",
+      "difficulty": "applied",
+      "question": "An MCP tool accepts a customer ID and optional search filters. What protects the handler from malformed inputs?",
+      "answers": [
+        "A clear tool title",
+        "A free-text instruction to be careful",
+        "A declared schema and server-side input validation"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Validate the input at the server boundary. Clear descriptions help callers select and use the tool.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/mcp/",
+      "business": true
+    },
+    {
+      "id": "mcp-3",
+      "category": "mcp",
+      "difficulty": "advanced",
+      "question": "A fixture call returned the expected mock payload. What has been demonstrated?",
+      "answers": [
+        "The synthetic request and response path",
+        "Production tenant isolation",
+        "Authorization on live records"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A fixture validates the designed shape and fixture path. Live authorization requires separate integration tests.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/mcp/",
+      "business": true
+    },
+    {
+      "id": "workflow-1",
+      "category": "workflow",
+      "difficulty": "foundation",
+      "question": "Email drafting and delivery appear in one workflow step. What is the first improvement?",
+      "answers": [
+        "Use a larger context window",
+        "Separate drafting, review and approved delivery",
+        "Send the first draft as a test"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Separating steps creates an inspectable review point before an external action.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/workflows/",
+      "business": false
+    },
+    {
+      "id": "workflow-2",
+      "category": "workflow",
+      "difficulty": "applied",
+      "question": "A broker collects incomplete files that can stall processing. What should an implementation add?",
+      "answers": [
+        "A validation stage with a missing-input stop condition",
+        "A new plugin marketplace",
+        "A default made-up document"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Explicit validation and stop conditions prevent downstream work from relying on missing material.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/workflows/",
+      "business": true
+    },
+    {
+      "id": "workflow-3",
+      "category": "workflow",
+      "difficulty": "advanced",
+      "question": "Two departments disagree who owns the handoff. What should the workflow define?",
+      "answers": [
+        "A hidden retry loop",
+        "The responsible role, output format and acceptance criteria",
+        "A shared writable database for all participants"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A reliable handoff defines ownership and the criteria the receiving party uses.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/workflows/",
+      "business": true
+    },
+    {
+      "id": "permission-1",
+      "category": "permission",
+      "difficulty": "foundation",
+      "question": "A workflow needs four fields from a document with private identifiers. What is the best data boundary?",
+      "answers": [
+        "Copy the full file into every tool",
+        "Store a second full copy in logs",
+        "Pass only approved fields to the consuming step"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Data minimization limits exposure across execution and logging boundaries.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/permissions/",
+      "business": false
+    },
+    {
+      "id": "permission-2",
+      "category": "permission",
+      "difficulty": "applied",
+      "question": "A service reads data for multiple organizations. What should it verify on each request?",
+      "answers": [
+        "The requested record belongs to the authenticated tenant",
+        "The tool name includes the customer",
+        "The package was installed recently"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Enforce tenant access at the server boundary using the authenticated identity.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/permissions/",
+      "business": true
+    },
+    {
+      "id": "permission-3",
+      "category": "permission",
+      "difficulty": "advanced",
+      "question": "An integration fails unless broad permissions are granted. What should the operator do before expanding access?",
+      "answers": [
+        "Grant access to every workspace",
+        "Identify the missing operation and seek the minimum usable scope",
+        "Disable validation"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Investigate the precise permission gap and obtain authorization for the smallest required grant.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/permissions/",
+      "business": true
+    },
+    {
+      "id": "approval-1",
+      "category": "approval",
+      "difficulty": "foundation",
+      "question": "A workflow drafts a funding submission. Where should explicit approval occur?",
+      "answers": [
+        "After submission returns a confirmation",
+        "When the user installs the workflow",
+        "At the send boundary after reviewing the target and final content"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Approval must cover the actual proposed external action and precede its execution.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/permissions/",
+      "business": false
+    },
+    {
+      "id": "approval-2",
+      "category": "approval",
+      "difficulty": "applied",
+      "question": "The approved message changed materially before delivery. Which behavior is appropriate?",
+      "answers": [
+        "Renew approval for the changed action",
+        "Use the original approval for any future draft",
+        "Let the connector decide"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Material changes invalidate the basis on which the operator approved the prior action.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/permissions/",
+      "business": true
+    },
+    {
+      "id": "approval-3",
+      "category": "approval",
+      "difficulty": "advanced",
+      "question": "A destructive step times out and the result is unknown. What is the next step?",
+      "answers": [
+        "Repeat it blindly until success",
+        "Check the outcome and reconcile state before an authorized retry",
+        "Remove the confirmation requirement"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Reconciling the result helps prevent duplicate or unintended effects after ambiguous failures.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/permissions/",
+      "business": true
+    },
+    {
+      "id": "economics-1",
+      "category": "economics",
+      "difficulty": "foundation",
+      "question": "Custom development has lower subscription cost and higher owner labor. What comparison is needed?",
+      "answers": [
+        "Compare subscriptions only",
+        "Compare the proposal descriptions",
+        "Include build labor and maintenance in total cost"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Include one-time and recurring operating costs over a common horizon.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/build-vs-buy/",
+      "business": false
+    },
+    {
+      "id": "economics-2",
+      "category": "economics",
+      "difficulty": "applied",
+      "question": "A team recovers ten working hours a month without a payroll change. What should the report call it?",
+      "answers": [
+        "Recovered capacity",
+        "Confirmed cash savings",
+        "New contracted revenue"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Recovered working time may be redeployed. It is a different outcome from payroll savings or revenue.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/build-vs-buy/",
+      "business": true
+    },
+    {
+      "id": "economics-3",
+      "category": "economics",
+      "difficulty": "advanced",
+      "question": "The lowest-TCO vendor has weak portability and ownership is a high priority. How should the decision be scored?",
+      "answers": [
+        "Always choose the cheapest option",
+        "Compare cost with explicit priority ratings",
+        "Remove ownership from the criteria"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The economic comparison and weighted strategic fit should both be visible.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/build-vs-buy/",
+      "business": true
+    },
+    {
+      "id": "architecture-1",
+      "category": "architecture",
+      "difficulty": "foundation",
+      "question": "A proposed MCP tool has no server in the architecture. What dependency is missing?",
+      "answers": [
+        "The marketplace listing",
+        "A permission report export",
+        "The server that exposes the tool"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "An MCP server exposes capabilities that a connected client can discover and call.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/playground/",
+      "business": false
+    },
+    {
+      "id": "architecture-2",
+      "category": "architecture",
+      "difficulty": "applied",
+      "question": "A validation node exists on a side branch. The main write path can bypass it. What should change?",
+      "answers": [
+        "Place validation on the required path before the write",
+        "Duplicate the side branch",
+        "Rename it to production validation"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A check can be bypassed when the execution path does not depend on it.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/playground/",
+      "business": true
+    },
+    {
+      "id": "architecture-3",
+      "category": "architecture",
+      "difficulty": "advanced",
+      "question": "Two components each require the other to initialize. What should the design review address?",
+      "answers": [
+        "The visual order of the nodes",
+        "A circular dependency and the initialization boundary",
+        "The browser theme"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A cycle may prevent independent startup. Define which dependency can initialize first or remove the cycle.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/playground/",
+      "business": true
+    },
+    {
+      "id": "business-1",
+      "category": "business",
+      "difficulty": "foundation",
+      "question": "An editorial team needs draft review and eventual publishing. What is a useful first release?",
+      "answers": [
+        "A workflow and skill that produce reviewable drafts",
+        "A batch auto-publisher with no review",
+        "A production write integration before drafting works"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Starting with reviewable drafts demonstrates the procedure and preserves control of publication.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/readiness/",
+      "business": true
+    },
+    {
+      "id": "business-2",
+      "category": "business",
+      "difficulty": "applied",
+      "question": "A funding team wants to automate form preparation with private applicant data. What should it establish before implementation?",
+      "answers": [
+        "A package brand and icon",
+        "A public demo containing sample accounts",
+        "Data permissions, required fields and human review"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Resolve private-data scope and oversight as prerequisites to handling real application data.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/readiness/",
+      "business": true
+    },
+    {
+      "id": "business-3",
+      "category": "business",
+      "difficulty": "advanced",
+      "question": "A company runs a proprietary calculator. How could it expose that calculation to an assistant while keeping implementation private?",
+      "answers": [
+        "Paste the source into each prompt",
+        "Expose a narrowly scoped tool with validation and approved inputs",
+        "Export the customer database"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A bounded tool can return the calculation without exposing implementation code or unrelated data.",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "resource": "/explorer/",
+      "tool": "/readiness/",
+      "business": true
+    }
+  ]
+}

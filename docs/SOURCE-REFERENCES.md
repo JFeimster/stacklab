@@ -11,3 +11,12 @@ Source-code inspection (read-only):
 - `transferable-design-themes-v1.3.0.zip` and `moonshine-design-themes.registry.json`: source records extracted for applicable theme directions. Source CSS supersedes archive estimates for Capital Stack.
 
 Live reference-site rendering could not be independently verified through web retrieval earlier in the conversation; GitHub source and local archives were used. Platform account eligibility is intentionally not hardcoded into the tools. Link to official documentation for current details; no new OpenAI capability claims are made.
+
+
+## Developer Toolkit platform sources
+
+Verified 2026-12-24.
+
+- [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins) and the [Agent Plugins manifest schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json) inform the portable manifest and skill file layout.
+- [MCP tools, 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) and the [TypeScript SDK v1 server guide](https://ts.sdk.modelcontextprotocol.io/server) inform the generated local stdio fixture.
+- [StackLab terminology article](https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp) informs the domain terminology. Question examples and scoring weights are authored StackLab training and planning material.

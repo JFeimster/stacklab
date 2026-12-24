@@ -22,3 +22,10 @@ window.addEventListener('message', e => {
 ```
 
 Use non-sensitive source labels only. No analytics event collection in v0.1.0. Tool inputs never leave the page automatically.
+
+
+## Developer Toolkit embeds
+
+Build or Buy, Stack Challenge, Stack Readiness, Plugin Blueprint and MCP Workshop are available from the embed catalog. Open Stack Playground standalone for its diagram and relationship editor. The generated iframe and standalone routes share the same HTML, theme manager and tool engines.
+
+Browser policies can partition or block local storage inside third-party iframes. A project saved in an embedded context may be unavailable in the standalone tab. Open the standalone tool for regular workspace access, or use an artifact JSON download and import where allowed. A host iframe sandbox may also require download and script permissions.

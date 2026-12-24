@@ -1,0 +1,24 @@
+.dev-main{padding-bottom:3rem}
+.dev-main .tool-head>p{max-width:76ch}
+.dev-tool-status{min-height:1.5em;margin-bottom:.75rem}
+.dev-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.25rem;align-items:start}
+.dev-side,.dev-grid{display:grid;gap:.75rem;min-width:0}
+.dev-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dev-section{min-width:0;overflow-wrap:anywhere}
+.dev-section .panel-body{padding:clamp(10px,2vw,18px)}
+.dev-section :is(.field,.dev-section,details,ul,ol){margin-bottom:.85rem}
+.dev-section .field :is(input,select,textarea){min-width:0;max-width:100%}
+.dev-section input[type=checkbox],.dev-section input[type=radio]{width:auto;min-width:1rem;accent-color:var(--accent)}
+.dev-check,.dev-answer{display:flex;align-items:center;gap:.6rem;min-height:2.5rem}
+.dev-answer{padding:.3rem 0}
+.dev-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0}
+.dev-actions .btn{white-space:normal;text-align:left}
+.dev-section svg{display:block;width:100%;height:auto;margin-bottom:1rem}
+.dev-section progress{width:100%;accent-color:var(--accent)}
+.dev-preview{white-space:pre-wrap;overflow-wrap:anywhere;max-height:24rem;overflow:auto;padding:1rem;background:var(--input);border:1px solid var(--outline);font: .82rem/1.45 var(--mono)}
+.dev-issues{border-inline-start:4px solid var(--accent);background:var(--input);padding-block:.65rem}
+.dev-score{font:700 clamp(1.15rem,3vw,1.8rem)/1.25 var(--display)}
+.dev-related{padding-top:2rem}
+.dev-review-item summary,.dev-section summary{cursor:pointer;padding:.25rem}
+@media (max-width:800px){.dev-columns{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.dev-grid{grid-template-columns:minmax(0,1fr)}}

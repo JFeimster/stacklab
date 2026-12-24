@@ -1,0 +1,134 @@
+{
+  "version": "1.0.0",
+  "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+  "blockerThreshold": 2,
+  "levels": [
+    "Absent",
+    "Unresolved",
+    "In progress",
+    "Documented",
+    "Tested"
+  ],
+  "dimensions": [
+    {
+      "id": "objective",
+      "name": "Business objective clarity",
+      "weight": 4,
+      "critical": false,
+      "action": "Define the target outcome and compare the required components.",
+      "tool": "/advisor/"
+    },
+    {
+      "id": "workflow",
+      "name": "Workflow maturity",
+      "weight": 4,
+      "critical": false,
+      "action": "Map the trigger, steps, ownership and exceptions.",
+      "tool": "/workflows/"
+    },
+    {
+      "id": "availability",
+      "name": "Data availability",
+      "weight": 4,
+      "critical": true,
+      "action": "Confirm required sources exist and owners can authorize access.",
+      "tool": "/playground/"
+    },
+    {
+      "id": "quality",
+      "name": "Data quality",
+      "weight": 3,
+      "critical": false,
+      "action": "Define input quality checks and stop conditions.",
+      "tool": "/workflows/"
+    },
+    {
+      "id": "integration",
+      "name": "Existing system integration",
+      "weight": 3,
+      "critical": false,
+      "action": "Map system dependencies and approved access paths.",
+      "tool": "/playground/"
+    },
+    {
+      "id": "documentation",
+      "name": "Process documentation",
+      "weight": 3,
+      "critical": false,
+      "action": "Write a reusable procedure with inputs, outputs and validation.",
+      "tool": "/skills/"
+    },
+    {
+      "id": "technical",
+      "name": "Technical resources",
+      "weight": 3,
+      "critical": false,
+      "action": "Identify owners for implementation and integration testing.",
+      "tool": "/mcp/"
+    },
+    {
+      "id": "budget",
+      "name": "Budget readiness",
+      "weight": 2,
+      "critical": false,
+      "action": "Compare acquisition and maintenance costs with available budget.",
+      "tool": "/build-vs-buy/"
+    },
+    {
+      "id": "permissions",
+      "name": "Permission controls",
+      "weight": 5,
+      "critical": true,
+      "action": "Resolve authorization and apply minimum necessary access.",
+      "tool": "/permissions/"
+    },
+    {
+      "id": "security",
+      "name": "Security and privacy",
+      "weight": 5,
+      "critical": true,
+      "action": "Review sensitive data handling, tenant boundaries and retention.",
+      "tool": "/permissions/"
+    },
+    {
+      "id": "oversight",
+      "name": "Human oversight",
+      "weight": 5,
+      "critical": true,
+      "action": "Identify approvers and enforce approval before high-impact actions.",
+      "tool": "/permissions/"
+    },
+    {
+      "id": "testing",
+      "name": "Testing readiness",
+      "weight": 4,
+      "critical": false,
+      "action": "Create acceptance cases including missing inputs and denied approvals.",
+      "tool": "/mcp/"
+    },
+    {
+      "id": "deployment",
+      "name": "Deployment readiness",
+      "weight": 3,
+      "critical": false,
+      "action": "Define packaging, configuration and release checks.",
+      "tool": "/plugins/"
+    },
+    {
+      "id": "maintenance",
+      "name": "Maintenance ownership",
+      "weight": 3,
+      "critical": false,
+      "action": "Assign ownership for updates, monitoring and recovery.",
+      "tool": "/developers/"
+    },
+    {
+      "id": "adoption",
+      "name": "Adoption readiness",
+      "weight": 2,
+      "critical": false,
+      "action": "Plan rollout and training against workflow acceptance criteria.",
+      "tool": "/workflows/"
+    }
+  ]
+}

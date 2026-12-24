@@ -1,5 +1,6 @@
+import {ARTIFACT_ROUTES,isDeveloperArtifact,validateDeveloperArtifact} from './developer-contracts.mjs';
 export const VERSION = 1;
-export const TYPES = ['workflow','skill','permission'];
+export const TYPES = Object.keys(ARTIFACT_ROUTES);
 const id = () => globalThis.crypto?.randomUUID?.() || `item-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 export function stage(name='') { return {id:id(),name,description:'',responsibility:'human',operation:'read',inputs:'',outputs:'',validation:'',approval:false}; }
 export function workflow(name='Untitled workflow') { return {id:id(),type:'workflow',name,objective:'',trigger:'',inputs:'',outputs:'',stages:[]}; }
@@ -21,12 +22,57 @@ export function validateBackup(value) {
     for(const s of a.stages){if(!s||!str(s.id)||!s.id||stageIds.has(s.id)||!str(s.name)||!stringFields(s,['description','responsibility','operation','inputs','outputs','validation'])||typeof s.approval!=='boolean'||!['human','AI','app','skill','plugin','MCP'].includes(s.responsibility)||!['read','draft','write','publish','financial','destructive'].includes(s.operation))throw Error('Invalid workflow stage or duplicate stage ID.');stageIds.add(s.id)}
    }else if(a.type==='permission'){
     if(!Array.isArray(a.actions)||a.actions.some(x=>!x||!str(x.name)||!stringFields(x,['scope','approval','validation','stop'])||!['read','draft','write','publish','financial','destructive'].includes(x.operation)||typeof x.sensitive!=='boolean'))throw Error('Invalid permission actions.');
+   }else if(isDeveloperArtifact(a)){
+    validateDeveloperArtifact(a);
    }else if(!stringFields(a,['purpose','description','inputs','resources','instructions','outputs','validation','permissions','errors','review']))throw Error('Invalid skill fields.');
   }
  }return value;
 }
-export function readWorkspace(storage=localStorage) { try {const raw=storage.getItem('stacklab-workspace-v1');return raw?validateBackup(JSON.parse(raw)):{version:VERSION,projects:[]};}catch(e){throw Error('Workspace could not be read: '+e.message)} }
-export function writeWorkspace(data,storage=localStorage) {validateBackup(data);try{storage.setItem('stacklab-workspace-v1',JSON.stringify(data))}catch(e){throw Error('Workspace could not be saved: '+e.message)}return data;}
+export function readWorkspace(storage) { try {const raw=(storage??globalThis.localStorage).getItem('stacklab-workspace-v1');return raw?validateBackup(JSON.parse(raw)):{version:VERSION,projects:[]};}catch(e){throw Error('Workspace could not be read: '+e.message)} }
+export function writeWorkspace(data,storage) {validateBackup(data);try{(storage??globalThis.localStorage).setItem('stacklab-workspace-v1',JSON.stringify(data))}catch(e){throw Error('Workspace could not be saved: '+e.message)}return data;}
 export function newProject(name='Untitled project') { return {id:id(),name,artifacts:[]}; }
-export function duplicateProject(p) { const copy=structuredClone(p);copy.id=id();copy.name+=' (copy)';for(const a of copy.artifacts)a.id=id();return copy; }
+export function duplicateProject(p) { const copy=structuredClone(p);copy.id=id();copy.name+=' (copy)';
+ const ids=new Map(copy.artifacts.map(a=>[a.id,id()]));
+ for(const a of copy.artifacts){
+  a.id=ids.get(a.id);
+  if(a.related)for(const ref of a.related)if(ref.project===p.id&&ids.has(ref.artifact)){ref.project=copy.id;ref.artifact=ids.get(ref.artifact)}
+ }
+ return copy; }
 export function fromTemplate(t) {const w=workflow(t.name);Object.assign(w,{objective:t.objective||t.description,trigger:t.trigger||'',inputs:t.inputs||'',outputs:t.outputs||'',stages:(t.stages||[]).map(s=>({...stage(),...s,id:id()}))});return w;}
+
+export function createDeveloperArtifact(type,name,payload,{previous,related=[],sources=[]}={}) {
+ const now=new Date().toISOString();
+ const artifact={id:previous?.id??id(),type,name:name.trim()||'Untitled '+type,schemaVersion:1,
+  createdAt:previous?.createdAt??now,updatedAt:now,related,sources,payload:structuredClone(payload)};
+ validateDeveloperArtifact(artifact);
+ return artifact;
+}
+
+export function storeArtifact(item,projectId,projectName='My project',storage) {
+ const workspace=readWorkspace(storage);
+ let project=workspace.projects.find(p=>p.id===projectId);
+ if(projectId&&!project)throw Error('The selected project is unavailable.');
+ if(!project){project=newProject(projectName.trim()||'My project');workspace.projects.push(project)}
+ const index=project.artifacts.findIndex(a=>a.id===item.id);
+ if(index<0)project.artifacts.push(structuredClone(item));
+ else project.artifacts[index]=structuredClone(item);
+ writeWorkspace(workspace,storage);
+ return {project,artifact:item};
+}
+
+export function mergeWorkspace(current,value) {
+ validateBackup(current);
+ if(value?.version!==VERSION)throw Error('Unsupported or invalid workspace format.');
+ let incoming=value;
+ if(Object.hasOwn(value,'artifact')){
+  const project=newProject('Imported artifact');
+  project.artifacts=[value.artifact];
+  incoming={version:VERSION,projects:[project]};
+ }
+ validateBackup(incoming);
+ const ids=new Set(current.projects.map(p=>p.id));
+ if(incoming.projects.some(p=>ids.has(p.id)))throw Error('A project ID already exists. Import stopped.');
+ const artifactIds=new Set(current.projects.flatMap(p=>p.artifacts.map(a=>a.id)));
+ if(Object.hasOwn(value,'artifact')&&artifactIds.has(value.artifact.id))throw Error('An artifact ID already exists. Import stopped.');
+ return {version:VERSION,projects:[...current.projects,...structuredClone(incoming.projects)]};
+}

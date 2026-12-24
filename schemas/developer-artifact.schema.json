@@ -1,0 +1,879 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "type",
+    "schemaVersion",
+    "createdAt",
+    "updatedAt",
+    "sources",
+    "related",
+    "payload"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "enum": [
+        "plugin",
+        "mcp",
+        "architecture",
+        "comparison",
+        "assessment",
+        "readiness"
+      ]
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 120
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "project",
+          "artifact"
+        ],
+        "properties": {
+          "project": {
+            "type": "string"
+          },
+          "artifact": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 120
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stacklab-beta.vercel.app/schemas/developer-artifact.schema.json",
+  "title": "StackLab Developer Toolkit workspace artifact v1",
+  "description": "Payload shape for workspace artifacts. The browser also validates unique v1 project IDs, graph references, and relationships across fields.",
+  "$defs": {
+    "plugin": {
+      "type": "object",
+      "required": [
+        "name",
+        "slug",
+        "version",
+        "description",
+        "users",
+        "objective",
+        "capabilities",
+        "apps",
+        "servers",
+        "permissions",
+        "inputs",
+        "outputs",
+        "docs",
+        "config",
+        "installation",
+        "approval",
+        "platform",
+        "skills"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "users": {
+          "type": "string"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "capabilities": {
+          "type": "string"
+        },
+        "apps": {
+          "type": "string"
+        },
+        "servers": {
+          "type": "string"
+        },
+        "permissions": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "string"
+        },
+        "outputs": {
+          "type": "string"
+        },
+        "docs": {
+          "type": "string"
+        },
+        "config": {
+          "type": "string"
+        },
+        "installation": {
+          "type": "string"
+        },
+        "approval": {
+          "type": "string"
+        },
+        "platform": {
+          "enum": [
+            "neutral",
+            "agent-plugins"
+          ]
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "description",
+              "instructions"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "instructions": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "maxItems": 120
+        }
+      },
+      "additionalProperties": false
+    },
+    "mcp": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "description",
+        "objective",
+        "client",
+        "data",
+        "auth",
+        "deployment",
+        "tenants",
+        "logging",
+        "transport",
+        "tools",
+        "resources",
+        "prompts"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "client": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        },
+        "auth": {
+          "type": "string"
+        },
+        "deployment": {
+          "type": "string"
+        },
+        "tenants": {
+          "type": "string"
+        },
+        "logging": {
+          "type": "string"
+        },
+        "transport": {
+          "enum": [
+            "stdio",
+            "streamable-http"
+          ]
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "description",
+              "outputs",
+              "scope",
+              "approval",
+              "errors",
+              "validation",
+              "schema",
+              "operation",
+              "sensitive"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "outputs": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "approval": {
+                "type": "string"
+              },
+              "errors": {
+                "type": "string"
+              },
+              "validation": {
+                "type": "string"
+              },
+              "schema": {
+                "type": "string"
+              },
+              "operation": {
+                "enum": [
+                  "read",
+                  "write",
+                  "destructive"
+                ]
+              },
+              "sensitive": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 120
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "uri",
+              "description"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "uri": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 120
+        },
+        "prompts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "description",
+              "template"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "template": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 120
+        }
+      },
+      "additionalProperties": false
+    },
+    "architecture": {
+      "type": "object",
+      "required": [
+        "name",
+        "objective",
+        "nodes",
+        "edges"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "objective": {
+          "type": "string"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "notes",
+              "scope",
+              "type"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "scope": {
+                "type": "string"
+              },
+              "type": {
+                "enum": [
+                  "human",
+                  "assistant",
+                  "plugin",
+                  "app",
+                  "skill",
+                  "server",
+                  "tool",
+                  "data",
+                  "api",
+                  "workflow",
+                  "approval",
+                  "output",
+                  "validation"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 120
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "from",
+              "to",
+              "kind"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string"
+              },
+              "to": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "flow",
+                  "dependency",
+                  "write"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "maxItems": 120
+        }
+      },
+      "additionalProperties": false
+    },
+    "comparison": {
+      "type": "object",
+      "required": [
+        "name",
+        "period",
+        "priorities",
+        "scenarios"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "period": {
+          "enum": [
+            12,
+            24,
+            36
+          ]
+        },
+        "priorities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          }
+        },
+        "scenarios": {
+          "type": "object",
+          "required": [
+            "adopt",
+            "build",
+            "integrate",
+            "hybrid"
+          ],
+          "properties": {
+            "adopt": {
+              "$ref": "#/$defs/scenario"
+            },
+            "build": {
+              "$ref": "#/$defs/scenario"
+            },
+            "integrate": {
+              "$ref": "#/$defs/scenario"
+            },
+            "hybrid": {
+              "$ref": "#/$defs/scenario"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "assessment": {
+      "type": "object",
+      "required": [
+        "category",
+        "bankVersion",
+        "mode",
+        "completed",
+        "ids",
+        "answers"
+      ],
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "bankVersion": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "quick",
+            "full",
+            "category",
+            "business"
+          ]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 120,
+          "uniqueItems": true
+        },
+        "answers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "maxItems": 120,
+            "uniqueItems": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "readiness": {
+      "type": "object",
+      "required": [
+        "name",
+        "modelVersion",
+        "answers",
+        "weights"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "modelVersion": {
+          "type": "string"
+        },
+        "answers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        },
+        "weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "initial",
+        "development",
+        "rate",
+        "contractor",
+        "subscription",
+        "usage",
+        "maintenance",
+        "infrastructure",
+        "training",
+        "integration",
+        "delay",
+        "migration",
+        "recovered",
+        "life",
+        "ratings"
+      ],
+      "properties": {
+        "initial": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "development": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "rate": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "contractor": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "subscription": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "maintenance": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "infrastructure": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "training": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "integration": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "delay": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "migration": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "recovered": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "life": {
+          "anyOf": [
+            {
+              "const": ""
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1000000000.0
+            }
+          ]
+        },
+        "ratings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "plugin"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/plugin"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "mcp"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/mcp"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "architecture"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/architecture"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "comparison"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/comparison"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "assessment"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/assessment"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "readiness"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "#/$defs/readiness"
+          }
+        }
+      }
+    }
+  ]
+}
