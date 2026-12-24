@@ -16,7 +16,7 @@
       "name": "Stack Explorer",
       "number": "02",
       "path": "/explorer/",
-      "description": "Explore plugins, apps, skills and MCP — side by side.",
+      "description": "Explore plugins, apps, skills and MCP \u2014 side by side.",
       "type": "Interactive field guide",
       "phase": 1,
       "status": "live"
@@ -37,7 +37,8 @@
       "number": "04",
       "description": "Business workflow designer",
       "phase": 2,
-      "status": "planned"
+      "status": "live",
+      "path": "/workflows/"
     },
     {
       "id": "skillsmith",
@@ -45,7 +46,8 @@
       "number": "05",
       "description": "Reusable skill generator",
       "phase": 2,
-      "status": "planned"
+      "status": "live",
+      "path": "/skills/"
     },
     {
       "id": "permission-guard",
@@ -53,7 +55,8 @@
       "number": "06",
       "description": "Permission assessment",
       "phase": 2,
-      "status": "planned"
+      "status": "live",
+      "path": "/permissions/"
     },
     {
       "id": "plugin-blueprint",
@@ -102,6 +105,26 @@
       "description": "Integration readiness assessment",
       "phase": 3,
       "status": "planned"
+    },
+    {
+      "id": "template-library",
+      "name": "Template Library",
+      "number": "13",
+      "path": "/templates/",
+      "description": "Search practical workflow templates.",
+      "type": "Template library",
+      "phase": 2,
+      "status": "live"
+    },
+    {
+      "id": "project-workspace",
+      "name": "Project Workspace",
+      "number": "14",
+      "path": "/workspace/",
+      "description": "Manage browser-local projects.",
+      "type": "Local workspace",
+      "phase": 2,
+      "status": "live"
     }
   ]
 }

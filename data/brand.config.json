@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "name": "StackLab",
-  "canonicalOrigin": "https://stacklab.vercel.app",
+  "canonicalOrigin": "https://stacklab-beta.vercel.app",
   "publisher": "StackLab / Moonshine Capital",
   "tagline": "Stop collecting AI tools. Start building systems.",
   "defaultTheme": "capital-stack",

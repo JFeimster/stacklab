@@ -1,3 +1,8 @@
+# v0.2.0
+
+- Added Workflow Studio, local project storage, templates and permission assessment.
+- Corrected the production canonical origin.
+
 # Changelog
 
 ## 0.1.0 — 2026-12-23

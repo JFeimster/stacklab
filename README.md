@@ -1,10 +1,10 @@
 <img width="1200" height="825" alt="01-site-thumbnail-compressed" src="https://github.com/user-attachments/assets/64f26304-4d57-442a-af5e-13f1722cd7d3" />
 
-# StackLab. — v0.1.0
+# StackLab. — v0.2.0
 
 **Stop collecting AI tools. Start building systems.**
 
-A local-first AI architecture toolkit by Moonshine Capital. This release includes three working tools, six visual themes and thirteen HTML pages. No runtime packages, server-side app, sign-up, database or AI API are required.
+A local-first AI architecture toolkit by Moonshine Capital. This release includes eight working tools, six visual themes and eighteen HTML pages. No runtime packages, server-side app, sign-up, database or AI API are required.
 
 ## Run locally (Node.js 22+)
 
@@ -30,7 +30,7 @@ All three tools export Markdown, JSON, CSV, copyable reports and browser Print /
 
 ## Deploy
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Target repository: `JFeimster/stacklab`; target URL: `https://stacklab.vercel.app` (both subject to availability and owner approval). `npm run build` stages public files to `dist/` so project docs, test scripts and CI configuration are not deployed. Vercel Git settings explicitly allow `main` and disable other branches. No deployment is part of this release.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Target repository: `JFeimster/stacklab`; target URL: `https://stacklab-beta.vercel.app` (both subject to availability and owner approval). `npm run build` stages public files to `dist/` so project docs, test scripts and CI configuration are not deployed. Vercel Git settings explicitly allow `main` and disable other branches. No deployment is part of this release.
 
 ## Documentation
 

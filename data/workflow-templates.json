@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "templates": [
     {
       "id": "finance-review",
@@ -8,7 +8,45 @@
       "connection": "existing",
       "packaging": "no",
       "action": "read",
-      "description": "Retrieve authorized accounting information, apply a documented review and verify findings."
+      "description": "Retrieve authorized accounting information, apply a documented review and verify findings.",
+      "category": "Finance",
+      "objective": "Retrieve authorized accounting information, apply a documented review and verify findings.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Retrieve authorized accounting information, apply a documented review and verify findings.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
     },
     {
       "id": "broker-intake",
@@ -17,7 +55,45 @@
       "connection": "existing",
       "packaging": "yes",
       "action": "draft",
-      "description": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review."
+      "description": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review.",
+      "category": "Funding",
+      "objective": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
     },
     {
       "id": "content-ops",
@@ -26,7 +102,45 @@
       "connection": "existing",
       "packaging": "no",
       "action": "draft",
-      "description": "Retrieve editorial records, standardize drafting and keep publishing separate."
+      "description": "Retrieve editorial records, standardize drafting and keep publishing separate.",
+      "category": "Editorial",
+      "objective": "Retrieve editorial records, standardize drafting and keep publishing separate.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Retrieve editorial records, standardize drafting and keep publishing separate.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
     },
     {
       "id": "custom-calculation",
@@ -35,7 +149,421 @@
       "connection": "custom",
       "packaging": "no",
       "action": "read",
-      "description": "Expose a scoped calculation function, with verified inputs and outputs."
+      "description": "Expose a scoped calculation function, with verified inputs and outputs.",
+      "category": "Data",
+      "objective": "Expose a scoped calculation function, with verified inputs and outputs.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Expose a scoped calculation function, with verified inputs and outputs.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "documents",
+      "name": "Document collection",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare document collection using authorized inputs and human review.",
+      "category": "Operations",
+      "objective": "Prepare document collection using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare document collection using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "prospecting",
+      "name": "Loan-broker prospecting",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare loan-broker prospecting using authorized inputs and human review.",
+      "category": "Funding",
+      "objective": "Prepare loan-broker prospecting using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare loan-broker prospecting using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "qualification",
+      "name": "Lead qualification",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare lead qualification using authorized inputs and human review.",
+      "category": "Sales",
+      "objective": "Prepare lead qualification using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare lead qualification using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "crm",
+      "name": "CRM enrichment",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare crm enrichment using authorized inputs and human review.",
+      "category": "Sales",
+      "objective": "Prepare crm enrichment using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare crm enrichment using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "outreach",
+      "name": "Sales outreach preparation",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare sales outreach preparation using authorized inputs and human review.",
+      "category": "Sales",
+      "objective": "Prepare sales outreach preparation using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare sales outreach preparation using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "campaign",
+      "name": "Marketing campaign preparation",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare marketing campaign preparation using authorized inputs and human review.",
+      "category": "Marketing",
+      "objective": "Prepare marketing campaign preparation using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare marketing campaign preparation using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "onboarding",
+      "name": "Customer onboarding",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare customer onboarding using authorized inputs and human review.",
+      "category": "Operations",
+      "objective": "Prepare customer onboarding using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare customer onboarding using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
+    },
+    {
+      "id": "sop",
+      "name": "Operational SOP development",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Prepare operational sop development using authorized inputs and human review.",
+      "category": "Operations",
+      "objective": "Prepare operational sop development using authorized inputs and human review.",
+      "inputs": "Authorized source materials and documented requirements",
+      "outputs": "Reviewed draft and outstanding questions",
+      "limitations": "Illustrative starting point; verify requirements, permissions and accuracy.",
+      "suggestedComponents": [
+        "human",
+        "AI"
+      ],
+      "permissions": [
+        "read",
+        "draft"
+      ],
+      "approvalGates": [
+        "Human review before external action"
+      ],
+      "stages": [
+        {
+          "name": "Gather authorized inputs",
+          "description": "Confirm scope and available materials.",
+          "responsibility": "human",
+          "operation": "read",
+          "inputs": "Authorized materials",
+          "outputs": "Input inventory",
+          "validation": "Check authorization and completeness",
+          "approval": false
+        },
+        {
+          "name": "Prepare and review",
+          "description": "Prepare operational sop development using authorized inputs and human review.",
+          "responsibility": "AI",
+          "operation": "draft",
+          "inputs": "Input inventory",
+          "outputs": "Draft and open questions",
+          "validation": "Human verifies accuracy and completeness",
+          "approval": true
+        }
+      ]
     }
   ]
 }

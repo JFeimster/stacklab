@@ -1,6 +1,6 @@
 {
   "name": "stacklab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -8,7 +8,7 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
-    "validate": "node scripts/validate-project.mjs",
+    "validate": "node scripts/validate-project.mjs && node scripts/validate-origins.mjs",
     "build": "node scripts/build.mjs",
     "start": "node scripts/serve.mjs",
     "check": "npm test && npm run validate && npm run build"

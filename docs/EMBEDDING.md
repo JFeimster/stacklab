@@ -1,9 +1,9 @@
 # Embed integration
 
-Standalone: `/advisor/`, `/explorer/`, `/roi/`. Same route in embed mode, e.g. `https://stacklab.vercel.app/advisor/?embed=1&theme=capital-stack`.
+Standalone: `/advisor/`, `/explorer/`, `/roi/`. Same route in embed mode, e.g. `https://stacklab-beta.vercel.app/advisor/?embed=1&theme=capital-stack`.
 
 ```html
-<iframe src="https://stacklab.vercel.app/advisor/?embed=1&amp;theme=capital-stack" title="StackLab AI Stack Advisor" width="100%" height="1100" loading="lazy" style="border:0;"></iframe>
+<iframe src="https://stacklab-beta.vercel.app/advisor/?embed=1&amp;theme=capital-stack" title="StackLab AI Stack Advisor" width="100%" height="1100" loading="lazy" style="border:0;"></iframe>
 ```
 
 Use `/embeds/` for generated markup. Adjust fixed height to your layout (ROI starts at 1600px). Framing is initially restricted by Vercel `frame-ancestors` to self, Distilled Funding and Wix domains. Actual Wix nested-frame ancestry may require a reviewed additional origin; validate after deployment, do not use a permissive wildcard just to make an embed work. External partners need explicit framing allowlist expansion. Wix groups may not support arbitrary embeds; link to the tool instead.
