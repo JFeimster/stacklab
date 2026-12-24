@@ -6,8 +6,9 @@ const json=x=>JSON.stringify(x,null,2)+'\n';
 export async function buildPortable(root,dist){
  const files={};
  // Copy the existing engine graph and export helpers unchanged, preserving relative imports.
- const copyModule=async path=>{if(Object.hasOwn(files,path))return;const source=await readFile(resolve(root,path),'utf8');files[path]=source;const {posix}=await import('node:path');for(const [,specifier] of source.matchAll(/(?:from\s*|import\s*)['"](\.[^'"\n]+\.mjs)['"]/g)){const dependency=posix.normalize(posix.join(posix.dirname(path),specifier));await copyModule(dependency)}};
- await copyModule('assets/js/tool-engines/portable.mjs');
+ // Explicit source-module closure: generated MCP server strings are not imports.
+ const modules=["assets/js/tool-engines/portable.mjs","assets/js/tool-engines/stack-advisor.mjs","assets/js/tool-engines/roi-engine.mjs","assets/js/tool-engines/build-or-buy.mjs","assets/js/tool-engines/workflow-studio.mjs","assets/js/tool-engines/mcp-workshop.mjs","assets/js/tool-engines/plugin-blueprint.mjs","assets/js/tool-engines/developer-contracts.mjs","assets/js/export-engine.mjs"];
+ for(const path of modules)files[path]=await readFile(resolve(root,path),'utf8');
  for(const name of ['developer-interfaces.registry.v1.json','decision-rules.json','components.json'])files['data/'+name]=await readFile(resolve(root,'data',name),'utf8');
  const registry=JSON.parse(files['data/developer-interfaces.registry.v1.json']);
  files['package.json']=json({name:'stacklab-local-interfaces',version:RELEASE,private:true,type:'module',engines:{node:'>=22'},scripts:{test:'node example.mjs',mcp:'node server.mjs'},dependencies:{'@modelcontextprotocol/sdk':'1.32.3'}});
