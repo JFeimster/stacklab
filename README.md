@@ -1,61 +1,56 @@
 <img width="1200" height="825" alt="01-site-thumbnail-compressed" src="https://github.com/user-attachments/assets/64f26304-4d57-442a-af5e-13f1722cd7d3" />
 
-# StackLab. — v0.3.0
+# StackLab
 
-**Stop collecting AI tools. Start building systems.**
+StackLab is a local-first AI architecture toolkit by Moonshine Capital. Use it to choose AI components, design workflows and approval controls, and estimate recovered working capacity. The site runs in the browser with six themes and requires no account or AI API key.
 
-A local-first AI architecture toolkit by Moonshine Capital. This release includes 14 working tools, six visual themes and 24 HTML pages. No runtime packages, server-side app, sign-up, database or AI API are required.
+[Open StackLab](https://stacklab-beta.vercel.app/) · [Browse the tool catalog](https://stacklab-beta.vercel.app/tools/) · [Visit the Learning Hub](https://stacklab-beta.vercel.app/resources/)
 
-## Run locally (Node.js 22+)
+## Run locally
 
-```powershell
-Set-Location "C:\Users\jason\OneDrive\Desktop\ChatGPT Projects\StackLab"
+With Node.js 22 or later, run these commands from the repository root:
+
+```sh
 npm run check
 npm start
 ```
 
-Open http://localhost:8080. Stop the server with Ctrl+C. If you prefer Python, run `npm run build`, then `python -m http.server 8080 --directory dist` (Python preview omits the production security headers). Avoid opening HTML directly with file:// because browser module and fetch behavior differs.
+Open [http://localhost:8080](http://localhost:8080). The first command runs tests, validates the static files and builds `dist/`. The second serves that build locally. Press Ctrl+C to stop the server.
 
-## Tools
+## Live tools
 
-| Tool | Route | Function |
+| Area | Tool | Use it to |
 |---|---|---|
-| Stack Advisor | `/advisor/` | Rules-based architecture recommendations, templates, controls and reports |
-| Stack Explorer | `/explorer/` | Interactive four-way comparison and individual component guide |
-| Stack Economics | `/roi/` | Monthly workflow capacity model, costs, payback, rankings and editable assumptions |
+| Plan | [Stack Advisor](https://stacklab-beta.vercel.app/advisor/) | Get a rules-based architecture recommendation. |
+| Plan | [Stack Explorer](https://stacklab-beta.vercel.app/explorer/) | Compare plugins, apps, skills, and MCP. |
+| Plan | [Stack Economics](https://stacklab-beta.vercel.app/roi/) | Estimate recovered working time and capacity value under your assumptions. |
+| Workflow Studio | [Workflow Forge](https://stacklab-beta.vercel.app/workflows/) | Map stages, responsibilities, and approval gates. |
+| Workflow Studio | [SkillSmith](https://stacklab-beta.vercel.app/skills/) | Turn a repeatable task into a draft skill. |
+| Workflow Studio | [Permission Guard](https://stacklab-beta.vercel.app/permissions/) | Map actions to authorized scope, review, and stop conditions. |
+| Workflow Studio | [Template Library](https://stacklab-beta.vercel.app/templates/) | Find workflow templates and open them in the editor. |
+| Workflow Studio | [Project Workspace](https://stacklab-beta.vercel.app/workspace/) | Organize, reopen, and back up browser-local artifacts. |
+| Developer Toolkit | [Plugin Blueprint](https://stacklab-beta.vercel.app/plugins/) | Plan a plugin and export a scaffold. |
+| Developer Toolkit | [MCP Workshop](https://stacklab-beta.vercel.app/mcp/) | Define tool contracts and test synthetic inputs. |
+| Developer Toolkit | [Stack Playground](https://stacklab-beta.vercel.app/playground/) | Diagram components and their relationships. |
+| Developer Toolkit | [Build or Buy](https://stacklab-beta.vercel.app/build-vs-buy/) | Compare adopting, building, configuring, or combining tools. |
+| Developer Toolkit | [Stack Challenge](https://stacklab-beta.vercel.app/challenge/) | Practice architecture decisions with a scored assessment. |
+| Developer Toolkit | [Stack Readiness](https://stacklab-beta.vercel.app/readiness/) | Assess implementation readiness and prioritize blockers. |
 
-`/tools/` shows the catalog and explicitly labeled roadmap. `/embeds/` generates iframe snippets. `/themes/` previews six variants. `/resources/` links the article, newsletter and video. `/developers/` describes actual technical capabilities.
+The [product roadmap](docs/PRODUCT-ROADMAP.md) tracks planned work separately.
 
-All three tools export Markdown, JSON, CSV, copyable reports and browser Print / PDF. The Print command does not create a PDF automatically; select Save as PDF in the browser dialog. Phase 01 tools hold inputs in memory. Use Project Workspace to save supported Workflow Studio and Developer Toolkit artifacts in this browser. No data is submitted to any business system.
+## Browser storage, exports, and embeds
 
-## Developer Toolkit
+Stack Advisor inputs, Stack Explorer selections, and Stack Economics calculator edits are held in page memory. Project Workspace stores projects and saved Workflow Studio or Developer Toolkit artifacts in this browser’s local storage. Export a workspace backup as JSON before switching browsers or clearing site data. Use fictional or non-sensitive inputs.
 
-| Tool | Route | Implementation assets |
-|---|---|---|
-| Plugin Blueprint | /plugins/ | Blueprint, permission matrix, skills, file tree and optional Agent Plugins manifest |
-| MCP Workshop | /mcp/ | Tool schemas, local synthetic tests, stdio server fixture and integration handoff |
-| Stack Playground | /playground/ | Editable node diagram, design checks, Markdown, Mermaid and SVG |
-| Build or Buy | /build-vs-buy/ | Four-scenario acquisition comparison with assumptions and cost crossings |
-| Stack Challenge | /challenge/ | 30 questions, four practice modes, scoring and targeted review |
-| Stack Readiness | /readiness/ | 15 weighted dimensions, independent critical flags and implementation roadmap |
+Stack Advisor, Stack Explorer, and Stack Economics offer Markdown, JSON, and CSV downloads, copying, and browser printing. Workflow Studio and Developer Toolkit formats vary by tool and include Markdown, JSON, and downloadable artifacts such as `SKILL.md` or ZIP bundles.
 
-The new tools export individually previewable files and ZIP archives. Use a workspace artifact JSON or a workspace backup for import and editing. Project Workspace retains v1 Workflow Forge, SkillSmith and Permission Guard artifacts, alongside the six new artifact types. Use synthetic or non-sensitive inputs.
-
-## Deploy
-
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Target repository: `JFeimster/stacklab`; target URL: `https://stacklab-beta.vercel.app`. `npm run build` stages public files to `dist/` so project docs, test scripts and CI configuration are not deployed. Vercel Git settings explicitly allow `main` and disable other branches. Main deploys through the existing Vercel Git integration.
+The [Embed Generator](https://stacklab-beta.vercel.app/embeds/) provides iframe configurations for supported tools, tracked standalone links, and image-link fallbacks. Stack Playground and Project Workspace use standalone links. The [Distribution Center](https://stacklab-beta.vercel.app/distribute/) and [partner resources](https://stacklab-beta.vercel.app/partners/) provide publishing assets and kits.
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [Design system](docs/DESIGN-SYSTEM.md)
-- [Embedding](docs/EMBEDDING.md)
-- [Source and reuse](docs/SOURCE-REFERENCES.md)
-- [Roadmap](docs/PRODUCT-ROADMAP.md)
-- [Development and QA](docs/DEVELOPMENT.md)
+- [Architecture](docs/ARCHITECTURE.md) and [design system](docs/DESIGN-SYSTEM.md)
+- [Development and validation](docs/DEVELOPMENT.md) and [deployment](docs/DEPLOYMENT.md)
+- [Embedding](docs/EMBEDDING.md) and [distribution](docs/DISTRIBUTION.md)
+- [Source references and reuse](docs/SOURCE-REFERENCES.md) and [changelog](CHANGELOG.md)
 
 Source and bundled artwork are provided for the owner's review and authorized project use. No open-source license is assigned by this package. Choose licensing terms deliberately before public redistribution.
-
-## Distribution
-
-Use the [Distribution Center](https://stacklab-beta.vercel.app/distribute/) to find tool graphics and publisher kits, the [Embed Generator](https://stacklab-beta.vercel.app/embeds/) to build validated iframe or tracked-link configurations, and the [partner resources](https://stacklab-beta.vercel.app/partners/) for resource cards and ZIP kits. See [the distribution guide](docs/DISTRIBUTION.md) for asset regeneration, attribution, and editorial handoff details.

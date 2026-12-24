@@ -4,7 +4,7 @@ import {editorialFiles} from '../assets/js/tool-engines/integration-kits.mjs';
 import {zipFiles} from '../assets/js/export-engine.mjs';
 import {fillShowcase,renderShowcase,validateShowcase} from './showcase.mjs';
 const root=resolve(import.meta.dirname,'..'),dist=resolve(root,'dist');
-const files=['index.html','404.html','privacy.html','terms.html','sitemap.xml','robots.txt','site.webmanifest','tools','advisor','explorer','roi','resources','developers','embeds','distribute','partners','themes','about','workflows','skills','templates','permissions','workspace','plugins','mcp','playground','build-vs-buy','challenge','readiness','assets','data','schemas'];
+const files=['index.html','404.html','privacy.html','terms.html','sitemap.xml','robots.txt','site.webmanifest','tools','advisor','explorer','roi','resources','examples/funding-prep','developers','embeds','distribute','partners','themes','about','workflows','skills','templates','permissions','workspace','plugins','mcp','playground','build-vs-buy','challenge','readiness','assets','data','schemas'];
 await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true});for(const p of files)await cp(resolve(root,p),resolve(dist,p),{recursive:true,filter:source=>!/[\\/]01-site-thumbnail(?:-compressed)?\.png$/.test(source)});
 const json=async path=>JSON.parse(await readFile(resolve(root,path),'utf8'));
 const schemaNames=['article-integration','community-publication','video-reinforcement'];

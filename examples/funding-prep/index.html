@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en" data-theme="capital-stack">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funding Preparation Walkthrough | StackLab</title>
+  <meta name="description" content="Use a fictional business case to map a funding document handoff, set sharing controls, and estimate recovered work time in StackLab.">
+  <link rel="canonical" href="https://stacklab-beta.vercel.app/examples/funding-prep/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Funding Preparation Walkthrough">
+  <meta property="og:description" content="Use a fictional business case to map a funding document handoff, set sharing controls, and estimate recovered work time in StackLab.">
+  <meta property="og:url" content="https://stacklab-beta.vercel.app/examples/funding-prep/">
+  <meta property="og:image" content="https://stacklab-beta.vercel.app/assets/images/finance-workflow.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/core.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/layouts.css">
+  <link rel="stylesheet" href="/assets/css/embed.css">
+  <link rel="stylesheet" href="/assets/css/print.css" media="print">
+  <link rel="stylesheet" href="/assets/css/themes/capital-stack.css">
+  <link rel="stylesheet" href="/assets/css/themes/protocol-grid.css">
+  <link rel="stylesheet" href="/assets/css/themes/agency-signal.css">
+  <link rel="stylesheet" href="/assets/css/themes/brokers-manifesto.css">
+  <link rel="stylesheet" href="/assets/css/themes/voltage-finos.css">
+  <link rel="stylesheet" href="/assets/css/themes/blueprint-press.css">
+  <script src="/assets/js/theme-init.js"></script>
+  <script type="module" src="/assets/js/core.mjs"></script>
+</head>
+<body data-page="content">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar" data-embed-hide>
+    <div class="wrap nav">
+      <a class="brand" href="/" aria-label="StackLab home"><img src="/assets/icons/stacklab.svg" width="34" height="34" alt=""><span>STACK<span>LAB.</span></span></a>
+      <nav aria-label="Main">
+        <a href="/tools/">Tools</a><a href="/workflows/">Studio</a><a href="/resources/">Learn</a>
+        <a href="/developers/">Develop</a><a href="/embeds/">Embed</a><a href="/distribute/">Distribute</a>
+      </nav>
+      <div class="theme-control">
+        <label for="theme">Theme</label>
+        <select id="theme">
+          <option value="capital-stack">Capital Stack</option>
+          <option value="protocol-grid">Protocol Grid</option>
+          <option value="agency-signal">Agency Signal</option>
+          <option value="brokers-manifesto">Broker’s Manifesto</option>
+          <option value="voltage-finos">Voltage FinOS</option>
+          <option value="blueprint-press">Blueprint Press</option>
+        </select>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="page-head">
+      <p class="eyebrow">Synthetic case · Fictional records</p>
+      <h1>Funding preparation walkthrough</h1>
+      <p class="lead">Harbor Street Print Shop, a fictional small business, is preparing a funding request for replacement equipment. Its bookkeeper has a sample equipment quote and a draft monthly sales summary. The owner reviews the package before anything leaves the business.</p>
+      <nav class="actions" aria-label="Walkthrough steps">
+        <a class="btn secondary small" href="#workflow">1. Document handoff</a>
+        <a class="btn secondary small" href="#sharing">2. Sharing decisions</a>
+        <a class="btn secondary small" href="#capacity">3. Recovered time</a>
+      </nav>
+    </div>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-heading">
+      <h2 id="workflow-heading">1. Map the handoff with Workflow Forge</h2>
+      <div class="panel panel-body">
+        <p><strong>Enter</strong> “Harbor Street equipment package” as the workflow name. Set the trigger to “Equipment quote received” and the objective to “Prepare a package for owner review.” Use the sample quote and draft sales summary as required inputs.</p>
+        <ol>
+          <li><strong>Assemble the draft.</strong> The bookkeeper logs both sample records and flags missing information. Set responsibility to Human and operation to Draft. Validate that both records are accounted for.</li>
+          <li><strong>Review the package.</strong> The owner checks the reporting period, confirms which documents may be shared, and records an approve or return decision. Set responsibility to Human and operation to Read. Return incomplete drafts to the bookkeeper.</li>
+          <li><strong>Record the handoff.</strong> After the owner approves, the bookkeeper can record which files would go to the designated recipient. Set responsibility to Human, operation to Write, and select Human approval required. Stop if the recipient or approval is missing.</li>
+        </ol>
+        <p><strong>Expected output.</strong> An ordered workflow with the owner’s approval before the external handoff. Run Check workflow to catch missing inputs, outputs, or validation notes.</p>
+        <div class="actions">
+          <a class="btn primary" href="/workflows/">Open Workflow Forge</a>
+          <a href="https://ai-funding-prep-lab.vercel.app/document-checklist/?utm_source=stacklab&amp;utm_medium=referral&amp;utm_campaign=funding-preparation&amp;utm_content=cp03-workflows-document-checklist">Try the companion document checklist ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sharing" aria-labelledby="sharing-heading">
+      <h2 id="sharing-heading">2. Set sharing rules with Permission Guard</h2>
+      <div class="panel panel-body">
+        <p><strong>Enter</strong> “Harbor Street records access” as the assessment name. Map the internal review and the potential external share as separate actions.</p>
+        <ul>
+          <li><strong>Read the draft sales summary.</strong> Choose Read and mark it sensitive for this exercise. Limit access to the bookkeeper and owner. Check the reporting period and stop if an unexpected user has access.</li>
+          <li><strong>Share the equipment quote and approved sales summary.</strong> Choose Write and mark it sensitive. Name the designated recipient in the authorization scope and require owner approval for those exact files before sharing. Verify the recipient and approved versions. Stop if approval is missing or the request includes another file.</li>
+        </ul>
+        <p><strong>Expected output.</strong> A permission matrix that records each action, permitted audience, approval gate, verification step, and stop condition. Select Show permission matrix to review both entries.</p>
+        <div class="actions">
+          <a class="btn primary" href="/permissions/">Open Permission Guard</a>
+          <a href="https://ai-funding-prep-lab.vercel.app/data-safety/?utm_source=stacklab&amp;utm_medium=referral&amp;utm_campaign=funding-preparation&amp;utm_content=cp05-permissions-data-safety">Try the companion data safety checker ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="capacity" aria-labelledby="capacity-heading">
+      <h2 id="capacity-heading">3. Estimate recovered time with Stack Economics</h2>
+      <div class="panel panel-body">
+        <p><strong>Enter</strong> one enabled workflow called “Check document requests.” Disable the other sample rows. Assume the team checks 12 document requests per month and each check falls from 20 minutes to 10 minutes, including the time still spent on human review.</p>
+        <ul>
+          <li><strong>Tasks per month:</strong> 12</li>
+          <li><strong>Net minutes saved per task:</strong> 10</li>
+          <li><strong>Realization:</strong> 75%, to account for checks where the time reduction does not materialize.</li>
+          <li><strong>Hourly capacity value:</strong> $40. Set monthly and setup costs to $0 for this example.</li>
+        </ul>
+        <p><strong>Expected output.</strong> 12 × 10 × 75% ÷ 60 = <strong>1.5 recovered hours per month</strong>. At the assumed rate, that is $60 per month in illustrative recovered capacity. Count each check once and keep the human review time in the estimate.</p>
+        <div class="actions">
+          <a class="btn primary" href="/roi/">Open Stack Economics</a>
+          <a href="https://ai-funding-prep-lab.vercel.app/tool-roi/?utm_source=stacklab&amp;utm_medium=referral&amp;utm_campaign=funding-preparation&amp;utm_content=cp04-roi-tool-roi">Try the companion tool cost calculator ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer data-embed-hide>
+    <div class="wrap footer">
+      <strong>STACKLAB. / DESIGN · CONNECT · AUTOMATE</strong>
+      <div><a href="/about/">About</a> <a href="/privacy.html">Privacy</a> <a href="/terms.html">Terms</a> <a href="/themes/">Themes</a></div>
+      <small>Independent educational toolkit by Moonshine Capital.</small>
+    </div>
+  </footer>
+</body>
+</html>
