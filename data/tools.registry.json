@@ -1,0 +1,107 @@
+{
+  "version": "1.0.0",
+  "tools": [
+    {
+      "id": "advisor",
+      "name": "Stack Advisor",
+      "number": "01",
+      "path": "/advisor/",
+      "description": "Choose the right AI components for your business problem.",
+      "type": "Decision engine",
+      "phase": 1,
+      "status": "live"
+    },
+    {
+      "id": "explorer",
+      "name": "Stack Explorer",
+      "number": "02",
+      "path": "/explorer/",
+      "description": "Explore plugins, apps, skills and MCP — side by side.",
+      "type": "Interactive field guide",
+      "phase": 1,
+      "status": "live"
+    },
+    {
+      "id": "roi",
+      "name": "Stack Economics",
+      "number": "03",
+      "path": "/roi/",
+      "description": "Estimate recovered time, capacity value and payback.",
+      "type": "ROI calculator",
+      "phase": 1,
+      "status": "live"
+    },
+    {
+      "id": "workflow-forge",
+      "name": "Workflow Forge",
+      "number": "04",
+      "description": "Business workflow designer",
+      "phase": 2,
+      "status": "planned"
+    },
+    {
+      "id": "skillsmith",
+      "name": "SkillSmith",
+      "number": "05",
+      "description": "Reusable skill generator",
+      "phase": 2,
+      "status": "planned"
+    },
+    {
+      "id": "permission-guard",
+      "name": "Permission Guard",
+      "number": "06",
+      "description": "Permission assessment",
+      "phase": 2,
+      "status": "planned"
+    },
+    {
+      "id": "plugin-blueprint",
+      "name": "Plugin Blueprint",
+      "number": "07",
+      "description": "Plugin development planner",
+      "phase": 3,
+      "status": "planned"
+    },
+    {
+      "id": "mcp-workshop",
+      "name": "MCP Workshop",
+      "number": "08",
+      "description": "Tool definition builder",
+      "phase": 3,
+      "status": "planned"
+    },
+    {
+      "id": "stack-playground",
+      "name": "Stack Playground",
+      "number": "09",
+      "description": "Architecture simulator",
+      "phase": 3,
+      "status": "planned"
+    },
+    {
+      "id": "build-or-buy",
+      "name": "Build or Buy",
+      "number": "10",
+      "description": "Build vs install calculator",
+      "phase": 3,
+      "status": "planned"
+    },
+    {
+      "id": "stack-challenge",
+      "name": "Stack Challenge",
+      "number": "11",
+      "description": "Knowledge assessment",
+      "phase": 3,
+      "status": "planned"
+    },
+    {
+      "id": "stack-readiness",
+      "name": "Stack Readiness",
+      "number": "12",
+      "description": "Integration readiness assessment",
+      "phase": 3,
+      "status": "planned"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://stacklab.vercel.app/sitemap.xml

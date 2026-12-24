@@ -1,0 +1,196 @@
+{
+  "version": "1.0.0",
+  "default": "capital-stack",
+  "themes": [
+    {
+      "id": "capital-stack",
+      "name": "Capital Stack",
+      "description": "Black, electric green, hard-edged operator tools.",
+      "tokens": {
+        "bg": "#080808",
+        "panel": "#111111",
+        "input": "#0C0C0C",
+        "accent": "#00F23D",
+        "on-accent": "#080808",
+        "text": "#F7F7F4",
+        "muted": "#9A9A95",
+        "rule": "#2A2A2A",
+        "outline": "#F7F7F4",
+        "hover": "#24FF5B"
+      },
+      "sourceThemeId": "punk-utility-brutalism",
+      "sourceConcept": "A high-contrast conversion system that combines punk energy with the clarity of a digital operating platform.",
+      "sourceLayout": {
+        "principles": [
+          "Conversion-led landing-page sequence",
+          "Strong horizontal section rules",
+          "Large, high-impact hero",
+          "Hard-edged grids and cards",
+          "Optional alternation between dark and light sections",
+          "Clear repeated calls to action"
+        ],
+        "density": "Compact and information-rich, with a clear hierarchy from headline to proof, process, resources, and action."
+      },
+      "verification": "Commission Estimator variant-1 CSS; agency funnel variant-2 composition"
+    },
+    {
+      "id": "protocol-grid",
+      "name": "Protocol Grid",
+      "description": "Graph-paper discipline with red action signals.",
+      "tokens": {
+        "bg": "#0D0E10",
+        "panel": "#17191B",
+        "input": "#0D0E10",
+        "accent": "#F03828",
+        "on-accent": "#080808",
+        "text": "#F6F7F5",
+        "muted": "#B8BEC0",
+        "rule": "#292D30",
+        "outline": "#71787B",
+        "hover": "#FF695D"
+      },
+      "sourceThemeId": "protocol-grid",
+      "sourceConcept": "A developer-facing product launch built from graph-paper discipline: black technical grids, crisp white typography, and one red action signal turn complex APIs into an organized, credible interface.",
+      "sourceLayout": {
+        "principles": [
+          "Subtle fine graph grid across a near-black hero",
+          "Centered statement of the API use case with red primary CTA and outlined secondary CTA",
+          "Single-row trust/partner proof directly below the hero",
+          "Sharp, modular capability cards separated by fine rules",
+          "Product demonstration modules with player, builder, or interactive samples",
+          "Clear progression into integrations, documentation, pricing, and developer onboarding",
+          "Shared visual structure between public marketing pages and technical docs"
+        ],
+        "density": "Economical hero, moderately dense feature and docs sections, consistent vertical rhythm."
+      },
+      "verification": "Adapted from supplied v1.3.0 registry; not pixel-matched to live site"
+    },
+    {
+      "id": "agency-signal",
+      "name": "Agency Signal",
+      "description": "Orange instrumentation and a split technical desk.",
+      "tokens": {
+        "bg": "#101312",
+        "panel": "#1A201E",
+        "input": "#101312",
+        "accent": "#FF7A20",
+        "on-accent": "#101312",
+        "text": "#F4F2EA",
+        "muted": "#A9AFAB",
+        "rule": "#39413D",
+        "outline": "#62716A",
+        "hover": "#FF9A57"
+      },
+      "sourceThemeId": "agency-signal",
+      "sourceConcept": "A dark operational publication that makes automation and infrastructure feel like a working command system.",
+      "sourceLayout": {
+        "principles": [
+          "Split hero with technical schematic",
+          "Dark dot-grid panels",
+          "Modular editorial cards",
+          "Product demonstrations",
+          "Workflow sequences",
+          "Clear CTA progression"
+        ],
+        "density": "Compact operational modules with a prominent hero."
+      },
+      "verification": "Adapted from supplied v1.3.0 registry; not pixel-matched to live site"
+    },
+    {
+      "id": "brokers-manifesto",
+      "name": "Broker’s Manifesto",
+      "description": "Warm paper, acid-lime and printshop geometry.",
+      "tokens": {
+        "bg": "#F6F5EE",
+        "panel": "#FFFFFF",
+        "input": "#F6F5EE",
+        "accent": "#B8FF38",
+        "on-accent": "#131513",
+        "text": "#131513",
+        "muted": "#565A52",
+        "rule": "#A8A8A8",
+        "outline": "#131513",
+        "hover": "#D0FF81"
+      },
+      "sourceThemeId": "brokers-manifesto",
+      "sourceConcept": "An anti-corporate operating manual: neo-brutalist publishing meets technical systems diagrams and counterculture editorial collage.",
+      "sourceLayout": {
+        "principles": [
+          "Split hero with independent artwork",
+          "Hard rules and offset shadows",
+          "Asymmetric editorial desk",
+          "Four-stage roadmap",
+          "Utility bento",
+          "Interactive calculators",
+          "Partner index",
+          "Resource downloads",
+          "Final conversion block"
+        ],
+        "density": "High-impact focal sections with calm reading areas."
+      },
+      "verification": "Adapted from supplied v1.3.0 registry; not pixel-matched to live site"
+    },
+    {
+      "id": "voltage-finos",
+      "name": "Voltage FinOS",
+      "description": "Lime-and-cyan instruments with oversized metrics.",
+      "tokens": {
+        "bg": "#0B0D12",
+        "panel": "#15191F",
+        "input": "#212932",
+        "accent": "#D9FF39",
+        "on-accent": "#0B0D12",
+        "text": "#F4F6F2",
+        "muted": "#8B9A9F",
+        "rule": "#323F49",
+        "outline": "#61717C",
+        "hover": "#E6FF80"
+      },
+      "sourceThemeId": "voltage-finos",
+      "sourceConcept": "High-impact neon-fintech for owners who want financial control to feel active. Brutal numeric typography, lime signal lighting and sharp utility panels turn balances, limits and actions into a commanding operational display.",
+      "sourceLayout": {
+        "principles": [
+          "Impactful oversized cash-position display",
+          "Hard-edged rectangular operational modules",
+          "Segmented action ribbon for funds, credit and obligations",
+          "Bright strip charts with black negative space",
+          "One dominant CTA per decision area",
+          "Responsive stacked instruments on small screens"
+        ],
+        "density": "Visually intense but information-weighted: few high-signal metrics first, detailed finance beneath."
+      },
+      "verification": "Adapted from supplied v1.3.0 registry; not pixel-matched to live site"
+    },
+    {
+      "id": "blueprint-press",
+      "name": "Blueprint Press",
+      "description": "Cobalt diagrams and editorial serif headlines.",
+      "tokens": {
+        "bg": "#F2EFE7",
+        "panel": "#FFFFFF",
+        "input": "#F2EFE7",
+        "accent": "#2448DE",
+        "on-accent": "#FFFFFF",
+        "text": "#1D2220",
+        "muted": "#606A65",
+        "rule": "#A7ACA6",
+        "outline": "#606A65",
+        "hover": "#203DBD"
+      },
+      "sourceThemeId": "blueprint-press",
+      "sourceConcept": "Architectural field manual meets independent business journal: warm paper, cobalt technical drawings and expressive serif headlines.",
+      "sourceLayout": {
+        "principles": [
+          "Split editorial hero",
+          "Cobalt schematic panel",
+          "Disciplined editorial columns",
+          "Fine rules",
+          "Issue folios",
+          "Numbered process grid"
+        ],
+        "density": "Moderate editorial density with generous margins."
+      },
+      "verification": "Adapted from supplied v1.3.0 registry; not pixel-matched to live site"
+    }
+  ]
+}

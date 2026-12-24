@@ -1,0 +1,3 @@
+html[data-theme="voltage-finos"]{--bg:#0B0D12;--panel:#15191F;--input:#212932;--accent:#D9FF39;--on-accent:#0B0D12;--text:#F4F6F2;--muted:#8B9A9F;--rule:#323F49;--outline:#61717C;--hover:#E6FF80;color-scheme:dark;--display:"Arial Narrow","Liberation Sans Narrow",Impact,sans-serif;--radius:2px;--border:1px;--shadow:none;}
+[data-theme="voltage-finos"] .hero mark{background:none;color:var(--accent);padding:0} [data-theme="voltage-finos"] .metric strong{font-size:clamp(2rem,4vw,3.5rem);color:var(--accent)} [data-theme="voltage-finos"] .machine-line{background:#42E8ED} [data-theme="voltage-finos"] .panel-band{background:var(--panel);color:var(--accent);border-bottom:1px solid #42E8ED}
+[data-theme="voltage-finos"] .metric.primary strong{color:var(--on-accent)}

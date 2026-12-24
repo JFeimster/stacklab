@@ -1,0 +1,37 @@
+{
+  "version": "1.0.0",
+  "assets": [
+    {
+      "file": "/assets/images/industrial-cover.webp",
+      "sourceFilename": "stop_collecting_ai_tools.png",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "alt": "Industrial editorial illustration: AI components assembled into a business automation system.",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "/assets/images/architecture.webp",
+      "sourceFilename": "01-chatgpt-plugin-architecture.webp",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "alt": "Conceptual plugin, skills, apps and MCP architecture.",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "/assets/images/finance-workflow.webp",
+      "sourceFilename": "03-connected-ai-finance-workflow.png",
+      "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+      "alt": "Illustrative monthly business finance review workflow.",
+      "width": 1440,
+      "height": 810
+    },
+    {
+      "file": "/assets/images/video-thumbnail.webp",
+      "sourceFilename": "chatgpt-plugins-vs-apps-skills-mcp-youtube-thumbnail.png",
+      "source": "https://youtu.be/jwv2UVeO0KA",
+      "alt": "Four technologies, four jobs: companion video thumbnail.",
+      "width": 1440,
+      "height": 810
+    }
+  ]
+}

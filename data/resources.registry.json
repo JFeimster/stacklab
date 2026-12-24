@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "resources": [
+    {
+      "title": "ChatGPT Plugins vs Apps vs Skills vs MCP Servers",
+      "type": "Article",
+      "url": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp"
+    },
+    {
+      "title": "Finally Explained",
+      "type": "Video",
+      "url": "https://youtu.be/jwv2UVeO0KA"
+    },
+    {
+      "title": "Stop Collecting AI Tools. Start Building AI-Powered Systems.",
+      "type": "Newsletter",
+      "url": "https://www.linkedin.com/pulse/stop-collecting-ai-tools-start-building-ai-powered-systems-feimster-mosef"
+    },
+    {
+      "title": "AI Loan Broker Automation ROI Calculator",
+      "type": "Related tool",
+      "url": "https://tools.distilledfunding.com/ai-loan-broker-roi"
+    },
+    {
+      "title": "Funding Workflow Guardrail Builder",
+      "type": "Related tool",
+      "url": "https://funding-workflow-builder.vercel.app/"
+    }
+  ]
+}

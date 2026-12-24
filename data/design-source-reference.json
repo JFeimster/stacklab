@@ -1,0 +1,449 @@
+{
+  "version": "1.0.0",
+  "archive": "transferable-design-themes-v1.3.0.zip",
+  "moonshineRegistry": "moonshine-content-generator-design-themes",
+  "references": [
+    {
+      "id": "punk-utility-brutalism",
+      "palette": {
+        "nearBlack": "#080808",
+        "panelBlack": "#141414",
+        "electricGreen": "#00F23D",
+        "white": "#F7F7F4",
+        "mutedGray": "#929292",
+        "ruleGray": "#292929"
+      },
+      "typography": {
+        "display": "Heavy grotesk or condensed sans-serif in oversized uppercase",
+        "body": "Compact, highly legible sans-serif",
+        "accent": "Small uppercase labels for status, category, and section metadata",
+        "treatment": "Use tight headline line-height, blunt phrasing, and electric-green emphasis on a few key words."
+      },
+      "layout": {
+        "principles": [
+          "Conversion-led landing-page sequence",
+          "Strong horizontal section rules",
+          "Large, high-impact hero",
+          "Hard-edged grids and cards",
+          "Optional alternation between dark and light sections",
+          "Clear repeated calls to action"
+        ],
+        "density": "Compact and information-rich, with a clear hierarchy from headline to proof, process, resources, and action."
+      }
+    },
+    {
+      "id": "protocol-grid",
+      "palette": {
+        "carbon": "#0D0E10",
+        "gridBlack": "#17191B",
+        "gridRule": "#292D30",
+        "signalRed": "#F03828",
+        "white": "#F6F7F5",
+        "softGray": "#B8BEC0",
+        "mutedGray": "#71787B"
+      },
+      "typography": {
+        "display": "Bold contemporary neo-grotesk sans with exacting, compact headlines.",
+        "body": "Clear developer-friendly sans-serif for marketing copy and functional UI.",
+        "accent": "Optional monospace for API details, technical labels, endpoints, and statuses.",
+        "treatment": "Use centered high-contrast hero typography with plain-language product benefits; reserve monospace for genuinely technical material."
+      },
+      "layout": {
+        "principles": [
+          "Subtle fine graph grid across a near-black hero",
+          "Centered statement of the API use case with red primary CTA and outlined secondary CTA",
+          "Single-row trust/partner proof directly below the hero",
+          "Sharp, modular capability cards separated by fine rules",
+          "Product demonstration modules with player, builder, or interactive samples",
+          "Clear progression into integrations, documentation, pricing, and developer onboarding",
+          "Shared visual structure between public marketing pages and technical docs"
+        ],
+        "density": "Economical hero, moderately dense feature and docs sections, consistent vertical rhythm."
+      }
+    },
+    {
+      "id": "voltage-finos",
+      "palette": {
+        "charcoal": "#0B0D12",
+        "panel": "#15191F",
+        "panelRaised": "#212932",
+        "acidLime": "#D9FF39",
+        "electricCyan": "#42E8ED",
+        "ultraviolet": "#8B70F6",
+        "white": "#F4F6F2",
+        "muted": "#8B9A9F"
+      },
+      "typography": {
+        "display": "Very bold condensed sans for balances, ratios and tactical headlines",
+        "body": "Pragmatic high-contrast grotesk for instructions and tables",
+        "accent": "Uppercase instrument labels and tabular numerals",
+        "treatment": "Numbers are typographic heroes; lime is restricted to decisions, focus and key positive states."
+      },
+      "layout": {
+        "principles": [
+          "Impactful oversized cash-position display",
+          "Hard-edged rectangular operational modules",
+          "Segmented action ribbon for funds, credit and obligations",
+          "Bright strip charts with black negative space",
+          "One dominant CTA per decision area",
+          "Responsive stacked instruments on small screens"
+        ],
+        "density": "Visually intense but information-weighted: few high-signal metrics first, detailed finance beneath."
+      }
+    },
+    {
+      "id": "blueprint-press",
+      "palette": {
+        "paper": "#F2EFE7",
+        "ink": "#1D2220",
+        "cobalt": "#2448DE",
+        "blueprint": "#203DBD",
+        "muted": "#606A65",
+        "rule": "#A7ACA6"
+      },
+      "typography": {
+        "display": "Oversized editorial serif with italic emphasis",
+        "body": "Readable neutral sans",
+        "accent": "Monospace folios and diagram labels",
+        "treatment": "Alternate upright and italic display lines; use cobalt for action and diagrams."
+      },
+      "layout": {
+        "principles": [
+          "Split editorial hero",
+          "Cobalt schematic panel",
+          "Disciplined editorial columns",
+          "Fine rules",
+          "Issue folios",
+          "Numbered process grid"
+        ],
+        "density": "Moderate editorial density with generous margins."
+      }
+    },
+    {
+      "id": "agency-signal",
+      "palette": {
+        "canvas": "#101312",
+        "panel": "#1A201E",
+        "signalOrange": "#FF7A20",
+        "warmWhite": "#F4F2EA",
+        "muted": "#A9AFAB",
+        "rule": "#39413D"
+      },
+      "typography": {
+        "display": "Bold compact uppercase grotesk",
+        "body": "Neutral high-contrast sans",
+        "accent": "Monospace instrumentation labels",
+        "treatment": "Alternate white and orange headline lines; use orange for actions and active paths."
+      },
+      "layout": {
+        "principles": [
+          "Split hero with technical schematic",
+          "Dark dot-grid panels",
+          "Modular editorial cards",
+          "Product demonstrations",
+          "Workflow sequences",
+          "Clear CTA progression"
+        ],
+        "density": "Compact operational modules with a prominent hero."
+      }
+    },
+    {
+      "id": "brokers-manifesto",
+      "palette": {
+        "ink": "#131513",
+        "paper": "#F6F5EE",
+        "acidLime": "#B8FF38",
+        "concreteGray": "#A8A8A8",
+        "panelWhite": "#FFFFFF"
+      },
+      "typography": {
+        "display": "Oversized heavy grotesk or condensed sans; Archivo Black direction",
+        "body": "Neutral readable sans",
+        "accent": "DM Mono or compact uppercase technical labels",
+        "treatment": "Tight headline leading, selective lime highlight bars, sober body copy."
+      },
+      "layout": {
+        "principles": [
+          "Split hero with independent artwork",
+          "Hard rules and offset shadows",
+          "Asymmetric editorial desk",
+          "Four-stage roadmap",
+          "Utility bento",
+          "Interactive calculators",
+          "Partner index",
+          "Resource downloads",
+          "Final conversion block"
+        ],
+        "density": "High-impact focal sections with calm reading areas."
+      }
+    }
+  ],
+  "moonshineRelevant": [
+    {
+      "id": "capital-signal",
+      "name": "Capital Signal",
+      "family": "futuristic-fintech",
+      "classification": "dark-neon-brand-system",
+      "source": {
+        "verification": "verified-local-archive",
+        "origin": "Capital Signal(1).zip",
+        "file": "Capital Signal/Brand-Masters/04-Specs/brand-tokens.json",
+        "version": "brand-masters-raster-v1"
+      },
+      "palette": {
+        "nearBlack": "#050505",
+        "carbon": "#111111",
+        "signalGreen": "#00FF66",
+        "white": "#FFFFFF",
+        "mutedGray": "#A0A0A0"
+      },
+      "typography": {
+        "display": null,
+        "display_guidance": "heavy geometric sans-serif; exact source font not identified",
+        "body": "readable modern sans-serif",
+        "logo_text": "approved raster only"
+      },
+      "layout": {
+        "mode": "dark",
+        "composition": "technical high-contrast modular",
+        "density": "medium",
+        "geometry": "precise",
+        "spacing": "disciplined"
+      },
+      "components": {
+        "borders": "subtle green/charcoal",
+        "buttons": "green-on-black high-contrast",
+        "logos": "approved raster masters; no vector master confirmed",
+        "image_treatment": "cinematic industrial green-black"
+      },
+      "imagery": [
+        "technical control interfaces, dark grid, electric green status cues",
+        "black/green cinematic industrial imagery, punchy silhouette, factual labels"
+      ],
+      "art_presets": [
+        {
+          "id": "signal-command",
+          "style": "technical control interfaces, dark grid, electric green status cues"
+        },
+        {
+          "id": "cinematic-capital",
+          "style": "black/green cinematic industrial imagery, punchy silhouette, factual labels"
+        }
+      ],
+      "preferred_outputs": [
+        "brand-system",
+        "web-hero",
+        "fintech-product-card",
+        "partner-campaign",
+        "operational-graphic"
+      ],
+      "production_prompt": "Create a crisp Capital Signal fintech asset using near-black #050505, carbon #111111, signal-green #00FF66 and restrained white type. High-contrast futuristic industrial forms, modular tech geometry, and disciplined negative space. Reuse the provided jester and wordmark unchanged. Do not invent real financial or operational results.",
+      "restrictions": [],
+      "aliases": [],
+      "notes": [
+        "Approved logos are raster-derived, not verified vectors.",
+        "Use dark green #007A36 for small text on white backgrounds as specified by brand master guidance."
+      ]
+    },
+    {
+      "id": "brokers-manifesto",
+      "name": "The Broker’s Manifesto",
+      "family": "industrial-editorial",
+      "classification": "punk-utility-brutalism",
+      "source": {
+        "verification": "github-source-reviewed",
+        "repository": "JFeimster/funding-agency-blueprint",
+        "paths": [
+          "assets/css/site.css",
+          "assets/css/homepage.css",
+          "data/design-variations.json",
+          "data/image-design-themes.json"
+        ],
+        "website": "https://funding-agency-blueprint.vercel.app/",
+        "current_source_theme_id": "brokers-manifesto"
+      },
+      "palette": {
+        "paper": "#F6F5EE",
+        "ink": "#131513",
+        "lime": "#B8FF38",
+        "limeDeep": "#82C111",
+        "red": "#FC4D3C",
+        "muted": "#565A52",
+        "optionalPurple": "#B746E9"
+      },
+      "typography": {
+        "display": "Archivo Black",
+        "body": "DM Sans",
+        "technical": "DM Mono"
+      },
+      "layout": {
+        "container_max_px": 1470,
+        "home_hero": "1.04fr 1fr",
+        "global_hero": "1.16fr .84fr",
+        "headline": "ultraheavy compressed uppercase",
+        "breakpoints_px": [
+          1200,
+          850,
+          580
+        ],
+        "geometry": "rectangular editorial"
+      },
+      "components": {
+        "borders": "2px ink",
+        "shadow": "6px 6px 0 var(--ink)",
+        "buttons": "hard-bordered uppercase",
+        "cards": "alternating paper/lime bento",
+        "hover": "translate up-left, increased hard shadow"
+      },
+      "imagery": [
+        "monochrome Greco-Roman sculpture, industrial machinery, acid lime outline, blueprint lines, torn-paper collage",
+        "architectural outlines, exploded parts, selective circuitry, negative space",
+        "classical sculpture, flat geometric cutouts, lime and purple hard shadows",
+        "machinery silhouettes, monochrome screenprint, lime accents, asymmetric layout"
+      ],
+      "art_presets": [
+        {
+          "id": "industrial-renaissance",
+          "status": "proposed-alias",
+          "style": "monochrome Greco-Roman sculpture, industrial machinery, acid lime outline, blueprint lines, torn-paper collage"
+        },
+        {
+          "id": "technical-deconstruction",
+          "source_preset_id": "technical-deconstruction",
+          "style": "architectural outlines, exploded parts, selective circuitry, negative space"
+        },
+        {
+          "id": "neo-pop-brutalism",
+          "source_preset_id": "neo-pop-brutalism",
+          "style": "classical sculpture, flat geometric cutouts, lime and purple hard shadows"
+        },
+        {
+          "id": "industrial-editorial",
+          "source_preset_id": "industrial-editorial",
+          "style": "machinery silhouettes, monochrome screenprint, lime accents, asymmetric layout"
+        }
+      ],
+      "preferred_outputs": [
+        "newsletter-cover",
+        "editorial-feature",
+        "agency-guide",
+        "tool-directory",
+        "education-poster"
+      ],
+      "production_prompt": "Create a Brokers Manifesto editorial piece with warm paper #F6F5EE, near-black #131513, acid lime #B8FF38 and restrained red #FC4D3C. Use Archivo Black-esque imposing typography, clean hard-edged web structure and selected industrial/architectural art preset; for Industrial Renaissance use monochrome classical statuary, gears, halftone, torn paper and lime highlight.",
+      "restrictions": [],
+      "aliases": [
+        "industrial-renaissance"
+      ],
+      "notes": [
+        "Industrial Renaissance is a recommended art-direction alias, not a separately existing source theme ID.",
+        "Purple is in image-design-themes registry, not the global site CSS token list."
+      ]
+    },
+    {
+      "id": "operator-capital-command",
+      "name": "Operator Capital × Capital Command",
+      "family": "industrial-fintech-editorial",
+      "classification": "warm-editorial-plus-workstation",
+      "source": {
+        "verification": "github-source-reviewed",
+        "repository": "JFeimster/funding-distilled",
+        "paths": [
+          "styles/tokens.css",
+          "app/globals.css",
+          "app/layout.tsx",
+          "components/funding/HomePage.tsx"
+        ],
+        "website": "https://funding-distilled.vercel.app/"
+      },
+      "palette": {
+        "cream": "#F4EFE6",
+        "paper": "#FFFDF8",
+        "ink": "#121212",
+        "orange": "#FF5B2D",
+        "orangeDark": "#C63C15",
+        "blue": "#2149DF",
+        "lime": "#C6FF4A",
+        "muted": "#5F5C56"
+      },
+      "typography": {
+        "display": "Barlow Condensed 700/800",
+        "body": "DM Sans 400/500/700",
+        "technical": "Consolas"
+      },
+      "layout": {
+        "container_max_px": 1328,
+        "hero_columns": "1.12fr 1fr",
+        "structure": "asymmetric",
+        "modes": [
+          "operator-capital",
+          "capital-command"
+        ],
+        "geometry": "hard edge, functional"
+      },
+      "components": {
+        "borders": "2px ink",
+        "shadow": "4px 4px 0 ink",
+        "buttons": "rectangular bold",
+        "cards": "outlined architecture",
+        "workstation": "dark command console with lime tabs",
+        "hover": "translate down-right and reduce shadow"
+      },
+      "imagery": [
+        "warm ivory background, monochrome founder photography, restrained burnt orange diagrams",
+        "technical finance graph/flow nodes with orange connection lines",
+        "architectural line drawing, steel annotations and grids",
+        "warehouse/process metaphor, diagrams and small labels"
+      ],
+      "art_presets": [
+        {
+          "id": "operator-editorial",
+          "style": "warm ivory background, monochrome founder photography, restrained burnt orange diagrams"
+        },
+        {
+          "id": "capital-network",
+          "style": "technical finance graph/flow nodes with orange connection lines"
+        },
+        {
+          "id": "architectural-blueprint",
+          "style": "architectural line drawing, steel annotations and grids"
+        },
+        {
+          "id": "industrial-process",
+          "style": "warehouse/process metaphor, diagrams and small labels"
+        }
+      ],
+      "preferred_outputs": [
+        "funding-site",
+        "comparisons",
+        "business-lead-magnet",
+        "operational-diagram",
+        "intake-interface"
+      ],
+      "production_prompt": "Create an Operator Capital editorial fintech asset: warm ivory and charcoal, burnt-orange navigation accents, steel blueprint details, asymmetric disciplined layout, minimal financing iconography, precise flow diagrams. Keep live funding UI crisp. Use dark Capital Command surface for tools and workstations.",
+      "restrictions": [
+        "Do not portray conceptual lender routing as a deployed workflow."
+      ],
+      "aliases": [],
+      "notes": [
+        "Source CSS colors differ from the user-provided artwork palette; both must be preserved."
+      ],
+      "art_palette": {
+        "ivory": "#F4EFE5",
+        "charcoal": "#202124",
+        "burntOrange": "#D75A27",
+        "steel": "#8B9297"
+      },
+      "surface_modes": {
+        "operator-capital": {
+          "background": "cream",
+          "purpose": "marketing-editorial"
+        },
+        "capital-command": {
+          "background": "ink",
+          "purpose": "operational-tools"
+        }
+      }
+    }
+  ]
+}

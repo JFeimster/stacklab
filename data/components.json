@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+  "reviewed": "2026-12-23",
+  "components": [
+    {
+      "id": "plugin",
+      "name": "Plugin",
+      "role": "The package",
+      "verb": "Package",
+      "definition": "An installable collection of reusable capabilities, which may include skills, apps and MCP-backed tools.",
+      "example": "Package a monthly business finance review for your team.",
+      "setup": "Install or distribute through a supported environment.",
+      "dependency": "External connections are optional.",
+      "limitations": "Installing a plugin does not grant external account permissions.",
+      "contents": "Skills, apps, configuration, optional tools",
+      "start": "Package a repeatable workflow for reuse.",
+      "source": "https://developers.openai.com/plugins/concepts/plugins"
+    },
+    {
+      "id": "app",
+      "name": "App",
+      "role": "The connection",
+      "verb": "Connect",
+      "definition": "An integration connecting AI to an external service, account or business system.",
+      "example": "Retrieve authorized accounting or CRM records.",
+      "setup": "Connect a supported account and review scopes.",
+      "dependency": "Usually requires an external service connection.",
+      "limitations": "Available data and actions depend on provider and granted permissions.",
+      "contents": "Account connections, actions, interfaces",
+      "start": "Connect existing software before building custom infrastructure.",
+      "source": "https://help.openai.com/en/articles/11487775-connected-apps-in-chatgpt"
+    },
+    {
+      "id": "skill",
+      "name": "Skill",
+      "role": "The operating procedure",
+      "verb": "Standardize",
+      "definition": "Reusable instructions and supporting resources that standardize how AI performs a task.",
+      "example": "Apply a consistent financial review methodology.",
+      "setup": "Create or install instructions in a supported skill environment.",
+      "dependency": "No external connection required by itself.",
+      "limitations": "Instructions do not independently grant access or authority.",
+      "contents": "Instructions, examples, templates, scripts",
+      "start": "Document the process and expected output.",
+      "source": "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"
+    },
+    {
+      "id": "mcp",
+      "name": "MCP server",
+      "role": "The infrastructure",
+      "verb": "Expose",
+      "definition": "A server implementing Model Context Protocol to expose defined tools and information to compatible AI clients.",
+      "example": "Expose a proprietary calculation engine via a narrowly scoped tool.",
+      "setup": "Configure compatible client, server, authentication and permissions.",
+      "dependency": "Client-server connection required.",
+      "limitations": "Compatibility and available tools depend on implementation.",
+      "contents": "Tool definitions, schemas, resources, authentication",
+      "start": "Expose only the custom tools existing integrations cannot provide.",
+      "source": "https://modelcontextprotocol.io/docs/getting-started/intro"
+    }
+  ]
+}

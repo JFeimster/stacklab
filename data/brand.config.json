@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "name": "StackLab",
+  "canonicalOrigin": "https://stacklab.vercel.app",
+  "publisher": "StackLab / Moonshine Capital",
+  "tagline": "Stop collecting AI tools. Start building systems.",
+  "defaultTheme": "capital-stack",
+  "article": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+  "video": "https://youtu.be/jwv2UVeO0KA",
+  "newsletter": "https://www.linkedin.com/pulse/stop-collecting-ai-tools-start-building-ai-powered-systems-feimster-mosef"
+}

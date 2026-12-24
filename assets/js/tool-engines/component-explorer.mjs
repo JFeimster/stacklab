@@ -1,0 +1,2 @@
+export function getComponent(registry,id){const c=registry.components.find(x=>x.id===id);if(!c)throw Error('Unknown component');return c}
+export function comparisonRows(registry){return [['Purpose','role'],['Typical contents','contents'],['Setup','setup'],['Connection','dependency'],['Business example','example'],['Limitations','limitations']].map(([label,key])=>[label,...registry.components.map(c=>c[key])])}

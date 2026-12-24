@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "method": "Chromium offline HTML/CSS fixture, source modules resolved to data URLs; JSON transport/history mocked; no live navigation",
+  "checks": [
+    "Default homepage rendered offline",
+    "Desktop theme capital-stack",
+    "Desktop theme protocol-grid",
+    "Desktop theme agency-signal",
+    "Desktop theme brokers-manifesto",
+    "Desktop theme voltage-finos",
+    "Desktop theme blueprint-press",
+    "Advisor presets, selections and controls",
+    "Advisor JSON download",
+    "Explorer selection and matrix",
+    "ROI live input, add/remove/reset, three exports",
+    "Embed generator",
+    "24 mobile route/theme layout checks",
+    "Embedded ROI mobile layout and controls"
+  ],
+  "pageErrors": [],
+  "limitations": [
+    "Browser navigation blocked by environment policy; no real-origin CSP, theme persistence, clipboard or postMessage validation.",
+    "External fonts not loaded; system font fallbacks used.",
+    "Windows PowerShell and live Vercel/Wix not tested."
+  ],
+  "unitTests": 24,
+  "advisorInputCombinations": 120,
+  "htmlPagesValidated": 13,
+  "staticBuild": "PASS",
+  "themeCount": 6,
+  "release": "0.1.0",
+  "localHTTPBrowserNavigation": "BLOCKED by administrator policy",
+  "networkWrites": 0
+}

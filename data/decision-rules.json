@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "source": "https://www.distilledfunding.com/post/chatgpt-plugins-vs-apps-skills-mcp",
+  "rules": [
+    {
+      "id": "skill-procedure",
+      "when": {
+        "goal": [
+          "standardize",
+          "workflow",
+          "review"
+        ]
+      },
+      "add": "skill",
+      "reason": "Reusable instructions establish consistency."
+    },
+    {
+      "id": "app-existing",
+      "when": {
+        "connection": [
+          "existing",
+          "both"
+        ]
+      },
+      "add": "app",
+      "reason": "Evaluate a supported integration before custom development."
+    },
+    {
+      "id": "mcp-custom-gap",
+      "when": {
+        "connection": [
+          "custom",
+          "both"
+        ]
+      },
+      "add": "mcp",
+      "reason": "A custom capability gap may justify MCP."
+    },
+    {
+      "id": "plugin-packaging",
+      "when": {
+        "packaging": [
+          "yes"
+        ]
+      },
+      "add": "plugin",
+      "reason": "Packaging is useful for reusable distribution."
+    }
+  ],
+  "controls": {
+    "read": "Use scoped read access and verify source data.",
+    "draft": "Review drafts before sending, submission or publication.",
+    "write": "Require defined write scopes, explicit authorization and human review."
+  }
+}

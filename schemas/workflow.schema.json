@@ -1,0 +1,1 @@
+{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["goal","connection","packaging","action"],"properties":{"goal":{"enum":["standardize","review","workflow","access","other"]},"connection":{"enum":["none","existing","custom","both"]},"packaging":{"enum":["no","yes"]},"action":{"enum":["read","draft","write"]}}}

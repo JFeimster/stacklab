@@ -1,0 +1,41 @@
+{
+  "version": "1.0.0",
+  "templates": [
+    {
+      "id": "finance-review",
+      "name": "Monthly finance review",
+      "goal": "review",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "read",
+      "description": "Retrieve authorized accounting information, apply a documented review and verify findings."
+    },
+    {
+      "id": "broker-intake",
+      "name": "Funding application preparation",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "yes",
+      "action": "draft",
+      "description": "Retrieve authorized prospect records, identify missing documents and prepare a checklist for human review."
+    },
+    {
+      "id": "content-ops",
+      "name": "Editorial production",
+      "goal": "workflow",
+      "connection": "existing",
+      "packaging": "no",
+      "action": "draft",
+      "description": "Retrieve editorial records, standardize drafting and keep publishing separate."
+    },
+    {
+      "id": "custom-calculation",
+      "name": "Proprietary calculation",
+      "goal": "access",
+      "connection": "custom",
+      "packaging": "no",
+      "action": "read",
+      "description": "Expose a scoped calculation function, with verified inputs and outputs."
+    }
+  ]
+}

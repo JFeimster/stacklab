@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "levels": [
+    {
+      "id": "read",
+      "label": "Read / analyze",
+      "control": "Authorized read scope and verification"
+    },
+    {
+      "id": "draft",
+      "label": "Prepare / draft",
+      "control": "Human review before submission"
+    },
+    {
+      "id": "write",
+      "label": "External action",
+      "control": "Explicit approval and scoped write access"
+    }
+  ]
+}
