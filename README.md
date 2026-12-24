@@ -1,3 +1,5 @@
+<img width="1200" height="825" alt="01-site-thumbnail-compressed" src="https://github.com/user-attachments/assets/64f26304-4d57-442a-af5e-13f1722cd7d3" />
+
 # StackLab. — v0.1.0
 
 **Stop collecting AI tools. Start building systems.**
