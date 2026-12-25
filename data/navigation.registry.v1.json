@@ -263,6 +263,10 @@
         {
           "label": "Developer services",
           "path": "/offers/#api-mcp"
+        },
+        {
+          "label": "Professional reports",
+          "path": "/reports/"
         }
       ]
     }

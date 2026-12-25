@@ -20,13 +20,14 @@
       "price": 99,
       "status": "preview",
       "description": "Prospecting, intake, document readiness, CRM and human-review implementation package.",
-      "url": "/templates/?template=broker-intake",
-      "cta": "Explore related free workflow",
+      "url": "/offers/#funding-kit",
+      "cta": "Download free evaluation kit",
       "tools": [
         "workflow-forge",
         "permission-guard",
         "template-library"
-      ]
+      ],
+      "delivery": "/assets/kits/funding-kit.zip"
     },
     {
       "id": "consultant-kit",
@@ -35,13 +36,14 @@
       "price": 149,
       "status": "preview",
       "description": "Architecture discovery, readiness, ROI and client implementation deliverables.",
-      "url": "/readiness/",
-      "cta": "Try readiness assessment",
+      "url": "/offers/#consultant-kit",
+      "cta": "Download free evaluation kit",
       "tools": [
         "stack-playground",
         "stack-readiness",
         "advisor"
-      ]
+      ],
+      "delivery": "/assets/kits/consultant-kit.zip"
     },
     {
       "id": "operator-kit",
@@ -50,12 +52,13 @@
       "price": 49,
       "status": "preview",
       "description": "Repeatable procedures, reporting, workflow design and portable skills.",
-      "url": "/templates/?template=sop",
-      "cta": "Explore related free workflow",
+      "url": "/offers/#operator-kit",
+      "cta": "Download free evaluation kit",
       "tools": [
         "skillsmith",
         "workflow-forge"
-      ]
+      ],
+      "delivery": "/assets/kits/operator-kit.zip"
     },
     {
       "id": "developer-kit",
@@ -64,12 +67,13 @@
       "price": 79,
       "status": "preview",
       "description": "Local engine interfaces, integration examples, schemas and implementation scaffolds.",
-      "url": "/developers/interfaces/",
-      "cta": "Explore existing developer kit",
+      "url": "/offers/#developer-kit",
+      "cta": "Download free evaluation kit",
       "tools": [
         "plugin-blueprint",
         "mcp-workshop"
-      ]
+      ],
+      "delivery": "/assets/kits/developer-kit.zip"
     },
     {
       "id": "content-kit",
@@ -78,12 +82,13 @@
       "price": 49,
       "status": "preview",
       "description": "Editorial workflows, research handoffs and campaign derivative procedures.",
-      "url": "/templates/?template=content-ops",
-      "cta": "Explore related free workflow",
+      "url": "/offers/#content-kit",
+      "cta": "Download free evaluation kit",
       "tools": [
         "skillsmith",
         "template-library"
-      ]
+      ],
+      "delivery": "/assets/kits/content-kit.zip"
     },
     {
       "id": "assessment",
@@ -135,8 +140,8 @@
       "interval": "month",
       "status": "preview",
       "description": "Proposed professional reports, reusable client projects and workspace portability.",
-      "url": "/workspace/",
-      "cta": "Explore existing workspace",
+      "url": "/reports/",
+      "cta": "Generate a free client report",
       "tools": [
         "project-workspace"
       ]

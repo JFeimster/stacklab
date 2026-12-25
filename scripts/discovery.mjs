@@ -38,6 +38,7 @@ export async function buildDiscovery(root,dist,tools,learning,examples){
  for(const t of capabilities.capabilities)t.developerInterfaces=interfaces.interfaces.filter(x=>x.tool===t.id).map(x=>({id:x.id,url:absolute('/developers/interfaces/#'+x.id)}));
  await writeFile(resolve(dist,'data/capabilities.registry.v1.json'),JSON.stringify(capabilities,null,2)+'\n');
  manifest.programmaticServices={url:absolute('/developers/api/'),openapi:absolute('/data/openapi.json'),mcp:absolute('/api/mcp'),access:'operator credential required',status:'restricted-preview'};
+ manifest.commercialKits={registry:absolute('/data/commercial-kits.registry.v1.json'),reports:absolute('/reports/'),availability:'Free evaluation ZIP downloads; paid checkout inactive.'};
  manifest.commercialOffers={url:absolute('/offers/'),registry:absolute('/data/offers.registry.v1.json'),availability:'Free tools available; commercial offers are previews, not checkout-enabled.'};
  await writeFile(resolve(dist,'discovery.json'),JSON.stringify(manifest,null,2)+'\n');
  await writeFile(resolve(dist,'llms.txt'),llmsText(manifest,capabilities));

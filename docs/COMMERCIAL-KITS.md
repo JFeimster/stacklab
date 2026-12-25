@@ -1,0 +1,3 @@
+# Commercial kits
+
+Five public evaluation ZIPs use canonical workflow and architecture records. Each contains implementation guidance, editable checklists, measurement plan and discovery worksheet. The developer kit includes interface contracts and links to executable local package. No checkout or paid entitlement is active. The report generator combines five canonical interface results into JSON, Markdown and CSV plus acceptance checklist. Existing resource directory can link to stable ZIP URLs; no duplicate HubSpot capture or external resource records created. Proposed prices remain hypotheses. Review license terms before redistribution.
