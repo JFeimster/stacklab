@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.1 — Programmatic Services
+
+- Restricted hosted REST and MCP preview, shared engine contracts, OpenAPI and developer playground. Operator credential required.
+
 ## v0.6.0 — Commercial Foundation
 
 - Added registry-driven offer previews, proposed prices, commercial discovery, contextual links and usage boundaries. Existing tools remain free. No checkout or entitlement enforcement.

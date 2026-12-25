@@ -1,0 +1,426 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "StackLab API",
+    "version": "0.6.1",
+    "description": "Restricted developer preview. Synthetic inputs only."
+  },
+  "servers": [
+    {
+      "url": "https://stacklab-beta.vercel.app"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/interfaces": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Interface contracts"
+          }
+        }
+      }
+    },
+    "/api/v1/invoke": {
+      "post": {
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "input"
+                    ],
+                    "properties": {
+                      "name": {
+                        "const": "recommend"
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "goal": {
+                            "type": "string",
+                            "enum": [
+                              "standardize",
+                              "review",
+                              "workflow",
+                              "access",
+                              "other"
+                            ]
+                          },
+                          "connection": {
+                            "type": "string",
+                            "enum": [
+                              "none",
+                              "existing",
+                              "custom",
+                              "both"
+                            ]
+                          },
+                          "packaging": {
+                            "type": "string",
+                            "enum": [
+                              "no",
+                              "yes"
+                            ]
+                          },
+                          "action": {
+                            "type": "string",
+                            "enum": [
+                              "read",
+                              "draft",
+                              "write"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "goal",
+                          "connection",
+                          "packaging",
+                          "action"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "input"
+                    ],
+                    "properties": {
+                      "name": {
+                        "const": "calculate_roi"
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "rate": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 1000000
+                          },
+                          "monthly": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100000000
+                          },
+                          "setup": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100000000
+                          },
+                          "realization": {
+                            "type": "number",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "workflows": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "maxLength": 80
+                                },
+                                "enabled": {
+                                  "type": "boolean"
+                                },
+                                "tasks": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1000000
+                                },
+                                "minutes": {
+                                  "type": "number",
+                                  "minimum": 0,
+                                  "maximum": 1440
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "enabled",
+                                "tasks",
+                                "minutes"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 120
+                          }
+                        },
+                        "required": [
+                          "rate",
+                          "monthly",
+                          "setup",
+                          "realization",
+                          "workflows"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "input"
+                    ],
+                    "properties": {
+                      "name": {
+                        "const": "scenario_cost"
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "period": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 36
+                          },
+                          "costs": {
+                            "type": "object",
+                            "properties": {
+                              "initial": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "development": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "rate": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "contractor": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "subscription": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "usage": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "maintenance": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "infrastructure": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "training": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "integration": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "delay": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "migration": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "recovered": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              },
+                              "life": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 1000000000
+                              }
+                            },
+                            "required": [],
+                            "additionalProperties": false
+                          }
+                        },
+                        "required": [
+                          "period",
+                          "costs"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "input"
+                    ],
+                    "properties": {
+                      "name": {
+                        "const": "permission_controls"
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "operation": {
+                            "type": "string",
+                            "enum": [
+                              "read",
+                              "draft",
+                              "write",
+                              "publish",
+                              "financial",
+                              "destructive"
+                            ]
+                          },
+                          "sensitive": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "operation",
+                          "sensitive"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "input"
+                    ],
+                    "properties": {
+                      "name": {
+                        "const": "assess_workflow"
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "objective": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "inputs": {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          "stages": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "name": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                },
+                                "inputs": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                },
+                                "outputs": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                },
+                                "validation": {
+                                  "type": "string",
+                                  "maxLength": 500
+                                },
+                                "operation": {
+                                  "type": "string",
+                                  "enum": [
+                                    "read",
+                                    "draft",
+                                    "write",
+                                    "publish",
+                                    "financial",
+                                    "destructive"
+                                  ]
+                                },
+                                "approval": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "inputs",
+                                "outputs",
+                                "validation",
+                                "operation",
+                                "approval"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "maxItems": 120
+                          }
+                        },
+                        "required": [
+                          "objective",
+                          "inputs",
+                          "stages"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Calculation result"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Credential required"
+          },
+          "413": {
+            "description": "Payload too large"
+          }
+        }
+      }
+    }
+  }
+}
