@@ -1,0 +1,6 @@
+import {handoff} from './capability-handoff-model.mjs';
+const $=id=>document.getElementById(id);let pending=null;
+const clear=()=>{pending=null;$('cl-preview').textContent='';$('cl-apply').disabled=true;$('cl-resource').href='https://capabilitylab.vercel.app/playbooks/';};
+$('cl-file').addEventListener('change',async()=>{clear();const f=$('cl-file').files[0];if(!f)return;try{if(f.size>1048576)throw Error('Maximum file size is 1 MiB.');pending=handoff(JSON.parse(await f.text()));$('cl-preview').textContent=[pending.name,pending.problem,'Success: '+pending.success,'Risk: '+pending.risk,'Human review: '+pending.review,'Suggested goal: '+pending.goal,'Confirm connectivity and packaging manually. No external action authorized.'].join(' | ');$('cl-apply').disabled=false;$('cl-resource').href=pending.resource;}catch(e){$('cl-preview').textContent=e.message;}});
+$('cl-apply').addEventListener('click',()=>{if(!pending)return;for(const [id,value] of Object.entries({goal:pending.goal,connection:'none',packaging:'no',action:'draft'})){$(id).value=value;$(id).dispatchEvent(new Event('change'));}$('cl-preview').textContent+=' | Applied draft-only starting point. Review all four inputs.';});
+$('reset').addEventListener('click',()=>{$('cl-file').value='';clear();});

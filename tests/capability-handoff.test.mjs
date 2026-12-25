@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {handoff} from '../assets/js/pages/capability-handoff-model.mjs';
+const report={kind:'capability-lab-report',schemaVersion:'2.0.0',section:'business-case',inputs:{discover:{name:'Synthetic',problem:'Review documents',success:'Completeness',objective:'efficiency',risk:'high',review:'yes',frequency:'2',impact:'2',clarity:'2',data:'2',owner:'2'}},phase02:{selectedOpportunityId:'a',opportunities:[{id:'a',templateId:'application-preparation-assistant'}]},result:{approval:true}};
+test('portable input projection ignores cached results',()=>{const x=handoff(report);assert.equal(x.goal,'standardize');assert.equal(x.risk,'high');assert.match(x.resource,/#funding-preparation$/);assert.equal(x.approval,undefined)});
+test('reject invalid reports',()=>{assert.throws(()=>handoff({}));assert.throws(()=>handoff({...report,inputs:{discover:{...report.inputs.discover,risk:'approved'}}}));});
