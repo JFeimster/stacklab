@@ -12,5 +12,5 @@ test('discovery covers all tools and does not imply hosted execution',async()=>{
  assert.equal(c.capabilities.filter(x=>x.embed.recommendation==='link').length,2);
  assert.equal(new Set(m.resources.map(x=>x.url)).size,m.resources.length);
  const txt=llmsText(m,c);for(const x of c.capabilities)assert(txt.includes(x.url));
- assert(txt.includes('does not offer a hosted API or MCP execution service'));
+ assert(txt.includes('Hosted execution is a restricted preview'));
 });

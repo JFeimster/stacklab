@@ -190,6 +190,10 @@
           "label": "Developer interfaces",
           "path": "/developers/interfaces/",
           "group": "Reference"
+        },
+        {
+          "label": "Hosted API & MCP",
+          "path": "/developers/api/"
         }
       ]
     },
