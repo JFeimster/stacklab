@@ -1,0 +1,144 @@
+{
+  "version": "1.0.0",
+  "availability": "free evaluation downloads; paid entitlements inactive",
+  "kits": [
+    {
+      "id": "funding-kit",
+      "workflows": [
+        "prospecting",
+        "qualification",
+        "broker-intake",
+        "documents",
+        "crm",
+        "funding-routing"
+      ],
+      "architectures": [
+        "brokerage",
+        "funding-prep",
+        "funding-routing"
+      ],
+      "objective": "Prepare qualified funding opportunities for authorized human review.",
+      "steps": [
+        "Define target businesses and lawful data sources.",
+        "Qualify using documented criteria; distinguish estimates from approvals.",
+        "Collect documents through approved secure channels.",
+        "Review lender fit and obtain authorization before submission."
+      ],
+      "metrics": [
+        "Qualified opportunities",
+        "Complete intake packages",
+        "Human-approved submissions"
+      ],
+      "name": "Funding Agency AI Systems Kit",
+      "proposedPrice": 99
+    },
+    {
+      "id": "consultant-kit",
+      "workflows": [
+        "onboarding",
+        "sop",
+        "operations-report",
+        "finance-review"
+      ],
+      "architectures": [
+        "assistant",
+        "onboarding",
+        "review"
+      ],
+      "objective": "Deliver a scoped AI systems assessment and implementation plan.",
+      "steps": [
+        "Interview stakeholders and establish baseline workload.",
+        "Map systems, permissions and constraints.",
+        "Model economics using measured assumptions.",
+        "Agree acceptance tests and hand off a phased plan."
+      ],
+      "metrics": [
+        "Baseline hours",
+        "Validated workflows",
+        "Accepted milestones"
+      ],
+      "name": "AI Consultant Client Delivery Kit",
+      "proposedPrice": 149
+    },
+    {
+      "id": "operator-kit",
+      "workflows": [
+        "sop",
+        "operations-report",
+        "onboarding",
+        "pipeline-review"
+      ],
+      "architectures": [
+        "procedure",
+        "pipeline-review"
+      ],
+      "objective": "Turn recurring operations into documented, repeatable workflows.",
+      "steps": [
+        "Select a recurring task with an accountable owner.",
+        "Document inputs, outputs and exceptions.",
+        "Run a synthetic dry run and record defects.",
+        "Approve the procedure before recurring use."
+      ],
+      "metrics": [
+        "Cycle time",
+        "Exceptions",
+        "Review completion"
+      ],
+      "name": "AI Workflow Operator Kit",
+      "proposedPrice": 49
+    },
+    {
+      "id": "developer-kit",
+      "workflows": [
+        "custom-calculation",
+        "sop"
+      ],
+      "architectures": [
+        "calculator",
+        "assistant"
+      ],
+      "objective": "Implement and test deterministic interfaces with explicit access boundaries.",
+      "steps": [
+        "Select the canonical contract and engine.",
+        "Run local synthetic fixtures.",
+        "Test invalid inputs, denied access and response shape.",
+        "Configure credentials server-side and review transport compatibility."
+      ],
+      "metrics": [
+        "Passing contract tests",
+        "Rejected invalid requests",
+        "Validated integrations"
+      ],
+      "name": "AI Developer Starter Kit",
+      "proposedPrice": 79
+    },
+    {
+      "id": "content-kit",
+      "workflows": [
+        "content-ops",
+        "campaign",
+        "affiliate-promotion",
+        "video-derivative"
+      ],
+      "architectures": [
+        "editorial",
+        "campaign",
+        "video-derivative"
+      ],
+      "objective": "Coordinate source-grounded editorial production and authorized distribution.",
+      "steps": [
+        "Resolve canonical article and existing assets.",
+        "Validate evidence, claims and disclosures.",
+        "Prepare derivatives from approved source content.",
+        "Obtain publication approval and record actual destinations."
+      ],
+      "metrics": [
+        "Approved assets",
+        "Publication receipts",
+        "Attributed conversions"
+      ],
+      "name": "Content Automation Systems Kit",
+      "proposedPrice": 49
+    }
+  ]
+}

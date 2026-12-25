@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.6.2 — Commercial Product Acceleration
+
+- Five downloadable evaluation kits, browser-local client assessment packages and commercial discovery. Existing paid offer previews remain non-purchasable.
+
 ## v0.6.1 — Programmatic Services
 
 - Restricted hosted REST and MCP preview, shared engine contracts, OpenAPI and developer playground. Operator credential required.
