@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {makeArchitecture,validateArchitecture,makePilot} from '../assets/js/pages/architecture-handoff.mjs';
+const result={version:'1',input:{goal:'review',connection:'none',packaging:'no',action:'draft'},selected:[],control:'Human review',next:'Test synthetic data'};
+test('roundtrip and evidence',()=>{const a=makeArchitecture(result,'funding-preparation');assert.deepEqual(validateArchitecture(JSON.parse(JSON.stringify(a))),a);assert.equal(makePilot(a,'funding-preparation',[{checkpoint:'Review',status:'pending',evidence:''}]).authorization,'none');});
+test('reject invalid envelope and inputs',()=>{assert.throws(()=>validateArchitecture({}));assert.throws(()=>makeArchitecture({...result,input:{...result.input,action:'approved'}}));assert.throws(()=>makePilot(makeArchitecture(result),'x',[{checkpoint:'x',status:'approved',evidence:''}]));});
